@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>밑빠진독 v1.98</title>
+  <title>밑빠진독 v1.99</title>
   <!-- PWA: 홈 화면에 추가하면 앱처럼 실행 -->
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#0f172a" />
@@ -60,7 +60,7 @@ const START_TABS = [['list', '📋 내역'], ['stats', '📊 통계'], ['input',
 
 const SUPABASE_URL = 'https://lkmhimcvtevmpnzoccax.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dLOvYlQtvmUEzVpU89jxmw_RT62v5NL';
-const APP_VERSION = 'v1.98';
+const APP_VERSION = 'v1.99';
 // 🐸 앱 아이콘 (밑 빠진 독을 막는 두꺼비, v1.75 그림) — 내려받은 html 파일에서도 보이게 그림을 코드에 넣어 둠
 const APP_ICON_URI = `data:image/svg+xml;charset=utf-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"%3E%3Cdefs%3E%3ClinearGradient id="bg" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23312e81"/%3E%3Cstop offset="1" stop-color="%235b21b6"/%3E%3C/linearGradient%3E%3ClinearGradient id="jar" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="%23b8693a"/%3E%3Cstop offset="1" stop-color="%237a3b1c"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="512" height="512" rx="112" fill="url(%23bg)"/%3E%3Cg transform="translate(256 262) scale(0.86) translate(-256 -262)"%3E%3Cg%3E%3Ccircle cx="256" cy="74" r="38" fill="%23fbbf24"/%3E%3Ccircle cx="256" cy="74" r="30" fill="none" stroke="%23f59e0b" stroke-width="5"/%3E%3Ctext x="256" y="90" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="44" fill="%2392400e"%3E%E2%82%A9%3C/text%3E%3C/g%3E%3Cpath d="M 198 138 C 146 156, 110 196, 112 254 C 114 322, 156 378, 194 404 L 318 404 C 356 378, 398 322, 400 254 C 402 196, 366 156, 314 138 Z" fill="url(%23jar)"/%3E%3Cpath d="M 150 214 C 176 202, 196 226, 222 214 C 248 202, 264 226, 290 214 C 316 202, 336 226, 362 214" fill="none" stroke="%23e9c49a" stroke-width="7" stroke-linecap="round" opacity="0.85"/%3E%3Cpath d="M 150 196 C 140 240, 146 300, 178 352" fill="none" stroke="%23f3d3ad" stroke-width="12" stroke-linecap="round" opacity="0.35"/%3E%3Crect x="178" y="112" width="156" height="34" rx="16" fill="%236b3518"/%3E%3Cellipse cx="256" cy="118" rx="64" ry="9" fill="%232a1408"/%3E%3Cg%3E%3Cellipse cx="180" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="332" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="256" cy="414" rx="100" ry="56" fill="%2365a30d"/%3E%3Cellipse cx="256" cy="430" rx="64" ry="28" fill="%23d9f99d" opacity="0.6"/%3E%3Ccircle cx="208" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="304" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="208" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="304" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="212" cy="366" r="9" fill="%230f172a"/%3E%3Ccircle cx="300" cy="366" r="9" fill="%230f172a"/%3E%3Cpath d="M 214 410 Q 256 444 298 410" fill="none" stroke="%231a2e05" stroke-width="7" stroke-linecap="round"/%3E%3Ccircle cx="196" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="316" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="236" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="280" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="176" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="336" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="170" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="342" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="256" cy="376" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="190" cy="342" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="322" cy="342" r="5" fill="%234d7c0f"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E `;
 // ★ 이 앱이 필요로 하는 DB 스키마 버전 (Supabase의 schema_meta.schema_version과 비교)
@@ -1132,6 +1132,41 @@ const cardOwner = (cards, issuer, num) => {
   const root = resolveCard(cards, issuer, num);
   return root && root.owner ? root.owner : null; // 카드 주인 = 구성원 key ('남편', '아내', 'm3' …)
 };
+// [v1.99] 영수증 카드번호의 앞자리 (카드 상품 번호): 뒤 4자리를 가리고 앞만 찍는 영수증이 많음
+//   '9440-9580-****-****' → '94409580' · '9491-13**-****-****' → '949113' · '5181-85**-****-0625' → '518185'
+//   카드번호 전체 모양(숫자·* 12자리 이상)의 맨 앞 숫자 6~8자리만. 뒤 4자리('0625')·'1*3*'는 앞자리가 아님
+function cardBinOf(raw) {
+  const t = String(raw || '').replace(/[＊xX#•●]/g, '*').replace(/[^0-9*]/g, '');
+  if (t.length < 12) return '';
+  const m = t.match(/^[0-9]{6,}/);
+  return m ? m[0].slice(0, 8) : '';
+}
+// 앞자리 비교: 짧은 쪽 길이(6자리 이상)만큼 같으면 같은 앞자리 ('94409580' ↔ '944095')
+const binMatch = (a, b) => {
+  const x = String(a || ''),
+    y = String(b || ''),
+    n = Math.min(x.length, y.length);
+  return n >= 6 && x.slice(0, n) === y.slice(0, n);
+};
+const fmtBin = b => String(b || '').replace(/^(\d{4})(\d{1,4})$/, '$1-$2'); // '94409580' → '9440-9580'
+// 앞자리를 기억한 카드 묶음의 대표 카드. 앞자리가 같은 묶음이 둘 이상이면(가족카드처럼 같은 상품) 모름 → null
+function resolveCardByBin(cards, bin) {
+  if (!bin || !Array.isArray(cards)) return null;
+  const roots = [...new Set(cards.filter(c => (c.bins || []).some(b => binMatch(b, bin))).map(c => cardRoot(cards, c).id))];
+  return roots.length === 1 ? cards.find(c => c.id === roots[0]) || null : null;
+}
+// 카드 목록에 앞자리 기억 (그 카드 묶음의 대표 카드에). 그 묶음이 이미 기억하고 있거나 카드를 못 찾으면 null
+function addCardBin(cards, issuer, num, bin) {
+  if (!Array.isArray(cards) || !bin || !num) return null;
+  const hit = cards.find(c => c.issuer === (issuer || '') && c.num === num) || resolveCard(cards, issuer, num);
+  if (!hit) return null;
+  const root = cardRoot(cards, hit);
+  if (cards.some(c => cardRoot(cards, c).id === root.id && (c.bins || []).some(b => binMatch(b, bin)))) return null;
+  return cards.map(c => c.id === root.id ? {
+    ...c,
+    bins: [...(c.bins || []), bin].slice(-6)
+  } : c);
+}
 // 카드 이름: 붙인 이름 → 없으면 묶음 안에서 번호가 다 보이는 카드 기준 ('롯데 1*3*' 묶음에 1234가 있으면 '롯데 1234')
 const cardDisplayName = (c, cards = []) => {
   if (!c) return '';
@@ -1660,6 +1695,11 @@ const EMBEDDED_SQL_SCRIPT = "-- ================================================
 // ▼▼▼ [버전 히스토리 붙여넣는 공간 시작] (업데이트 시 이 블록을 교체하세요) ▼▼▼
 // =====================================================================
 const VERSION_HISTORY = [{
+  version: 'v1.99',
+  date: '2026-11-23',
+  title: '💳 영수증 카드번호 앞자리로 카드 알아보기',
+  changes: ["[영수증] 카드번호 뒤 4자리를 가리고 앞자리만 찍는 영수증('9440-9580-****-****' 비씨카드, '9491-13**-****-****' 코나아이)도 카드를 알아봄: 확인 화면에서 카드를 한 번 고르거나 카드 문자 내역과 합치면 그 앞자리를 그 카드에 기억 → 다음부터 같은 앞자리는 그 카드·카드 주인(결제자)으로 자동 선택 — 서버: scan-receipt v1.99 (카드번호를 찍힌 그대로 읽음)", "[영수증] 앞자리만 있는 영수증은 결제 수단에 '앞자리 9440-9580'을 보여 주고(카드사 이름만으로 카드를 짐작하지 않음), 앞자리로 고른 카드는 '앞자리가 9440-9580인 카드라서 골랐어요'라고 알려 줌 · 앞자리와 뒤 4자리가 다 찍힌 영수증('5181-85**-****-0625')은 아는 카드면 앞자리를 자동으로 기억 · 여러 장을 한 번에 읽었을 때 앞 결제에서 기억한 앞자리는 다음 결제에도 바로", "[영수증] 앞자리로 짐작한 카드는 카드 문자 내역과 합칠 때 문자 쪽 카드·결제자를 따름 (짐작한 카드를 문자 카드와 '같은 카드'로 묶지 않음) · 앞자리가 같은 카드가 둘이면(가족카드 등) 자동으로 고르지 않음", "[카드 관리] 카드마다 기억한 영수증 카드번호 앞자리 표시 · ✕로 지우기 · 카드 목록 저장을 한 번에 하나씩 (새 카드 등록과 앞자리 기억이 서로 덮어쓰지 않게)", "[분류] '기억 안 함' 가게의 내역을 기타 › 미분류로 되돌려도 '기억 안 함' 표시가 지워지지 않음 (예전에는 지워져서 다음에 고른 분류가 기억됨)"]
+}, {
   version: 'v1.98',
   date: '2026-11-21',
   title: '📩 같은 문자가 동시에 두 번 와도 한 건 · 웰컴저축은행 취소 가맹점',
@@ -7776,7 +7816,9 @@ function App() {
     // 🏷️ 직접 고른 분류를 그 가게의 분류로 기억 (지출만, 기타 › 미분류로 되돌릴 때는 기억을 지움)
     if (ok && !isIncome(item) && storeRuleKey(item.store)) {
       const toUncat = newCat === '기타' && newSub === '미분류';
-      if (!toUncat || storeRules[storeRuleKey(item.store)]) saveStoreRule(item.store, toUncat ? null : {
+      const memo = storeRules[storeRuleKey(item.store)];
+      // [v1.99] '기억 안 함' 가게는 미분류로 되돌려도 '기억 안 함' 그대로 (예전에는 이 표시까지 지워져 다음에 고른 분류가 기억됐음)
+      if (!toUncat || memo && !memo.skip) saveStoreRule(item.store, toUncat ? null : {
         c: newCat,
         s: newSub
       }).then(r => {
@@ -8126,7 +8168,15 @@ function App() {
     num: r.card_num,
     date: r.date
   }));
-  const saveCards = async (mutator, opts = {}) => {
+
+  // [v1.99] 카드 목록 저장은 한 번에 하나씩 (새 카드 등록과 앞자리 기억이 거의 동시에 일어나도 앞의 저장을 덮어쓰지 않게)
+  const cardSaveQ = useRef(Promise.resolve());
+  const saveCards = (mutator, opts = {}) => {
+    const run = cardSaveQ.current.then(() => saveCardsNow(mutator, opts));
+    cardSaveQ.current = run.catch(() => false);
+    return run;
+  };
+  const saveCardsNow = async (mutator, opts = {}) => {
     const {
       data,
       error: readErr
@@ -8197,7 +8247,10 @@ function App() {
         pay: v,
         payer: owner || f.payer
       } : f;
-      if (at === 'manual') setManual(set);else if (at === 'scan') setScanResult(set);else if (at) setEditForm(set);
+      if (at === 'manual') setManual(set);else if (at === 'scan') setScanResult(f => f ? {
+        ...set(f),
+        payTouched: true
+      } : f);else if (at) setEditForm(set);
     };
     const ok = await saveCards(cur => {
       let num = rawNum;
@@ -8296,6 +8349,11 @@ function App() {
     ...c,
     link_to: null
   } : c));
+  // [v1.99] 기억한 영수증 카드번호 앞자리 지우기 (그 카드가 아니면)
+  const removeCardBin = (id, bin) => saveCards(cur => cur.some(c => c.id === id && (c.bins || []).includes(bin)) ? cur.map(c => c.id === id ? {
+    ...c,
+    bins: (c.bins || []).filter(b => b !== bin)
+  } : c) : null);
 
   // [v1.94] 💳 카드 한 장(같은 카드로 연결한 번호 묶음)의 사용 모습 — 카드 합치기 비교 · 🧾 사용 내역 보기
   //   [v1.95] 카드별로 한 번에 모아 둔 것(cardProfiles, 내역·카드가 바뀔 때만 다시 셈)을 꺼내 씀 → 카드 이름을 칠 때마다 전체 내역을 다시 돌지 않음
@@ -8774,8 +8832,14 @@ function App() {
     // 할인·적립용 멤버십·포인트 카드(KT 멤버십, OK캐쉬백 …)는 결제 카드가 아님 → 카드로 등록하지 않음
     const isMembership = /멤버십|멤버쉽|membership|포인트|캐쉬백|캐시백|적립|CJ\s*ONE|L\.?\s*POINT/i.test(String(r.card_issuer || ''));
     const cardIssuer = isMembership ? '' : normalizeCardIssuer(r.card_issuer);
-    const cardNum = isMembership ? '' : normalizeCardNum(r.card_number);
-    const pay = r.pay_method === '현금' ? 'cash' : cardNum || cardIssuer || r.pay_method === '카드' && !isMembership ? `card:${cardIssuer}|${cardNum}` : 'none';
+    // [v1.99] 가린 자리(*) 없이 숫자 6~11자리만 오면('94409580') 앞자리만 옮겨 쓴 것 → 뒤 4자리('9580')로 쓰지 않고 앞자리로
+    const cardDigits = String(r.card_number || '').replace(/[＊xX#•●]/g, '*').replace(/[^0-9*]/g, '');
+    const frontOnly = /^[0-9]{6,11}$/.test(cardDigits);
+    const cardNum = isMembership || frontOnly ? '' : normalizeCardNum(r.card_number);
+    // [v1.99] 카드번호 앞자리: 뒤 4자리가 가려진 영수증('9440-9580-****-****')은 그 앞자리를 기억한 카드로 (카드 주인이 있으면 결제자도)
+    const cardBin = isMembership || r.pay_method === '현금' ? '' : frontOnly ? cardDigits.slice(0, 8) : cardBinOf(r.card_number);
+    const binRoot = !cardNum && cardBin ? resolveCardByBin(cards, cardBin) : null;
+    const pay = r.pay_method === '현금' ? 'cash' : binRoot ? `card:${binRoot.issuer}|${binRoot.num}` : cardNum || cardIssuer || cardBin || r.pay_method === '카드' && !isMembership ? `card:${cardIssuer}|${cardNum}` : 'none';
     const payFields = payFieldsOf(pay);
     appLog('I', 'scan', '결과: 지출', {
       cancel: isCancel,
@@ -8783,6 +8847,7 @@ function App() {
       items: items.length,
       generic: genericDropped,
       pay: pay.startsWith('card:') ? 'card' : pay,
+      bin: cardBin ? binRoot ? 'known' : 'new' : '',
       cat: `${category}›${sub_category}`,
       date: meta.dateMissing ? 'none' : meta.dateOdd ? 'odd' : meta.dateSwappedFrom ? 'swapped' : 'ok'
     });
@@ -8791,6 +8856,10 @@ function App() {
       kind: 'expense',
       pay,
       payer: cardOwner(cards, payFields.card_issuer, payFields.card_num) || currentUser,
+      cardBin,
+      cardNum,
+      binPicked: !!binRoot,
+      // [v1.99] 영수증 카드번호 앞자리 · 찍힌 뒤 4자리 · 앞자리로 고른 카드인지
       store,
       amount: amount || 0,
       // 영수증의 부가세 (면세 품목이 있으면 금액÷11과 다름). 없으면 금액÷11로 추정
@@ -9004,7 +9073,7 @@ function App() {
     return [ps.length ? `급여명세서로 보이는 사진(${ps.join('·')}번)` : '', ln.length ? `대출 화면으로 보이는 사진(${ln.join('·')}번)` : '', sv.length ? `저축 화면으로 보이는 사진(${sv.join('·')}번)` : ''].filter(Boolean).join(', ') + '을 읽지 못했어요. 그 사진만 다시 올려주세요.';
   };
   // 여러 장을 한 번에 읽은 결과 중 다음 결제를 확인 화면에. 남은 게 없으면 false
-  const readNextInQueue = () => {
+  const readNextInQueue = learned => {
     if (scanQueue.length === 0) {
       setQueueInfo({
         pos: 0,
@@ -9021,7 +9090,18 @@ function App() {
     }));
     setScanError('');
     setScanPreview(next.previews || []);
-    setScanResult(next.result);
+    // [v1.99] 방금 앞 결제에서 기억한 카드번호 앞자리와 같으면 그 카드로 (읽을 때는 아직 몰랐던 카드)
+    //   (버튼에서 바로 부르면 learned 자리에 클릭 이벤트가 옴 → bin이 있는 것만)
+    let res = next.result;
+    if (learned && typeof learned.bin === 'string' && res && res.kind === 'expense' && !res.fromSms && res.cardBin && !res.cardNum && !res.payTouched && binMatch(res.cardBin, learned.bin) && !payFieldsOf(res.pay).card_num) {
+      res = {
+        ...res,
+        pay: learned.pay,
+        binPicked: true,
+        payer: res.payerTouched ? res.payer : learned.owner || res.payer
+      };
+    }
+    setScanResult(res);
     return true;
   };
 
@@ -9067,6 +9147,35 @@ function App() {
       first_seen: getKSTDateTimeString().slice(0, 10)
     }];
   };
+  // [v1.99] 영수증 카드번호 앞자리를 이 결제의 카드에 기억 (번호가 있는 카드일 때만. 카드사만 아는 결제는 기억하지 않음)
+  //   → 다음 영수증부터 같은 앞자리면 그 카드로. 앞자리가 같은 다른 카드가 이미 있으면 둘 다 기억해서 자동으로 고르지 않음
+  //   돌려주는 값: 여러 장을 읽었을 때 다음 결제에 바로 쓸 { bin, pay, owner } (앞자리로 그 카드 하나만 찾아질 때만)
+  const learnCardBin = (sr, card) => {
+    if (!sr || !sr.cardBin || !card || !card.card_num) return null;
+    const bin = sr.cardBin;
+    const local = addCardBin(cards, card.card_issuer, card.card_num, bin);
+    const after = local || cards;
+    const root = resolveCardByBin(after, bin);
+    const mine = resolveCard(after, card.card_issuer, card.card_num);
+    if (local && !root && after.some(c => (c.bins || []).some(b => binMatch(b, bin)))) {
+      setTimeout(() => showToast(`ℹ️ 카드번호 앞자리가 ${fmtBin(bin)}인 카드가 둘이라 다음부터는 직접 골라 주세요 (⚙️ 카드 관리에서 아닌 쪽의 앞자리를 ✕로 지우면 다시 자동)`, 8000), 1800);
+    }
+    saveCards(cur => {
+      const next = addCardBin(cur, card.card_issuer, card.card_num, bin);
+      if (next) appLog('I', 'card', '영수증 카드번호 앞자리 기억', {
+        bin: bin.slice(0, 4) + '…',
+        card: card.card_num
+      });
+      return next;
+    }, {
+      silent: true
+    });
+    return root && mine && root.id === mine.id ? {
+      bin,
+      pay: `card:${root.issuer}|${root.num}`,
+      owner: root.owner || null
+    } : null;
+  };
   // 같은 결제로 보이는 기존 내역 (카드 문자·카드사 파일, 아직 품목이 없는 것)
   const SMS_UNKNOWN_STORES = ['승인', '취소', '카드결제가맹점', '미상가맹점', '알림']; // 문자에서 가맹점을 못 읽은 내역
   const findScanMergeTarget = sr => {
@@ -9074,6 +9183,8 @@ function App() {
     const day = normalizeDateString(sr.date).slice(0, 10);
     const time = normalizeDateString(sr.date).slice(11, 16);
     const srCard = payFieldsOf(sr.pay || 'none');
+    // [v1.99] 앞자리로 짐작한 카드(영수증에 뒤 4자리 없음, 사용자가 고르지 않음)는 카드 문자 내역과 번호가 달라도 다른 결제로 보지 않음
+    const guessed = !!sr.binPicked && !sr.cardNum && !sr.payTouched;
     // [v1.88] 번호가 맞거나, 카드 관리에서 이미 같은 카드로 연결된 번호면 '카드가 맞음' (예: 문자 0793 ↔ 영수증 737*를 한 번 합친 뒤)
     const srRoot = srCard.card_num ? resolveCard(cards, srCard.card_issuer, srCard.card_num) : null;
     const cardOk = e => cardNumLooseMatch(srCard.card_num, e.card_num) || !!(srRoot && e.card_num && (resolveCard(cards, e.card_issuer, e.card_num) || {}).id === srRoot.id);
@@ -9084,7 +9195,7 @@ function App() {
       // 둘 다 카드번호가 있는데 서로 안 맞으면 보통 다른 결제 (카드사 표기는 문자·영수증마다 달라 번호만 비교)
       //   [v1.88] 단 모바일·앱카드로 내면 영수증에는 다른 번호('…-737*'), 문자에는 실물 카드 번호('0793')가 찍혀 안 맞을 수 있음
       //   → 번호가 안 맞으면 둘 다 시각이 있고 3분 안 + 가맹점 이름이 같을(비슷할) 때만 같은 결제로 봄
-      const cardOff = !!(srCard.card_num && e.card_num && !cardOk(e));
+      const cardOff = !guessed && !!(srCard.card_num && e.card_num && !cardOk(e));
       if (srCard.pay_method === '현금' && e.pay_method === '카드') return false;
       const en = normalizeDateString(e.date);
       if (en.slice(0, 10) !== day) return false;
@@ -9107,7 +9218,7 @@ function App() {
     const ranked = candidates.sort((a, b) => (cardOk(b) ? 1 : 0) - (cardOk(a) ? 1 : 0) || sameStore(b) - sameStore(a) || gap(a) - gap(b));
     const best = ranked[0] || null;
     // [v1.88] 카드번호가 안 맞는 후보만 여럿이면(같은 시각·같은 금액을 다른 카드로 나눠 낸 더치페이 등) 어느 것인지 몰라 합치지 않음
-    if (best && srCard.card_num && best.card_num && !cardOk(best) && ranked.filter(e => e.card_num && !cardOk(e)).length > 1) return null;
+    if (best && !guessed && srCard.card_num && best.card_num && !cardOk(best) && ranked.filter(e => e.card_num && !cardOk(e)).length > 1) return null;
     return best;
   };
 
@@ -9137,6 +9248,8 @@ function App() {
   // 합칠 때 결제자: 직접 고른 사람 → 영수증 카드의 주인 → 카드 문자 내역의 결제자 그대로 (배우자가 찍어도 바뀌지 않게)
   const scanMergePayer = (sr, target) => {
     if (!target || sr.payerTouched) return sr.payer;
+    // [v1.99] 앞자리로 짐작한 카드면 그 카드 주인보다 카드 문자 내역의 결제자
+    if (sr.binPicked && !sr.cardNum && !sr.payTouched) return target.payer || sr.payer;
     const f = payFieldsOf(sr.pay || 'none');
     return cardOwner(cards, f.card_issuer, f.card_num) || target.payer || sr.payer;
   };
@@ -9239,7 +9352,8 @@ function App() {
       target: null
     } : scanMergeOf(sr); // [v1.89] [따로 등록]이면 합치지 않음 · [v1.91] 약한 짝은 사용자가 고를 때만
     const payFields = payFieldsOf(sr.kind === 'income' ? 'none' : sr.pay);
-    let ok;
+    let ok,
+      binCard = payFields; // [v1.99] 카드번호 앞자리를 기억할 카드 (합치면 남는 쪽 카드)
     if (sr.kind === 'income') {
       ok = await insertExpenseRows([{
         id: 'inc-' + Date.now(),
@@ -9264,8 +9378,14 @@ function App() {
       //   [v1.88] 번호가 서로 안 맞으면(모바일·앱카드) 문자 쪽 번호를 남김 → 다음 문자와도 같은 카드로 맞음
       const digits = n => (String(n || '').match(/[0-9]/g) || []).length;
       const sameRoot = (resolveCard(cards, payFields.card_issuer, payFields.card_num) || {}).id;
-      const cardOff = !!(target.card_num && payFields.card_num && !cardNumLooseMatch(payFields.card_num, target.card_num) && !(sameRoot && sameRoot === (resolveCard(cards, target.card_issuer, target.card_num) || {}).id));
+      // [v1.99] 영수증에 찍힌 번호일 때만 문자 카드와 '같은 카드'로 묶음 (앞자리로 짐작했거나 직접 고른 카드는 묶지 않음)
+      const printedNum = !!sr.cardNum && payFields.card_num === sr.cardNum;
+      const cardOff = printedNum && !!(target.card_num && payFields.card_num && !cardNumLooseMatch(payFields.card_num, target.card_num) && !(sameRoot && sameRoot === (resolveCard(cards, target.card_issuer, target.card_num) || {}).id));
       const keepTargetCard = cardOff || target.card_num && digits(target.card_num) >= digits(payFields.card_num);
+      binCard = keepTargetCard || !payFields.pay_method ? {
+        card_issuer: target.card_issuer || '',
+        card_num: target.card_num || ''
+      } : payFields;
       const linkPlan = cardOff ? receiptCardLink(cards, payFields, target) : null;
       ok = await updateExpenseRow(target.id, {
         store: sr.store,
@@ -9322,10 +9442,12 @@ function App() {
       pay: String(sr.pay || '').startsWith('card:') ? 'card' : sr.pay
     });
     if (ok) {
+      // [v1.99] 영수증 카드번호 앞자리를 이 결제의 카드에 기억 → 다음 영수증부터 그 카드로
+      const learned = sr.kind !== 'income' && !sr.fromSms && sr.cardBin ? learnCardBin(sr, binCard) : null;
       setScanResult(null);
       setScanPreview([]);
       if (!inPeriod(sr.date)) pickMonth(sr.date.slice(0, 7)); // 고른 기간 밖의 결제면 그 달로
-      if (!readNextInQueue()) setActiveTab('list'); // 남은 결제가 있으면 다음 확인 화면
+      if (!readNextInQueue(learned)) setActiveTab('list'); // 남은 결제가 있으면 다음 확인 화면
     }
   };
   const handleBulkParseSMS = async text => {
@@ -10649,7 +10771,7 @@ function App() {
     owner: payer || currentUser,
     at
   });
-  const payOptions = current => {
+  const payOptions = (current, bin) => {
     const opts = cardRootsList.map(r => ({
       value: `card:${r.issuer}|${r.num}`,
       label: `💳 ${cardDisplayName(r, cards)}${r.owner ? ` (${mName(r.owner)})` : ''}`
@@ -10666,10 +10788,11 @@ function App() {
     });
     if (current && !opts.some(o => o.value === current)) {
       const f = payFieldsOf(current);
-      const root = resolveCard(cards, f.card_issuer, f.card_num);
+      // [v1.99] 카드번호 앞자리만 있는 영수증은 카드사 이름만으로 카드를 짐작하지 않고 '앞자리 9440-9580'으로
+      const root = bin && !f.card_num ? null : resolveCard(cards, f.card_issuer, f.card_num);
       opts.unshift({
         value: current,
-        label: root ? `💳 ${cardDisplayName(root, cards)}${root.owner ? ` (${mName(root.owner)})` : ''}` : `💳 ${`${f.card_issuer || '카드'} ${f.card_num}`.trim()}${f.card_num ? ' · 새 카드(자동 등록)' : ''}`
+        label: root ? `💳 ${cardDisplayName(root, cards)}${root.owner ? ` (${mName(root.owner)})` : ''}` : `💳 ${`${f.card_issuer || '카드'} ${f.card_num}`.trim()}${f.card_num ? ' · 새 카드(자동 등록)' : bin ? ` · 앞자리 ${fmtBin(bin)}` : ''}`
       });
     }
     return opts;
@@ -12108,7 +12231,7 @@ function App() {
     className: "font-bold text-white text-base"
   }, "\uD83D\uDCB3 \uCE74\uB4DC \uAD00\uB9AC"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-slate-400 mt-0.5 leading-relaxed"
-  }, "\uCE74\uB4DC \uBB38\uC790\xB7\uC601\uC218\uC99D\xB7\uCE74\uB4DC\uC0AC \uD30C\uC77C\uC5D0\uC11C \uCC98\uC74C \uBCF4\uB294 \uCE74\uB4DC\uBC88\uD638(\uB4A4 4\uC790\uB9AC)\uB294 \uC790\uB3D9\uC73C\uB85C \uB4F1\uB85D\uB429\uB2C8\uB2E4. ", /*#__PURE__*/React.createElement("b", null, "*"), "\uB294 \uCE74\uB4DC\uC0AC\uAC00 \uAC00\uB9B0 \uC22B\uC790\uC608\uC694. \uAC19\uC740 \uCE74\uB4DC\uB294 \uD569\uCE58\uACE0 \uC8FC\uC778\uC744 \uC815\uD558\uBA74, \uADF8 \uCE74\uB4DC\uB85C \uACB0\uC81C\uD55C \uB0B4\uC5ED\uC758 \uACB0\uC81C\uC790\uAC00 \uC790\uB3D9\uC73C\uB85C \uC815\uD574\uC9D1\uB2C8\uB2E4.")), cardAdd === null || cardAdd.at ? /*#__PURE__*/React.createElement("button", {
+  }, "\uCE74\uB4DC \uBB38\uC790\xB7\uC601\uC218\uC99D\xB7\uCE74\uB4DC\uC0AC \uD30C\uC77C\uC5D0\uC11C \uCC98\uC74C \uBCF4\uB294 \uCE74\uB4DC\uBC88\uD638(\uB4A4 4\uC790\uB9AC)\uB294 \uC790\uB3D9\uC73C\uB85C \uB4F1\uB85D\uB429\uB2C8\uB2E4. ", /*#__PURE__*/React.createElement("b", null, "*"), "\uB294 \uCE74\uB4DC\uC0AC\uAC00 \uAC00\uB9B0 \uC22B\uC790\uC608\uC694. \uC601\uC218\uC99D\uC5D0 \uCE74\uB4DC\uBC88\uD638 \uC55E\uC790\uB9AC\uB9CC \uCC0D\uD788\uBA74(9440-9580-****-****) \uD655\uC778 \uD654\uBA74\uC5D0\uC11C \uCE74\uB4DC\uB97C \uD55C \uBC88 \uACE0\uB97C \uB54C \uADF8 \uC55E\uC790\uB9AC\uB97C \uAE30\uC5B5\uD574\uC11C \uB2E4\uC74C\uBD80\uD130 \uADF8 \uCE74\uB4DC\uB85C \uACE8\uB77C\uC694. \uAC19\uC740 \uCE74\uB4DC\uB294 \uD569\uCE58\uACE0 \uC8FC\uC778\uC744 \uC815\uD558\uBA74, \uADF8 \uCE74\uB4DC\uB85C \uACB0\uC81C\uD55C \uB0B4\uC5ED\uC758 \uACB0\uC81C\uC790\uAC00 \uC790\uB3D9\uC73C\uB85C \uC815\uD574\uC9D1\uB2C8\uB2E4.")), cardAdd === null || cardAdd.at ? /*#__PURE__*/React.createElement("button", {
     onClick: () => setCardAdd({
       issuer: '',
       num: '',
@@ -12188,7 +12311,26 @@ function App() {
       onClick: () => unlinkCard(m.id),
       className: "text-rose-400 font-bold ml-0.5",
       title: "\uB2E4\uB978 \uCE74\uB4DC\uBA74 \uC5F0\uACB0 \uD574\uC81C"
-    }, "\u2715"))))), /*#__PURE__*/React.createElement("div", {
+    }, "\u2715"))))), (() => {
+      // [v1.99] 이 카드로 기억한 영수증 카드번호 앞자리
+      const bins = groupCards.flatMap(m => (m.bins || []).map(b => [m.id, b]));
+      return bins.length > 0 && /*#__PURE__*/React.createElement("div", {
+        className: "flex gap-1.5 flex-wrap items-center",
+        "data-card-bins": root.id
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "text-[0.625rem] text-slate-500"
+      }, "\uC601\uC218\uC99D \uCE74\uB4DC\uBC88\uD638 \uC55E\uC790\uB9AC"), bins.map(([cid, b]) => /*#__PURE__*/React.createElement("span", {
+        key: cid + b,
+        className: "flex items-center gap-1 bg-slate-900 text-slate-300 px-2 py-0.5 rounded-md border border-slate-700",
+        "data-card-bin": b
+      }, /*#__PURE__*/React.createElement("b", {
+        className: "tracking-wider"
+      }, fmtBin(b)), /*#__PURE__*/React.createElement("button", {
+        onClick: () => removeCardBin(cid, b),
+        className: "text-rose-400 font-bold ml-0.5",
+        title: "\uC774 \uCE74\uB4DC\uAC00 \uC544\uB2C8\uBA74 \uC9C0\uC6B0\uAE30"
+      }, "\u2715"))));
+    })(), /*#__PURE__*/React.createElement("div", {
       className: "flex items-center justify-between gap-2"
     }, /*#__PURE__*/React.createElement("p", {
       className: "text-slate-500"
@@ -12575,16 +12717,39 @@ function App() {
         setScanResult({
           ...scanResult,
           pay: v,
+          payTouched: true,
           payer: cardOwner(cards, f.card_issuer, f.card_num) || scanResult.payer
         });
       },
       className: "w-full bg-slate-900 border border-slate-700 rounded-lg px-1 py-1.5 text-slate-200 mt-0.5"
-    }, payOptions(scanResult.pay).map(o => /*#__PURE__*/React.createElement("option", {
+    }, payOptions(scanResult.pay, scanResult.cardNum ? '' : scanResult.cardBin).map(o => /*#__PURE__*/React.createElement("option", {
       key: o.value,
       value: o.value
     }, o.label)), /*#__PURE__*/React.createElement("option", {
       value: PAY_ADD
-    }, "\uFF0B \uCE74\uB4DC \uC9C1\uC811 \uCD94\uAC00\u2026")), !scanInc && cardAdd && cardAdd.at === 'scan' && cardAddFormEl())), !scanInc && /*#__PURE__*/React.createElement("div", {
+    }, "\uFF0B \uCE74\uB4DC \uC9C1\uC811 \uCD94\uAC00\u2026")), !scanInc && cardAdd && cardAdd.at === 'scan' && cardAddFormEl(), !scanInc && !scanResult.fromSms && scanResult.cardBin && !scanResult.cardNum && (() => {
+      // [v1.99] 카드번호 앞자리만 찍힌 영수증: 어느 카드로 기억할지 알려 줌
+      const bin = fmtBin(scanResult.cardBin);
+      const f = target && target.card_num ? {
+        card_issuer: target.card_issuer || '',
+        card_num: target.card_num
+      } : payFieldsOf(scanResult.pay);
+      const cur = f.card_num ? resolveCard(cards, f.card_issuer, f.card_num) : null;
+      const known = resolveCardByBin(cards, scanResult.cardBin);
+      const cls = 'text-[0.625rem] mt-1 leading-relaxed';
+      if (cur && known && known.id === cur.id) return target ? null : /*#__PURE__*/React.createElement("p", {
+        className: `${cls} text-sky-300`,
+        "data-bin-hint": "picked"
+      }, "\uD83D\uDCB3 \uCE74\uB4DC\uBC88\uD638 \uC55E\uC790\uB9AC\uAC00 ", bin, "\uC778 \uCE74\uB4DC\uB77C\uC11C \uACE8\uB790\uC5B4\uC694. \uB2E4\uB978 \uCE74\uB4DC\uBA74 \uC704\uC5D0\uC11C \uBC14\uAFD4 \uC8FC\uC138\uC694.");
+      if (cur) return /*#__PURE__*/React.createElement("p", {
+        className: `${cls} text-sky-300`,
+        "data-bin-hint": target ? 'merge' : 'learn'
+      }, "\uD83D\uDCB3 ", target ? '합치면' : '저장하면', " \uCE74\uB4DC\uBC88\uD638 \uC55E\uC790\uB9AC ", bin, " \u2192 ", target ? '카드 내역의 카드' : '이 카드', "(", cardDisplayName(cur, cards), ")\uB85C \uAE30\uC5B5\uD574\uC11C \uB2E4\uC74C\uBD80\uD130 \uC790\uB3D9\uC73C\uB85C \uACE8\uB77C\uC694.");
+      return /*#__PURE__*/React.createElement("p", {
+        className: `${cls} text-amber-300`,
+        "data-bin-hint": "new"
+      }, "\uD83D\uDCA1 \uC601\uC218\uC99D\uC5D0 \uCE74\uB4DC\uBC88\uD638 \uC55E\uC790\uB9AC(", bin, ")\uB9CC \uCC0D\uD600 \uC788\uC5B4\uC694. \uC704\uC5D0\uC11C \uC774 \uACB0\uC81C\uC758 \uCE74\uB4DC\uB97C \uACE0\uB974\uBA74 \uB2E4\uC74C\uBD80\uD130 \uC774 \uC55E\uC790\uB9AC\uB294 \uADF8 \uCE74\uB4DC\uB85C \uC790\uB3D9\uC73C\uB85C \uACE8\uB77C\uC694.");
+    })())), !scanInc && /*#__PURE__*/React.createElement("div", {
       className: "bg-slate-900 p-2.5 rounded-lg border border-slate-800 space-y-1.5 max-h-72 overflow-y-auto"
     }, /*#__PURE__*/React.createElement("div", {
       className: "flex justify-between items-center gap-2"
