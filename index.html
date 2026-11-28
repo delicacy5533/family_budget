@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>밑빠진독 v1.99</title>
+  <title>밑빠진독 v2.01</title>
   <!-- PWA: 홈 화면에 추가하면 앱처럼 실행 -->
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#0f172a" />
@@ -60,7 +60,7 @@ const START_TABS = [['list', '📋 내역'], ['stats', '📊 통계'], ['input',
 
 const SUPABASE_URL = 'https://lkmhimcvtevmpnzoccax.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dLOvYlQtvmUEzVpU89jxmw_RT62v5NL';
-const APP_VERSION = 'v1.99';
+const APP_VERSION = 'v2.01';
 // 🐸 앱 아이콘 (밑 빠진 독을 막는 두꺼비, v1.75 그림) — 내려받은 html 파일에서도 보이게 그림을 코드에 넣어 둠
 const APP_ICON_URI = `data:image/svg+xml;charset=utf-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"%3E%3Cdefs%3E%3ClinearGradient id="bg" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23312e81"/%3E%3Cstop offset="1" stop-color="%235b21b6"/%3E%3C/linearGradient%3E%3ClinearGradient id="jar" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="%23b8693a"/%3E%3Cstop offset="1" stop-color="%237a3b1c"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="512" height="512" rx="112" fill="url(%23bg)"/%3E%3Cg transform="translate(256 262) scale(0.86) translate(-256 -262)"%3E%3Cg%3E%3Ccircle cx="256" cy="74" r="38" fill="%23fbbf24"/%3E%3Ccircle cx="256" cy="74" r="30" fill="none" stroke="%23f59e0b" stroke-width="5"/%3E%3Ctext x="256" y="90" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="44" fill="%2392400e"%3E%E2%82%A9%3C/text%3E%3C/g%3E%3Cpath d="M 198 138 C 146 156, 110 196, 112 254 C 114 322, 156 378, 194 404 L 318 404 C 356 378, 398 322, 400 254 C 402 196, 366 156, 314 138 Z" fill="url(%23jar)"/%3E%3Cpath d="M 150 214 C 176 202, 196 226, 222 214 C 248 202, 264 226, 290 214 C 316 202, 336 226, 362 214" fill="none" stroke="%23e9c49a" stroke-width="7" stroke-linecap="round" opacity="0.85"/%3E%3Cpath d="M 150 196 C 140 240, 146 300, 178 352" fill="none" stroke="%23f3d3ad" stroke-width="12" stroke-linecap="round" opacity="0.35"/%3E%3Crect x="178" y="112" width="156" height="34" rx="16" fill="%236b3518"/%3E%3Cellipse cx="256" cy="118" rx="64" ry="9" fill="%232a1408"/%3E%3Cg%3E%3Cellipse cx="180" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="332" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="256" cy="414" rx="100" ry="56" fill="%2365a30d"/%3E%3Cellipse cx="256" cy="430" rx="64" ry="28" fill="%23d9f99d" opacity="0.6"/%3E%3Ccircle cx="208" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="304" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="208" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="304" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="212" cy="366" r="9" fill="%230f172a"/%3E%3Ccircle cx="300" cy="366" r="9" fill="%230f172a"/%3E%3Cpath d="M 214 410 Q 256 444 298 410" fill="none" stroke="%231a2e05" stroke-width="7" stroke-linecap="round"/%3E%3Ccircle cx="196" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="316" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="236" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="280" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="176" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="336" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="170" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="342" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="256" cy="376" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="190" cy="342" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="322" cy="342" r="5" fill="%234d7c0f"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E `;
 // ★ 이 앱이 필요로 하는 DB 스키마 버전 (Supabase의 schema_meta.schema_version과 비교)
@@ -962,6 +962,50 @@ function seedNewDefaultSubs(cats) {
 
 // 가맹점 이름으로 분류. 사용자가 그 분류를 지웠으면 '기타'(없으면 첫 분류)로
 // 🏷️ 가족이 기억시킨 가게 분류 (family_config.store_rules): { 정리한 가게 이름: { c, s } 또는 { skip: true } } — 단어 규칙보다 먼저 적용
+// [v2.01] 직접 입력 가게 이름 자동완성: 한글은 자모로 풀어서 비교 (치는 중인 '스탑'도 '스타벅스'와 맞음) · 초성만 친 것('ㄱㅂㅊ')은 초성끼리
+const HANGUL_CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const HANGUL_JUNG = ['ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ', 'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅗㅏ', 'ㅗㅐ', 'ㅗㅣ', 'ㅛ', 'ㅜ', 'ㅜㅓ', 'ㅜㅔ', 'ㅜㅣ', 'ㅠ', 'ㅡ', 'ㅡㅣ', 'ㅣ'];
+const HANGUL_JONG = ['', 'ㄱ', 'ㄲ', 'ㄱㅅ', 'ㄴ', 'ㄴㅈ', 'ㄴㅎ', 'ㄷ', 'ㄹ', 'ㄹㄱ', 'ㄹㅁ', 'ㄹㅂ', 'ㄹㅅ', 'ㄹㅌ', 'ㄹㅍ', 'ㄹㅎ', 'ㅁ', 'ㅂ', 'ㅂㅅ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+const JAMO_SPLIT = {
+  'ㅘ': 'ㅗㅏ',
+  'ㅙ': 'ㅗㅐ',
+  'ㅚ': 'ㅗㅣ',
+  'ㅝ': 'ㅜㅓ',
+  'ㅞ': 'ㅜㅔ',
+  'ㅟ': 'ㅜㅣ',
+  'ㅢ': 'ㅡㅣ',
+  'ㄳ': 'ㄱㅅ',
+  'ㄵ': 'ㄴㅈ',
+  'ㄶ': 'ㄴㅎ',
+  'ㄺ': 'ㄹㄱ',
+  'ㄻ': 'ㄹㅁ',
+  'ㄼ': 'ㄹㅂ',
+  'ㄽ': 'ㄹㅅ',
+  'ㄾ': 'ㄹㅌ',
+  'ㄿ': 'ㄹㅍ',
+  'ㅀ': 'ㄹㅎ',
+  'ㅄ': 'ㅂㅅ'
+};
+function toJamo(str) {
+  let out = '';
+  for (const ch of String(str || '').toLowerCase()) {
+    const c = ch.charCodeAt(0) - 0xAC00;
+    if (c >= 0 && c < 11172) out += HANGUL_CHO[Math.floor(c / 588)] + HANGUL_JUNG[Math.floor(c % 588 / 28)] + HANGUL_JONG[c % 28];else if (!/\s/.test(ch)) out += JAMO_SPLIT[ch] || ch;
+  }
+  return out;
+}
+function toChoseong(str) {
+  let out = '';
+  for (const ch of String(str || '').toLowerCase()) {
+    const c = ch.charCodeAt(0) - 0xAC00;
+    if (c >= 0 && c < 11172) out += HANGUL_CHO[Math.floor(c / 588)];else if (/[ㄱ-ㅎ0-9a-z]/.test(ch)) out += ch;
+  }
+  return out;
+}
+// 추천하지 않는 내역: 다른 기록(대출·저축·급여명세서·경조사)이 만든 것, 가맹점을 못 읽은 이름
+const STORE_SUG_SKIP_SOURCES = ['대출상환', '저축', '급여명세서', '경조사'];
+const STORE_SUG_SKIP_NAMES = ['승인', '취소', '카드결제가맹점', '미상가맹점', '알림', '영수증가맹점', '카드사가맹점', '입금'];
+const storeSugKey = name => String(name || '').trim().replace(/\s+/g, ' ').toLowerCase();
 const STORE_RULES = {
   current: {}
 };
@@ -1025,11 +1069,17 @@ function normalizeCardIssuer(raw) {
   if (rule) return rule[1];
   return p.replace(/\(.*?\)|(신용|체크)?카드(사)?|체크|신용|\s+/g, '').trim().slice(0, 12);
 }
+// [v2.00] 가린 자리를 0으로 찍는 단말기: '944095000000000' = 9440-95**-****-**** (오늘된장 마곡점 영수증)
+//   숫자만 15~16자리인 카드번호에서 0이 다섯 개 이상 이어진 곳은 가린 자리(*)로 봄 (진짜 카드번호에는 거의 없음)
+function cardMaskZeros(t) {
+  return /^[0-9]{15,16}$/.test(t) ? t.replace(/0{5,}/g, z => '*'.repeat(z.length)) : t;
+}
 // 영수증·파일의 카드번호 → 뒤 4자리 ('5181-85**-****-0625' → '0625', '1*3*' 그대로). 숫자가 없으면 ''
+//   [v2.00] '0000'은 0으로 가린 자리로 보고 쓰지 않음 (예전에는 가짜 카드 'BC 0000'이 생겼음)
 function normalizeCardNum(raw) {
-  const t = String(raw || '').replace(/[＊xX#•●]/g, '*').replace(/[^0-9*]/g, '');
+  const t = cardMaskZeros(String(raw || '').replace(/[＊xX#•●]/g, '*').replace(/[^0-9*]/g, ''));
   const last4 = t.slice(-4);
-  return last4.length === 4 && /[0-9]/.test(last4) ? last4 : '';
+  return last4.length === 4 && /[0-9]/.test(last4) && last4 !== '0000' ? last4 : '';
 }
 // 카드사 대표 발신번호 → 카드사 (문자에 카드사 이름이 없을 때만. 예: 롯데카드 'KT LOCA X구독 3*2*')
 const CARD_SENDER_ISSUER = {
@@ -1136,10 +1186,16 @@ const cardOwner = (cards, issuer, num) => {
 //   '9440-9580-****-****' → '94409580' · '9491-13**-****-****' → '949113' · '5181-85**-****-0625' → '518185'
 //   카드번호 전체 모양(숫자·* 12자리 이상)의 맨 앞 숫자 6~8자리만. 뒤 4자리('0625')·'1*3*'는 앞자리가 아님
 function cardBinOf(raw) {
-  const t = String(raw || '').replace(/[＊xX#•●]/g, '*').replace(/[^0-9*]/g, '');
+  const t = cardMaskZeros(String(raw || '').replace(/[＊xX#•●]/g, '*').replace(/[^0-9*]/g, '')); // [v2.00] 0으로 가린 번호도
   if (t.length < 12) return '';
   const m = t.match(/^[0-9]{6,}/);
   return m ? m[0].slice(0, 8) : '';
+}
+// [v2.00] 가린 자리 없이 앞 숫자만 온 번호('94409500'): 끝의 00(두 개 이상)은 0으로 가린 자리일 수 있어 빼고 앞자리로 (6자리 아래로는 줄이지 않음)
+function frontBinOf(t) {
+  const fb = String(t || '').slice(0, 8),
+    trimmed = fb.replace(/0{2,}$/, '');
+  return trimmed.length >= 6 ? trimmed : fb.slice(0, 6);
 }
 // 앞자리 비교: 짧은 쪽 길이(6자리 이상)만큼 같으면 같은 앞자리 ('94409580' ↔ '944095')
 const binMatch = (a, b) => {
@@ -1148,7 +1204,12 @@ const binMatch = (a, b) => {
     n = Math.min(x.length, y.length);
   return n >= 6 && x.slice(0, n) === y.slice(0, n);
 };
-const fmtBin = b => String(b || '').replace(/^(\d{4})(\d{1,4})$/, '$1-$2'); // '94409580' → '9440-9580'
+// '94409580' → '9440-9580' · [v2.00] 6~7자리면 모르는 자리를 *로 ('944095' → '9440-95**')
+const fmtBin = b => {
+  const x = String(b || '');
+  const y = x.length >= 6 && x.length < 8 ? x + '*'.repeat(8 - x.length) : x;
+  return y.replace(/^([0-9*]{4})([0-9*]{1,4})$/, '$1-$2');
+};
 // 앞자리를 기억한 카드 묶음의 대표 카드. 앞자리가 같은 묶음이 둘 이상이면(가족카드처럼 같은 상품) 모름 → null
 function resolveCardByBin(cards, bin) {
   if (!bin || !Array.isArray(cards)) return null;
@@ -1695,6 +1756,16 @@ const EMBEDDED_SQL_SCRIPT = "-- ================================================
 // ▼▼▼ [버전 히스토리 붙여넣는 공간 시작] (업데이트 시 이 블록을 교체하세요) ▼▼▼
 // =====================================================================
 const VERSION_HISTORY = [{
+  version: 'v2.01',
+  date: '2026-11-26',
+  title: '✍️ 직접 입력: 가게 이름 자동완성',
+  changes: ["[입력] 직접 입력의 '가게 / 내용'(수입은 '보낸 곳 / 내용')을 치면 예전 내역에서 가게를 추천: 앞부분이 같은 곳 → 낱말 첫머리가 같은 곳 → 가운데에 든 곳 순, 같으면 자주·최근 쓴 곳 먼저 · 직접 입력으로 넣은 적 있는 곳을 더 위로", "[입력] 한글은 치는 중에도 찾음('스탑' → 스타벅스) · 초성으로도 찾음('ㄱㅂㅊ' → 김밥천국) · 빈 칸을 누르면 자주 쓴 곳 5곳", "[입력] 추천을 고르면 가게 이름 + 분류(기억한 가게 분류 → 예전에 가장 많이 쓴 분류) + 이 결제자가 그 가게를 직접 입력할 때 쓴 결제 수단(현금·계좌이체·카드)을 채우고 금액 칸으로. 분류·결제 수단을 먼저 직접 골랐으면 그대로 · 예전 이름을 똑같이 치기만 해도 분류는 채움", "[입력] 아는 가게면 금액 칸 아래에 '최근 금액' 버튼(최근 3가지) → 누르면 금액에 넣음", "[입력] 대출 상환·저축·급여명세서·경조사 기록이 만든 내역과 '승인'·'미상가맹점' 같은 이름은 추천하지 않음"]
+}, {
+  version: 'v2.00',
+  date: '2026-11-23',
+  title: '💳 가린 자리를 0으로 찍는 영수증 카드번호',
+  changes: ["[영수증] 가린 자리를 *가 아니라 0으로 찍는 단말기('944095000000000' = 9440-95**-****-****, 오늘된장 마곡점)의 카드번호를 진짜 번호로 읽어 가짜 카드 'BC 0000'을 새로 만들고 앞자리도 9440-9500으로 기억하던 문제 → 숫자만 15~16자리인 번호에서 0이 다섯 개 이상 이어진 곳은 가린 자리로 봄 → 앞자리 944095로 카드를 알아봄 (기억한 9440-9580과 같은 앞자리)", "[영수증] 뒤 4자리 '0000'은 카드번호로 쓰지 않음 (예전 서버 함수가 0으로 가린 번호의 끝을 '0000'으로 넘겨줄 때도) · 가린 자리 없이 앞 숫자만 온 번호('94409500')는 끝의 00을 빼고 앞자리로 (944095) · 앞자리가 6~7자리만 보이면 '9440-95**'처럼 표시 · 카드사 파일의 카드번호 칸도 같은 규칙", "[카드 관리] 번호가 '0000'인 카드에 '0으로 가린 영수증 번호일 수 있음' 안내 (맞는 카드로 합치거나, 내역의 결제 수단을 바꾼 뒤 삭제)"]
+}, {
   version: 'v1.99',
   date: '2026-11-23',
   title: '💳 영수증 카드번호 앞자리로 카드 알아보기',
@@ -3127,7 +3198,9 @@ function App() {
     STORE_RULES.current = m;
     setStoreRulesState(m);
   };
-  const [showUncat, setShowUncat] = useState(false); // 🏷️ 미분류 정리 창
+  const [showUncat, setShowUncat] = useState(false);
+  const [manualSugOpen, setManualSugOpen] = useState(false); // [v2.01] 직접 입력 가게 추천 목록
+  const manualAmtRef = useRef(null); // [v2.01] 추천을 고르면 금액 칸으로       // 🏷️ 미분류 정리 창
   const [photoEdit, setPhotoEdit] = useState(null); // ✂️ 사진 돌리기·자르기 { files, key }
   const [uncatPick, setUncatPick] = useState({}); // 가게 묶음 key → 'cat›sub'
   const [budgetEdit, setBudgetEdit] = useState(null);
@@ -8247,7 +8320,10 @@ function App() {
         pay: v,
         payer: owner || f.payer
       } : f;
-      if (at === 'manual') setManual(set);else if (at === 'scan') setScanResult(f => f ? {
+      if (at === 'manual') setManual(f => f ? {
+        ...set(f),
+        payTouched: true
+      } : f);else if (at === 'scan') setScanResult(f => f ? {
         ...set(f),
         payTouched: true
       } : f);else if (at) setEditForm(set);
@@ -8837,7 +8913,7 @@ function App() {
     const frontOnly = /^[0-9]{6,11}$/.test(cardDigits);
     const cardNum = isMembership || frontOnly ? '' : normalizeCardNum(r.card_number);
     // [v1.99] 카드번호 앞자리: 뒤 4자리가 가려진 영수증('9440-9580-****-****')은 그 앞자리를 기억한 카드로 (카드 주인이 있으면 결제자도)
-    const cardBin = isMembership || r.pay_method === '현금' ? '' : frontOnly ? cardDigits.slice(0, 8) : cardBinOf(r.card_number);
+    const cardBin = isMembership || r.pay_method === '현금' ? '' : frontOnly ? frontBinOf(cardDigits) : cardBinOf(r.card_number);
     const binRoot = !cardNum && cardBin ? resolveCardByBin(cards, cardBin) : null;
     const pay = r.pay_method === '현금' ? 'cash' : binRoot ? `card:${binRoot.issuer}|${binRoot.num}` : cardNum || cardIssuer || cardBin || r.pay_method === '카드' && !isMembership ? `card:${cardIssuer}|${cardNum}` : 'none';
     const payFields = payFieldsOf(pay);
@@ -10655,6 +10731,171 @@ function App() {
 
   // 카드 목록 화면·결제 수단 선택용
   const cardRootsList = cards.filter(c => cardRoot(cards, c).id === c.id);
+  // [v2.01] ✍️ 직접 입력 가게 자동완성: 예전 내역의 가게(지출·수입 따로) — 내역이 바뀔 때만 다시 셈
+  //   가게마다: 가장 최근 표기 · 횟수(전체·최근 120일·직접 입력) · 가장 많이 쓴 분류 · 최근 금액 3가지 · 직접 입력 때의 결제자별 결제 수단
+  const storeSugIndex = useMemo(() => {
+    const maps = {
+      expense: new Map(),
+      income: new Map()
+    };
+    const today = Date.parse(getKSTDateTimeString().slice(0, 10));
+    for (const e of expenses) {
+      const name = String(e.store || '').trim().replace(/\s+/g, ' ');
+      if (name.length < 2 || STORE_SUG_SKIP_NAMES.includes(name) || STORE_SUG_SKIP_SOURCES.includes(e.source)) continue;
+      const kind = isIncome(e) ? 'income' : 'expense';
+      const key = name.toLowerCase();
+      let g = maps[kind].get(key);
+      if (!g) {
+        g = {
+          key,
+          name,
+          n: 0,
+          recent: 0,
+          manual: 0,
+          last: '',
+          cats: {},
+          amounts: [],
+          pays: {}
+        };
+        maps[kind].set(key, g);
+      }
+      const d = normalizeDateString(e.date);
+      g.n++;
+      if (e.source === '직접입력') g.manual++;
+      if ((today - Date.parse(d.slice(0, 10))) / 86400000 <= 120) g.recent++;
+      if (d >= g.last) {
+        g.last = d;
+        g.name = name;
+      } // 가장 최근 표기로
+      const ck = `${e.category}›${e.sub_category || ''}`;
+      g.cats[ck] = (g.cats[ck] || 0) + 1;
+      if (Number(e.amount) > 0) g.amounts.push([d, Number(e.amount)]);
+      if (kind === 'expense' && e.source === '직접입력') {
+        const pk = `${e.payer || ''}§${payValueOf(e)}`;
+        g.pays[pk] = (g.pays[pk] || 0) + 1;
+      }
+    }
+    const finish = m => [...m.values()].map(g => {
+      const cat = Object.entries(g.cats).filter(([k]) => !/^기타(\/미분류)?›(미분류)?$/.test(k)).sort((a, b) => b[1] - a[1])[0];
+      const amounts = [...new Set(g.amounts.sort((a, b) => b[0].localeCompare(a[0])).map(x => x[1]))].slice(0, 3);
+      return {
+        ...g,
+        cat: cat ? cat[0] : '',
+        amounts,
+        jamo: toJamo(g.name),
+        cho: toChoseong(g.name),
+        words: g.name.split(/[\s()（）\[\]·,/]+/).filter(Boolean).map(toJamo),
+        score: g.manual * 3 + g.recent * 2 + g.n
+      };
+    }).sort((a, b) => b.score - a.score || b.last.localeCompare(a.last));
+    return {
+      expense: finish(maps.expense),
+      income: finish(maps.income)
+    };
+  }, [expenses]);
+  const pastStoreOf = (name, kind) => {
+    const k = storeSugKey(name);
+    return k ? (storeSugIndex[kind === 'income' ? 'income' : 'expense'] || []).find(g => g.key === k) || null : null;
+  };
+  // 찾기: 앞부분 같음(0) → 낱말 첫머리(1) → 가운데(2), 같은 순위는 자주·최근 쓴 곳 먼저. 빈 칸이면 자주 쓴 곳 5곳
+  const storeSuggestions = (q, kind) => {
+    const list = storeSugIndex[kind === 'income' ? 'income' : 'expense'] || [];
+    const raw = String(q || '').trim();
+    if (!raw) return list.slice(0, 5).map(g => ({
+      g,
+      rank: 0
+    }));
+    const flat = raw.replace(/\s+/g, '');
+    const onlyCho = /^[ㄱ-ㅎ]+$/.test(flat);
+    const qj = onlyCho ? flat : toJamo(raw);
+    const out = [];
+    for (const g of list) {
+      let rank = -1;
+      if (onlyCho) {
+        const i = g.cho.indexOf(qj);
+        rank = i === 0 ? 0 : i > 0 ? 2 : -1;
+      } else if (g.jamo.startsWith(qj)) rank = 0;else if (g.words.some(w => w.startsWith(qj))) rank = 1;else if (g.jamo.includes(qj)) rank = 2;
+      if (rank >= 0) out.push({
+        g,
+        rank
+      });
+    }
+    return out.sort((a, b) => a.rank - b.rank || b.g.score - a.g.score || b.g.last.localeCompare(a.g.last)).slice(0, 6);
+  };
+  // 그 가게의 분류: 기억한 가게 분류 → 예전에 가장 많이 쓴 분류 (기타 › 미분류는 빼고). 없으면 null
+  const pastStoreCat = (name, inc) => {
+    const g = pastStoreOf(name, inc ? 'income' : 'expense');
+    if (!g) return null;
+    const list = inc ? incomeCategories : categories;
+    if (!inc) {
+      const mem = STORE_RULES.current[storeRuleKey(g.name)];
+      if (mem && mem.c && list.some(c => c.name === mem.c)) return classifyStoreAndText(g.name, categories);
+    }
+    const [pc, ps] = String(g.cat || '').split('›');
+    const c = pc ? list.find(x => x.name === pc) : null;
+    return c ? {
+      category: c.name,
+      sub_category: c.subs.includes(ps) ? ps : c.subs[0] || ''
+    } : null;
+  };
+  const payRootValue = v => {
+    if (!String(v).startsWith('card:')) return v;
+    const f = payFieldsOf(v);
+    const r = resolveCard(cards, f.card_issuer, f.card_num);
+    return r ? `card:${r.issuer}|${r.num}` : v;
+  };
+  // 추천을 고르면: 가게 이름 + 분류(직접 고르기 전이면) + 이 결제자가 그 가게를 직접 입력할 때 쓴 결제 수단(직접 고르기 전이면) → 금액 칸으로
+  const applyStoreSuggestion = g => {
+    setManual(m => {
+      if (!m) return m;
+      const inc = m.kind === 'income';
+      const def = manualDefaults(inc ? 'income' : 'expense');
+      const next = {
+        ...m,
+        store: g.name
+      };
+      if (!m.catTouched) {
+        const cat = pastStoreCat(g.name, inc) || (inc && INCOME_RULES.some(r => r.test.test(g.name)) ? classifyIncome(g.name, incomeCategories) : null) || (!inc && CLASSIFY_RULES.some(r => r.test(g.name)) ? classifyStoreAndText(g.name, categories) : null);
+        if (cat) Object.assign(next, cat, {
+          catAuto: true
+        });else if (m.catAuto) Object.assign(next, {
+          category: def.category,
+          sub_category: def.sub_category,
+          catAuto: false
+        }); // 앞서 고른 가게의 분류는 되돌림
+      }
+      if (!inc && !m.payTouched) {
+        const best = Object.entries(g.pays).filter(([k]) => k.split('§')[0] === (m.payer || '')).sort((a, b) => b[1] - a[1])[0];
+        const v = best ? best[0].split('§').slice(1).join('§') : '';
+        if (v && v !== 'none') Object.assign(next, {
+          pay: payRootValue(v),
+          payAuto: true
+        });else if (m.payAuto) Object.assign(next, {
+          pay: def.pay,
+          payAuto: false
+        }); // 앞서 고른 가게의 결제 수단은 되돌림
+      }
+      next.sugKey = g.key; // 고른 가게 (이름을 바꾸기 전까지 목록을 다시 띄우지 않음)
+      return next;
+    });
+    setManualSugOpen(false);
+    appLog('I', 'input', '가게 추천 고름', {
+      n: g.n,
+      manual: g.manual
+    });
+    setTimeout(() => {
+      const el = manualAmtRef.current;
+      if (el && !el.value) el.focus();
+    }, 0);
+  };
+  const sugHl = (name, q) => {
+    const t = String(q || '').trim();
+    const i = t ? name.toLowerCase().indexOf(t.toLowerCase()) : -1;
+    return i < 0 ? name : /*#__PURE__*/React.createElement(React.Fragment, null, name.slice(0, i), /*#__PURE__*/React.createElement("b", {
+      className: "text-amber-200"
+    }, name.slice(i, i + t.length)), name.slice(i + t.length));
+  };
+  const storeSugMeta = g => [g.cat ? g.cat.replace('›', ' › ') : '', `${g.n}번${g.manual ? `(직접 ${g.manual})` : ''}`, g.last ? `최근 ${g.last.slice(5, 10).replace('-', '/')}` : '', g.amounts[0] ? `${g.amounts[0].toLocaleString()}원` : ''].filter(Boolean).join(' · ');
   const expenseRootMap = useMemo(() => {
     const m = new Map();
     for (const e of expenses) {
@@ -12311,7 +12552,13 @@ function App() {
       onClick: () => unlinkCard(m.id),
       className: "text-rose-400 font-bold ml-0.5",
       title: "\uB2E4\uB978 \uCE74\uB4DC\uBA74 \uC5F0\uACB0 \uD574\uC81C"
-    }, "\u2715"))))), (() => {
+    }, "\u2715"))))), groupCards.some(m => m.num === '0000') &&
+    /*#__PURE__*/
+    // [v2.00] 예전 버전이 0으로 가린 영수증 번호('944095000000000')의 끝을 카드번호로 써서 만든 카드일 수 있음
+    React.createElement("p", {
+      className: "text-[0.625rem] text-amber-300 leading-relaxed",
+      "data-card-zero": true
+    }, "\u26A0\uFE0F \uBC88\uD638 '0000'\uC740 \uAC00\uB9B0 \uC790\uB9AC\uB97C 0\uC73C\uB85C \uCC0D\uC740 \uC601\uC218\uC99D \uBC88\uD638\uC77C \uC218 \uC788\uC5B4\uC694. \uADF8 \uB0B4\uC5ED\uC758 \uCE74\uB4DC\uAC00 \uB9DE\uC73C\uBA74 \uC544\uB798 [\uD83D\uDD17 \uAC19\uC740 \uCE74\uB4DC\uB85C \uD569\uCE58\uAE30\u2026]\uB85C \uD569\uCE58\uACE0, \uC544\uB2C8\uBA74 \uB0B4\uC5ED\uC758 \uACB0\uC81C \uC218\uB2E8\uC744 \uBC14\uAFBC \uB4A4 \uC774 \uCE74\uB4DC\uB97C \uC0AD\uC81C\uD558\uC138\uC694."), (() => {
       // [v1.99] 이 카드로 기억한 영수증 카드번호 앞자리
       const bins = groupCards.flatMap(m => (m.bins || []).map(b => [m.id, b]));
       return bins.length > 0 && /*#__PURE__*/React.createElement("div", {
@@ -13788,16 +14035,65 @@ function App() {
           ...manual,
           store
         };
+        // [v2.01] 추천으로 채운 분류·결제 수단은 가게 이름을 바꾸면 처음 값으로 (아래 규칙·예전 분류가 다시 채움)
+        if (manual.sugKey && storeSugKey(store) !== manual.sugKey) {
+          const def = manualDefaults(manual.kind);
+          next.sugKey = '';
+          if (manual.payAuto && !manual.payTouched) Object.assign(next, {
+            pay: def.pay,
+            payAuto: false
+          });
+          if (manual.catAuto && !manual.catTouched) Object.assign(next, {
+            category: def.category,
+            sub_category: def.sub_category,
+            catAuto: false
+          });
+        }
         // 분류를 직접 고르기 전에는 이름으로 자동 분류 (꽃집 → 경조사/선물, '상여' → 급여 › 상여 등). 규칙에 없으면 그대로
         if (!manual.catTouched) {
           if (inc && INCOME_RULES.some(r => r.test.test(store))) Object.assign(next, classifyIncome(store, incomeCategories));
           if (!inc && CLASSIFY_RULES.some(r => r.test(store))) Object.assign(next, classifyStoreAndText(store, categories));
         }
+        // [v2.01] 예전에 쓴 가게 이름과 똑같으면 그 가게의 분류 (기억한 분류 → 예전에 가장 많이 쓴 분류)
+        if (!manual.catTouched) {
+          const past = pastStoreCat(store, inc);
+          if (past) Object.assign(next, past);
+        }
         setManual(next);
+        setManualSugOpen(true);
+      },
+      onFocus: () => setManualSugOpen(true),
+      onBlur: () => setTimeout(() => setManualSugOpen(false), 200),
+      onKeyDown: e => {
+        if (e.key === 'Escape') setManualSugOpen(false);
       },
       placeholder: inc ? '예: (주)회사 급여, 엄마 용돈' : '예: 김OO 결혼식 축의금',
       className: inp
-    })), /*#__PURE__*/React.createElement("div", {
+    }), manualSugOpen && !manual.smsRow && (() => {
+      // [v2.01] 예전 내역에서 가게 추천 (누르면 이름·분류·결제 수단을 채움)
+      const q = String(manual.store || '');
+      const sugs = storeSuggestions(q, manual.kind);
+      if (!sugs.length || manual.sugKey && storeSugKey(q) === manual.sugKey) return null;
+      return /*#__PURE__*/React.createElement("div", {
+        className: "mt-1 bg-slate-950 border border-slate-700 rounded-lg overflow-hidden",
+        "data-store-sugs": true
+      }, !q.trim() && /*#__PURE__*/React.createElement("p", {
+        className: "px-2.5 pt-1.5 pb-0.5 text-[0.625rem] text-slate-500"
+      }, "\uD83D\uDD58 \uC790\uC8FC \uC4F4 \uACF3 (\uC608\uC804 \uB0B4\uC5ED)"), sugs.map(({
+        g
+      }) => /*#__PURE__*/React.createElement("button", {
+        key: g.key,
+        type: "button",
+        onMouseDown: e => e.preventDefault(),
+        onClick: () => applyStoreSuggestion(g),
+        className: "w-full text-left px-2.5 py-1.5 border-t border-slate-800 first:border-t-0 active:bg-slate-800",
+        "data-store-sug": g.name
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "block text-xs text-slate-100 font-bold truncate"
+      }, sugHl(g.name, q)), /*#__PURE__*/React.createElement("span", {
+        className: "block text-[0.625rem] text-slate-500 truncate"
+      }, storeSugMeta(g)))));
+    })()), /*#__PURE__*/React.createElement("div", {
       className: "grid grid-cols-2 gap-2"
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
       className: "text-[0.6875rem] text-slate-400"
@@ -13809,6 +14105,7 @@ function App() {
         amount: e.target.value.replace(/[^0-9-]/g, '')
       }),
       placeholder: "100000",
+      ref: manualAmtRef,
       className: inp + ' font-bold'
     })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
       className: "text-[0.6875rem] text-slate-400"
@@ -13820,7 +14117,25 @@ function App() {
         date: e.target.value.replace('T', ' ')
       }),
       className: inp
-    }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    }))), (() => {
+      // [v2.01] 아는 가게면 최근 금액 3가지 (누르면 금액 칸에)
+      const g = !manual.smsRow ? pastStoreOf(manual.store, manual.kind) : null;
+      if (!g || !g.amounts.length) return null;
+      return /*#__PURE__*/React.createElement("div", {
+        className: "flex flex-wrap items-center gap-1",
+        "data-amount-chips": true
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "text-[0.625rem] text-slate-500"
+      }, "\uCD5C\uADFC \uAE08\uC561"), g.amounts.map(a => /*#__PURE__*/React.createElement("button", {
+        key: a,
+        type: "button",
+        onClick: () => setManual(m => m ? {
+          ...m,
+          amount: String(a)
+        } : m),
+        className: `px-2 py-0.5 rounded-full border text-[0.6875rem] ${String(manual.amount) === String(a) ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-200'}`
+      }, a.toLocaleString(), "\uC6D0")));
+    })(), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
       className: "text-[0.6875rem] text-slate-400"
     }, "\uBD84\uB958"), /*#__PURE__*/React.createElement("div", {
       className: "flex gap-1 mt-0.5"
@@ -13881,6 +14196,7 @@ function App() {
         setManual({
           ...manual,
           pay: v,
+          payTouched: true,
           payer: cardOwner(cards, f.card_issuer, f.card_num) || manual.payer
         });
       },
