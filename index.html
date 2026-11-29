@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>밑빠진독 v2.02</title>
+  <title>밑빠진독 v2.03</title>
   <!-- PWA: 홈 화면에 추가하면 앱처럼 실행 -->
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#0f172a" />
@@ -60,10 +60,11 @@ const START_TABS = [['list', '📋 내역'], ['stats', '📊 통계'], ['input',
 
 const SUPABASE_URL = 'https://lkmhimcvtevmpnzoccax.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dLOvYlQtvmUEzVpU89jxmw_RT62v5NL';
-const APP_VERSION = 'v2.02';
+const APP_VERSION = 'v2.03';
 // 🐸 앱 아이콘 (밑 빠진 독을 막는 두꺼비, v1.75 그림) — 내려받은 html 파일에서도 보이게 그림을 코드에 넣어 둠
 const APP_ICON_URI = `data:image/svg+xml;charset=utf-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"%3E%3Cdefs%3E%3ClinearGradient id="bg" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23312e81"/%3E%3Cstop offset="1" stop-color="%235b21b6"/%3E%3C/linearGradient%3E%3ClinearGradient id="jar" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="%23b8693a"/%3E%3Cstop offset="1" stop-color="%237a3b1c"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="512" height="512" rx="112" fill="url(%23bg)"/%3E%3Cg transform="translate(256 262) scale(0.86) translate(-256 -262)"%3E%3Cg%3E%3Ccircle cx="256" cy="74" r="38" fill="%23fbbf24"/%3E%3Ccircle cx="256" cy="74" r="30" fill="none" stroke="%23f59e0b" stroke-width="5"/%3E%3Ctext x="256" y="90" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="44" fill="%2392400e"%3E%E2%82%A9%3C/text%3E%3C/g%3E%3Cpath d="M 198 138 C 146 156, 110 196, 112 254 C 114 322, 156 378, 194 404 L 318 404 C 356 378, 398 322, 400 254 C 402 196, 366 156, 314 138 Z" fill="url(%23jar)"/%3E%3Cpath d="M 150 214 C 176 202, 196 226, 222 214 C 248 202, 264 226, 290 214 C 316 202, 336 226, 362 214" fill="none" stroke="%23e9c49a" stroke-width="7" stroke-linecap="round" opacity="0.85"/%3E%3Cpath d="M 150 196 C 140 240, 146 300, 178 352" fill="none" stroke="%23f3d3ad" stroke-width="12" stroke-linecap="round" opacity="0.35"/%3E%3Crect x="178" y="112" width="156" height="34" rx="16" fill="%236b3518"/%3E%3Cellipse cx="256" cy="118" rx="64" ry="9" fill="%232a1408"/%3E%3Cg%3E%3Cellipse cx="180" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="332" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="256" cy="414" rx="100" ry="56" fill="%2365a30d"/%3E%3Cellipse cx="256" cy="430" rx="64" ry="28" fill="%23d9f99d" opacity="0.6"/%3E%3Ccircle cx="208" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="304" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="208" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="304" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="212" cy="366" r="9" fill="%230f172a"/%3E%3Ccircle cx="300" cy="366" r="9" fill="%230f172a"/%3E%3Cpath d="M 214 410 Q 256 444 298 410" fill="none" stroke="%231a2e05" stroke-width="7" stroke-linecap="round"/%3E%3Ccircle cx="196" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="316" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="236" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="280" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="176" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="336" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="170" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="342" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="256" cy="376" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="190" cy="342" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="322" cy="342" r="5" fill="%234d7c0f"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E `;
 // ★ 이 앱이 필요로 하는 DB 스키마 버전 (Supabase의 schema_meta.schema_version과 비교)
+const SETUP_SQL_SCHEMA = 20; // [v2.03] 앱에 들어 있는 설정 SQL이 만드는 스키마 (⚡자동연동/SQL에 표시)
 const RESTORE_ATOMIC_SCHEMA = 20; // [v2.02] 20: 💾 완전히 되돌리기를 서버에서 한 번에 (restore_staging · restore_backup_replace). 앱은 19부터 열리고, 완전히 되돌리기만 20이 필요
 const REQUIRED_SCHEMA_VERSION = 19; // 19: 가게별 분류 기억(family_config.store_rules) · 18: 저축 납입·대출 상환·부조 기록·우리 경조사 시간(pay_time·rec_time·event_time) · 17: 경조사 장부(gift_people·gift_events·gift_records) · 16: 자산(assets: 부동산·자동차·동산·통장) · 15: 문자 결제자 m1·m2 별칭(payer_key) · 14: 대출 계좌번호(loans.account_no) · 13: 저축 계좌번호(savings.account_no) · 12: 휴지통에 연결 기록 보관(expenses.linked_backup) · 11: 구성원(family_config.members) · 10: 저축(savings, savings_payments) · 3: 휴지통(expenses.deleted_at), 4: 지출 분류 정리(v1.29), 5: 수입(kind), 6: 급여명세서(payslips), 7: 명세서 유형(payslips.pay_type), 8: 대출(loans, loan_payments), 9: 월 예산(family_config.budget)
 const TRASH_KEEP_DAYS = 30; // 휴지통 보관 기간 (지나면 앱을 열 때 영구 삭제)
@@ -454,18 +455,25 @@ function parseWonAmount(raw) {
     value: Math.round(raw),
     exact: Number.isInteger(raw)
   } : null;
-  let t = String(raw ?? '').trim().replace(/[\s\u00a0]/g, '').replace(/[−–—]/g, '-').replace(/^(?:₩|￦|KRW)/i, '').replace(/(?:원|KRW)$/i, '');
+  let t = String(raw ?? '').trim().replace(/[\s\u00a0]/g, '').replace(/[−–—]/g, '-');
   let neg = false;
-  if (/^\(.*\)$/.test(t)) {
-    neg = true;
-    t = t.slice(1, -1);
-  }
-  if (t.startsWith('-')) {
-    neg = !neg;
-    t = t.slice(1);
-  } else if (t.endsWith('-')) {
-    neg = true;
-    t = t.slice(0, -1);
+  // [v2.03] 괄호·부호·통화 표시가 어떤 순서로 붙어도 ('(12,500원)' · '(₩12,500)' · '-₩12,500' · '₩-12,500' · '12,500원-')
+  //   (예전에는 통화 표시를 먼저 떼어 '(12,500원)'을 못 읽고, 파일 올리기에서 괄호가 지워져 환불이 결제(+)로 들어갈 수 있었음)
+  for (let k = 0; k < 4; k++) {
+    const before = t;
+    if (/^\(.*\)$/.test(t)) {
+      neg = !neg;
+      t = t.slice(1, -1);
+    }
+    if (t.startsWith('-')) {
+      neg = !neg;
+      t = t.slice(1);
+    } else if (t.endsWith('-')) {
+      neg = !neg;
+      t = t.slice(0, -1);
+    }
+    t = t.replace(/^(?:₩|￦|KRW)/i, '').replace(/(?:원|KRW)$/i, '');
+    if (t === before) break;
   }
   if (/^\d{1,3}(?:\.\d{3}){2,}$/.test(t)) t = t.replace(/\./g, '');
   const m = t.match(/^(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?$/);
@@ -1836,6 +1844,11 @@ const EMBEDDED_SQL_SCRIPT = "-- ================================================
 // ▼▼▼ [버전 히스토리 붙여넣는 공간 시작] (업데이트 시 이 블록을 교체하세요) ▼▼▼
 // =====================================================================
 const VERSION_HISTORY = [{
+  version: 'v2.03',
+  date: '2026-11-29',
+  title: '🔍 다른 AI 검토 반영 5: 급여·저축·통장·대출 연결 · 금액 부호',
+  changes: ["[급여명세서] '수입으로 등록'이 같은 금액의 입금과 이어 줄 때 명세서 주인이 받은 입금만 (예전에는 남편이 받은 가족 송금 250만 원이 아내의 250만 원 급여로 바뀌어 가구 수입이 250만 원 빠졌음) · 급여로 보이지 않는 입금이면 연결할지 물어봄 · 급여 수입 저장이 실패하면 명세서도 저장하지 않고 알림 (예전에는 명세서만 저장 완료) · 다시 저장해도 같은 번호", "[저축] 만기·해지 처리에서 수입은 들어갔는데 저축 상태 저장이 실패한 뒤 다시 누르면 수입이 두 건이 되던 문제 → 그때 넣은 수입을 이어서 씀", "[자산] 통장 잔액 캡처: 계좌번호가 둘 다 보이는데 서로 다르면 이름·은행이 같아도 기존 통장을 고르지 않음 (예전에는 남편 통장 잔액이 아내 통장 잔액으로 바뀌었음) · 고르는 목록에 주인·끝 네 자리 · 번호가 다르면 경고 · 지난 날짜의 잔액·가치를 넣으면 평가 기록만 채우고 지금 값은 가장 최근 기준일 그대로", "[대출] 상환 기록만 지우고 남긴 지출은 같은 대출(이름·주인)의 상환에만 다시 연결 (예전에는 다른 사람 대출의 같은 날·같은 금액 상환에 연결돼 지출 한 건이 빠졌음) · 이름을 바꾼 대출처럼 애매하면 물어봄", "[통계] 📈 월별 흐름 평균: 전액 환불로 0원이 된 달도 내역이 있는 달로 셈", "[카드사 파일] '(12,500원)'·'(₩12,500)'·'-₩12,500' 같은 음수(환불) 금액의 부호를 지킴 · 지정된 날짜 칸이 틀리면(2026-02-31) 다른 날짜 칸(청구일 등)으로 대신하지 않고 그 줄을 뺌", "[문자] 여러 건 붙여넣기도 같은 입력 창에서는 같은 번호로 저장 → 응답만 끊긴 뒤 다시 눌러도 두 번 들어가지 않음 (일부만 저장됐으면 나머지만)", "[영수증] 여러 장을 읽는 중 같은 카드 앞자리에 다른 카드(가족카드)를 고르면, 남은 결제에서 그 앞자리는 자동으로 고르지 않음", "[백업] 모든 표가 빈 백업으로 완전히 되돌릴 때 서버 응답이 끊기면 되돌린 것으로 잘못 알리던 문제 · ⚡자동연동/SQL의 설정 SQL 스키마 표시(20)와 지금 DB가 낮으면 안내", "[서버 함수 v2.03] 금액 '(12,500원)'·'-₩12,500.50'의 부호·반올림"]
+}, {
   version: 'v2.02',
   date: '2026-11-29',
   title: '🔍 다른 AI 검토 반영 4: 백업·복원 · 금액 · 중복',
@@ -3289,6 +3302,7 @@ function App() {
   const sugPickAtRef = useRef(0); // [v2.02] 추천을 누르기 시작한 때 (그 직후의 포커스 잃음은 조금 늦게 닫음)
   const [savingKind, setSavingKind] = useState(''); // [v2.02] 저장 중인 입력 ('manual' · 'scan') → 버튼 막음
   const saveLockRef = useRef(false); // [v2.02] 저장이 끝나기 전에 또 누르면 무시 (두 건이 되지 않게)
+  const pasteIdsRef = useRef(new Map()); // [v2.03] 붙여넣은 문자 → 내역 번호 (같은 입력 창에서는 같은 번호: 응답만 끊긴 뒤 다시 눌러도 한 번)
   const scanLearnedRef = useRef([]); // [v2.02] 여러 장을 읽는 동안 기억한 카드번호 앞자리 [{bin, pay, owner}]
   const manualAmtRef = useRef(null); // [v2.01] 추천을 고르면 금액 칸으로       // 🏷️ 미분류 정리 창
   const [photoEdit, setPhotoEdit] = useState(null); // ✂️ 사진 돌리기·자르기 { files, key }
@@ -4320,16 +4334,27 @@ function App() {
         error
       } = await supabaseClient.from('expenses').insert(chunk);
       if (error && opts.sameIdOk && error.code === '23505') {
+        // [v2.03] 이미 저장된 번호는 그대로 두고 나머지만 넣음 (문자 여러 건 중 일부만 저장된 채 응답이 끊긴 경우). 휴지통에 있는 번호면 실패로
         const {
           data: have
         } = await supabaseClient.from('expenses').select('*').in('id', chunk.map(r => r.id)).eq('family_code', familyCode);
-        if (Array.isArray(have) && have.length === chunk.length) {
-          appLog('I', 'db', '같은 번호가 이미 저장돼 있음 (다시 누름)', {
-            n: chunk.length,
-            id: chunk[0].id
-          });
-          rowsWithMeta.splice(i, chunk.length, ...have);
-          continue;
+        const live = new Map((have || []).filter(r => !r.deleted_at).map(r => [r.id, r]));
+        if (live.size && live.size === (have || []).length) {
+          const rest = chunk.filter(r => !live.has(r.id));
+          const {
+            error: e2
+          } = rest.length ? await supabaseClient.from('expenses').insert(rest) : {
+            error: null
+          };
+          if (!e2) {
+            appLog('I', 'db', '같은 번호가 이미 저장돼 있음 (다시 누름)', {
+              n: live.size,
+              rest: rest.length,
+              id: chunk[0].id
+            });
+            rowsWithMeta.splice(i, chunk.length, ...chunk.map(r => live.get(r.id) || r));
+            continue;
+          }
         }
       }
       if (error) {
@@ -4844,6 +4869,7 @@ function App() {
       uid: Date.now(),
       ...manualDefaults(kind)
     });
+    pasteIdsRef.current = new Map();
     clearTimeout(sugBlurRef.current);
     setManualSugOpen(false);
   };
@@ -4939,11 +4965,21 @@ function App() {
     const blocks = String(text || '').split(/(?=\[Web발신\])|\n\s*\n/).map(b => b.trim()).filter(Boolean);
     const rows = [];
     let spam = 0;
+    const nth = new Map();
     for (const block of blocks) {
       const row = parseSingleSmsBlock(block, categories, currentUser, cards);
       if (!row) {
         spam++;
         continue;
+      }
+      // [v2.03] 같은 입력 창에서 같은 문자는 같은 번호 (한 번에 붙여넣은 똑같은 문자 여러 개는 순서로 나눔)
+      {
+        const k0 = block.replace(/\s+/g, ' ');
+        const c = (nth.get(k0) || 0) + 1;
+        nth.set(k0, c);
+        const key = `${k0}#${c}`;
+        const kept = pasteIdsRef.current.get(key);
+        if (kept) row.id = kept;else pasteIdsRef.current.set(key, row.id);
       }
       const pool = [...expenses.filter(e => !isIncome(e)), ...rows.filter(r => r.status === 'new').map(r => r.row)]; // [v1.91] 수입은 지출 문자의 중복 후보가 아님
       // 날짜만 있는 취소: 중복은 그 날 전체로 보고(00:00), 시각은 짝이 되는 승인에 맞춤 → 같은 취소를 또 붙여넣어도 한 번만
@@ -5173,7 +5209,11 @@ function App() {
         income_id = dup.income_id || null;
       }
     }
-    id = id || 'ps-' + Date.now();
+    id = id || d.draftId || 'ps-' + Date.now();
+    if (!d.id && !d.draftId) setPsEdit(x => x ? {
+      ...x,
+      draftId: id
+    } : x); // [v2.03] 저장이 실패해 다시 눌러도 같은 번호 (명세서·급여 수입이 두 건 되지 않게)
     setPsBusy('saving');
     try {
       if (d.linkIncome) {
@@ -5195,12 +5235,12 @@ function App() {
         const binAsk = binId ? await askTrashedLinked(binId, `${d.pay_month} ${label} 명세서`) : 'none';
         if (!binAsk) return;
         if (linked) {
-          await updateExpenseRow(income_id, {
+          if (!(await updateExpenseRow(income_id, {
             ...fields,
             date: keepTime(linked.date, payDay),
             category: incCat.name,
             sub_category: incSub
-          });
+          }))) return; // [v2.03] 수입 고치기가 실패하면 명세서도 저장하지 않음
         } else if (binAsk !== 'none') {
           income_id = binId;
           const t = trash.find(e => e.id === binId) || {};
@@ -5213,18 +5253,61 @@ function App() {
           }))) return;
         } else {
           const near = e => Math.abs(Date.parse(String(e.date).slice(0, 10)) - Date.parse(payDay)) <= 7 * 86400000;
-          const cand = expenses.find(e => isIncome(e) && e.amount === t.net && near(e) && !payslips.some(p => p.income_id === e.id && p.id !== id));
+          // [v2.03] 같은 금액의 입금과 이어 주는 건 명세서 주인이 받은 입금만 바로 (배우자가 받은 가족 송금 등은 후보가 아님)
+          //   급여로 보이는 입금(급여 분류·'급여'·회사 이름)은 바로 연결하고, 아니면 연결할지 물어봄.
+          //   주인이 아닌 사람 이름으로 들어온 '급여로 보이는' 입금(배우자 폰으로 캡처)만 물어보고, 연결하면 받은 사람을 주인으로
+          //   (예전에는 남편이 받은 가족 송금 250만 원이 아내의 250만 원 급여로 바뀌어 가구 수입이 250만 원 빠졌음)
+          const base0 = expenses.filter(e => isIncome(e) && e.amount === t.net && near(e) && !payslips.some(p => p.income_id === e.id && p.id !== id));
+          const cands = base0.filter(e => (e.payer || '') === (d.owner || ''));
+          const company = String(d.company || '').replace(/\s+/g, '');
+          const salaryLike = e => e.category === incCat.name || e.source === '급여명세서' || /급여|월급|상여|성과급|보너스|임금/.test(String(e.store || '')) || company.length >= 2 && String(e.store || '').replace(/\s+/g, '').includes(company);
+          let cand = cands.find(salaryLike) || null,
+            fixPayer = false;
+          if (!cand) {
+            const c0 = cands[0] || base0.find(salaryLike) || null;
+            if (c0) {
+              const other = (c0.payer || '') !== (d.owner || '');
+              const bat = josaEul(label) === '을'; // 받침 있음
+              const ro = w => {
+                const x = String(w || ''),
+                  c = x.charCodeAt(x.length - 1) - 0xAC00,
+                  j = c >= 0 && c < 11172 ? c % 28 : 0;
+                return j && j !== 8 ? '으로' : '로';
+              };
+              const what = `[${c0.store} · ${String(c0.date).slice(0, 10)} · ${Number(c0.amount).toLocaleString()}원]`;
+              const msg = other ? `${mName(c0.payer)} 이름으로 들어온 같은 금액의 입금이 있어요:\n${what}\n\n이 입금이 ${mName(d.owner)}의 ${label}${bat ? '이면' : '면'} 연결하고 받은 사람을 ${mName(d.owner)}${ro(mName(d.owner))} 바꿔요. 다른 돈이면 ${label}${josaEul(label)} 새 수입으로 넣어요.` : `${mName(d.owner)}에게 같은 금액의 입금이 이미 있어요:\n${what}\n\n이 입금이 ${label}${bat ? '이면' : '면'} 연결하고, 다른 돈이면 ${label}${josaEul(label)} 새 수입으로 넣어요.`;
+              const v = await askChoice('💼 급여 수입', msg, [{
+                value: 'new',
+                label: `${label} 수입으로 새로 넣기`
+              }, {
+                value: 'link',
+                label: `이 입금이 ${label}${bat ? '이에요' : '예요'} (연결 · 분류를 급여로)`
+              }, {
+                value: null,
+                label: '취소'
+              }]);
+              if (!v) return;
+              if (v === 'link') {
+                cand = c0;
+                fixPayer = other;
+              }
+            }
+          }
           if (cand) {
             income_id = cand.id;
-            await updateExpenseRow(cand.id, {
+            if (!(await updateExpenseRow(cand.id, {
               category: incCat.name,
               sub_category: incSub,
-              memo: [userMemo(cand.memo), fields.memo].filter(Boolean).join(' / ')
-            });
+              memo: [userMemo(cand.memo), fields.memo].filter(Boolean).join(' / '),
+              ...(fixPayer ? {
+                payer: d.owner
+              } : {})
+            }))) return;
             showToast('🔗 이미 등록된 같은 금액의 입금 내역과 연결했습니다.');
           } else {
             income_id = 'inc-ps-' + id;
-            await insertExpenseRows([{
+            // [v2.03] 급여 수입 저장이 실패하면 명세서도 저장하지 않음 (예전에는 명세서만 저장 완료로 끝나 급여 수입이 빠지고 없는 수입 번호가 남았음)
+            if (!(await insertExpenseRows([{
               id: income_id,
               kind: 'income',
               ...fields,
@@ -5236,7 +5319,12 @@ function App() {
               source: '급여명세서',
               verified: true,
               items: []
-            }]);
+            }], {
+              sameIdOk: true
+            }))) {
+              showToast('⚠️ 급여 수입을 저장하지 못해서 명세서도 저장하지 않았어요. 인터넷을 확인하고 다시 저장해 주세요.', 7000);
+              return;
+            }
           }
         }
       } else if (income_id) {
@@ -5581,7 +5669,8 @@ function App() {
   const saveLoanPayments = async (loan, rows) => {
     const fresh = [];
     const usedExp = new Set(loanPays.map(x => x.expense_id).filter(Boolean));
-    const out = rows.map(r => {
+    const out = [];
+    for (const r of rows) {
       const p = {
         ...r,
         family_code: familyCode,
@@ -5591,7 +5680,26 @@ function App() {
       const want = loanWantsExpense(loan, p);
       if (want && !p.expense_id) {
         // 상환 기록만 지웠다가 다시 넣은 경우: 남아 있는 같은 날·같은 금액의 상환 지출과 다시 연결 (두 번 생기지 않게)
-        const orphan = expenses.find(e => e.source === '대출상환' && !usedExp.has(e.id) && String(e.date).slice(0, 10) === p.pay_date && e.amount === loanCost(p));
+        //   [v2.03] 이 대출의 지출만 바로 연결 (가게 이름 '대출이름 상환'·결제자가 대출 주인). 다른 사람의 지출은 연결하지 않고,
+        //   결제자는 같은데 이름이 다르면(대출 이름을 바꿨을 때) 물어봄 (예전에는 남편 A대출의 남은 지출이 아내 B대출 상환에 연결됐음)
+        const mine0 = loanExpenseRow(loan, p);
+        const left = expenses.filter(e => e.source === '대출상환' && !usedExp.has(e.id) && String(e.date).slice(0, 10) === p.pay_date && e.amount === loanCost(p) && (e.payer || '') === (mine0.payer || ''));
+        let orphan = left.find(e => e.store === mine0.store || String(e.store || '').startsWith(`${loan.name || '대출'} `)) || null;
+        if (!orphan && left.length) {
+          const e0 = left[0];
+          const v = await askChoice('🏠 상환 지출', `${p.pay_date} ${loanCost(p).toLocaleString()}원 상환에 쓸 지출이 가계부에 이미 있어요:\n[${e0.store} · ${mName(e0.payer)}]\n\n이 대출(${loan.name || '대출'})의 같은 상환이면 연결하고, 다른 대출의 상환이면 지출을 새로 넣어요.`, [{
+            value: 'new',
+            label: '지출 새로 넣기 (다른 대출의 상환)'
+          }, {
+            value: 'link',
+            label: '이 지출과 연결 (같은 상환)'
+          }, {
+            value: null,
+            label: '취소'
+          }]);
+          if (!v) return false;
+          if (v === 'link') orphan = e0;
+        }
         if (orphan) {
           p.expense_id = orphan.id;
           usedExp.add(orphan.id);
@@ -5600,8 +5708,8 @@ function App() {
           fresh.push(p);
         }
       }
-      return p;
-    });
+      out.push(p);
+    }
     // [v1.95] 연결된 상환 지출만 휴지통에 있으면(그 내역만 지웠을 때) 저축·급여처럼 물어봄: 꺼내서 기록에 맞추기 / 휴지통에 그대로 / 취소
     const revive = [];
     for (const p of out) {
@@ -6521,6 +6629,11 @@ function App() {
     if (!ensureConnected()) return;
     setSavBusy('saving');
     let income_id = a.payout_income_id || null;
+    // [v2.03] 지난번에 수입만 저장되고 저축 상태 저장이 실패했으면(다시 누름) 그때 넣은 수입을 이어서 씀 (예전에는 새 번호로 한 건 더 → 수입 두 번)
+    if (!income_id) {
+      const left = expenses.filter(e => isIncome(e) && (e.id === 'savin-' + a.id || String(e.id).startsWith(`savin-${a.id}-`)) && !savings.some(x => x.payout_income_id === e.id)).sort((x, y) => String(y.id).localeCompare(String(x.id)))[0];
+      if (left) income_id = left.id;
+    }
     const oldInc = income_id && expenses.find(e => e.id === income_id);
     if ((!d.toIncome || amount <= 0) && oldInc) {
       // 수입 등록을 끄거나 0원 → 전에 만든 수입은 휴지통으로
@@ -6542,10 +6655,15 @@ function App() {
         payer: a.owner || '남편'
       };
       const curInc = income_id && expenses.find(e => e.id === income_id);
-      if (curInc) await updateExpenseRow(income_id, {
-        ...fields,
-        date: keepTime(curInc.date, d.date)
-      });else {
+      if (curInc) {
+        if (!(await updateExpenseRow(income_id, {
+          ...fields,
+          date: keepTime(curInc.date, d.date)
+        }))) {
+          setSavBusy('');
+          return;
+        }
+      } else {
         // 전에 만든 수입이 휴지통에 있으면 같은 id를 쓸 수 없음 → 새 id
         income_id = trash.some(e => e.id === 'savin-' + a.id) || expenses.some(e => e.id === 'savin-' + a.id) ? `savin-${a.id}-${Date.now()}` : 'savin-' + a.id;
         if (!(await insertExpenseRows([{
@@ -6814,7 +6932,12 @@ function App() {
   const matchBalance = item => {
     const cash = assets.filter(a => a.kind === '통장' && a.status !== '처분');
     const dg = accountDigits(item.account_no);
-    return dg.length >= 8 && cash.find(a => accountDigits(a.account_no) === dg) || item.name && cash.find(a => balNorm(a.name) === balNorm(item.name) && (!item.bank || !a.bank || balNorm(a.bank) === balNorm(item.bank))) || null;
+    // [v2.03] 계좌번호가 둘 다 보이는데 서로 다르면 이름·은행이 같아도 다른 통장 (부부가 같은 상품을 각자 씀 · 예전에는 남편 통장 잔액이 아내 통장 잔액으로 바뀌었음)
+    const numOff = a => {
+      const ad = accountDigits(a.account_no);
+      return dg.length >= 8 && ad.length >= 8 && ad !== dg;
+    };
+    return dg.length >= 8 && cash.find(a => accountDigits(a.account_no) === dg) || item.name && cash.find(a => !numOff(a) && balNorm(a.name) === balNorm(item.name) && (!item.bank || !a.bank || balNorm(a.bank) === balNorm(item.bank))) || null;
   };
   const balDraftFor = (item, targetId = null) => {
     const today = getKSTDateTimeString().slice(0, 10);
@@ -6929,6 +7052,18 @@ function App() {
       hist = hist.slice(-120);
     }
     row.history = hist;
+    // [v2.03] 지난 날짜의 잔액·가치를 넣으면(11-26 다음에 11-05 캡처) 평가 기록만 채우고 지금 값은 가장 최근 기준일 것 그대로
+    //   (예전에는 방금 넣은 지난 값이 지금 잔액이 되어 순자산이 낮아졌음)
+    const entered = {
+      value: row.value,
+      date: row.value_date
+    };
+    const latest = hist.length ? hist[hist.length - 1] : null;
+    const pastOnly = !!(prev && latest && latest.date > row.value_date);
+    if (pastOnly) {
+      row.value = Number(latest.value) || 0;
+      row.value_date = latest.date;
+    }
     setAssetBusy('saving');
     const {
       error
@@ -6939,7 +7074,7 @@ function App() {
     notifyPartner();
     const nx = nextBal(d);
     setAssetEdit(nx);
-    showToast(`${assetIcon(row.kind)} ${row.name} ${prev ? d.balItem ? '잔액 갱신' : '저장' : '등록'}: ${row.value.toLocaleString()}원${nx ? ` · 다음 계좌 (${nx.balQ.pos}/${nx.balQ.total})` : ''}`);
+    showToast(pastOnly ? `📈 ${row.name}: ${entered.date} ${row.kind === '통장' ? '잔액' : '가치'} ${entered.value.toLocaleString()}원은 평가 기록에 넣었어요 (지금 값은 ${row.value_date} 기준 ${row.value.toLocaleString()}원 그대로)${nx ? ` · 다음 계좌 (${nx.balQ.pos}/${nx.balQ.total})` : ''}` : `${assetIcon(row.kind)} ${row.name} ${prev ? d.balItem ? '잔액 갱신' : '저장' : '등록'}: ${row.value.toLocaleString()}원${nx ? ` · 다음 계좌 (${nx.balQ.pos}/${nx.balQ.total})` : ''}`, pastOnly ? 7000 : undefined);
   };
   const deleteAsset = async () => {
     const d = assetEdit;
@@ -9359,7 +9494,7 @@ function App() {
     let res = next.result;
     if (res && res.kind === 'expense' && !res.fromSms && res.cardBin && !res.cardNum && !res.payTouched && !payFieldsOf(res.pay).card_num) {
       const hits = scanLearnedRef.current.filter(l => binMatch(res.cardBin, l.bin));
-      const pick = new Set(hits.map(l => l.pay)).size === 1 ? hits[hits.length - 1] : null; // 앞자리가 맞는 카드가 둘 이상이면 고르지 않음
+      const pick = hits.length && hits.every(l => l.pay) && new Set(hits.map(l => l.pay)).size === 1 ? hits[hits.length - 1] : null; // 앞자리가 맞는 카드가 둘 이상이거나 헷갈린 앞자리면 고르지 않음
       if (pick) res = {
         ...res,
         pay: pick.pay,
@@ -9444,11 +9579,15 @@ function App() {
     }, {
       silent: true
     });
+    // [v2.03] 앞자리로 한 카드만 찾아지지 않으면(같은 앞자리에 다른 카드를 고름) pay: null → 남은 결제에서 이 앞자리는 자동으로 고르지 않음
     return root && mine && root.id === mine.id ? {
       bin,
       pay: `card:${root.issuer}|${root.num}`,
       owner: root.owner || null
-    } : null;
+    } : {
+      bin,
+      pay: null
+    };
   };
   // 같은 결제로 보이는 기존 내역 (카드 문자·카드사 파일, 아직 품목이 없는 것)
   const SMS_UNKNOWN_STORES = ['승인', '취소', '카드결제가맹점', '미상가맹점', '알림']; // 문자에서 가맹점을 못 읽은 내역
@@ -9788,7 +9927,9 @@ function App() {
       if (duplicateCount > 0 || trashSkipCount > 0) return showToast(`ℹ️ 새 내역 없음 (중복 ${duplicateCount}건${trashSkipCount ? `, 휴지통에 있는 ${trashSkipCount}건` : ''} 제외)`);
       return showToast('⚠️ 카드 결제 승인 문자가 없습니다 (광고/설문/비결제 문자 자동 무시됨).');
     }
-    const ok = await insertExpenseRows(parsedRows);
+    const ok = await insertExpenseRows(parsedRows, {
+      sameIdOk: true
+    }); // [v2.03] 응답만 끊긴 뒤 다시 누르면 저장된 것은 그대로, 나머지만
     if (ok) {
       setManual(null);
       const extra = [duplicateCount > 0 ? `중복 ${duplicateCount}건 제외` : '', tr.restored > 0 ? `휴지통에서 ${tr.restored}건 다시 등록` : '', trashSkipCount > 0 ? `휴지통에 있는 ${trashSkipCount}건 제외` : '', spamIgnoredCount > 0 ? `광고/설문 ${spamIgnoredCount}건 차단` : ''].filter(Boolean).join(', ');
@@ -10381,9 +10522,11 @@ function App() {
             amountVal = w.value;
             if (!w.exact) amountOdd = cols[amountCol];
           } else {
-            const d0 = String(cols[amountCol]).split('.')[0].replace(/[^0-9\-]/g, '');
-            if (/[0-9]/.test(d0)) {
-              amountVal = parseInt(d0, 10);
+            const raw0 = String(cols[amountCol]);
+            const d0 = raw0.split('.')[0].replace(/[^0-9]/g, '');
+            // [v2.03] 괄호·앞뒤 '-'·'△'로 적은 음수는 음수로 (예전에는 괄호가 지워져 환불이 결제로)
+            if (d0) {
+              amountVal = parseInt(d0, 10) * (/^\s*\(.*\)\s*$|^\s*[-−–△]|[-−–]\s*$/.test(raw0) ? -1 : 1);
               amountOdd = cols[amountCol];
             }
           }
@@ -10392,7 +10535,9 @@ function App() {
           cols.forEach((col, idx) => {
             const hName = String(headerCols[idx] || '');
             if (/승인번호|카드번호|사업자|연락처|전화|할부|번호/.test(hName)) return;
-            if (!dateVal && /^(?:20\d{2}|\d{2})\s*[\-\.\/]?\s*\d{1,2}\s*[\-\.\/]?\s*\d{1,2}/.test(col) && col.replace(/[^0-9]/g, '').length >= 6) {
+
+            // [v2.03] 날짜 칸이 있는데 못 읽었으면(2026-02-31) 다른 날짜 칸(매입일·청구일)으로 대신하지 않음 → 그 줄은 빼고 알림
+            if (!dateVal && !dateRaw && /^(?:20\d{2}|\d{2})\s*[\-\.\/]?\s*\d{1,2}\s*[\-\.\/]?\s*\d{1,2}/.test(col) && col.replace(/[^0-9]/g, '').length >= 6) {
               dateVal = normalizeDateStrict(col) || '';
               if (!dateVal && !dateRaw) dateRaw = col;
             } else if (amountVal === 0 && /^-?[0-9,]+(\.[0-9]+)?원?$/.test(col)) {
@@ -10868,6 +11013,19 @@ function App() {
           const {
             error
           } = await supabaseClient.from('restore_staging').delete().eq('family_code', familyCode);
+          if (error) throw new Error('준비 실패: ' + error.message);
+        }
+        // [v2.03] 이 되돌리기의 표시 줄 → 응답만 끊겼을 때 서버가 끝냈는지(임시 표가 비었는지) 확인할 수 있게 (모든 표가 0줄인 백업이어도)
+        //   (예전에는 빈 백업이면 올린 줄이 없어서, 서버가 실패해도 되돌린 것으로 알렸음)
+        {
+          const {
+            error
+          } = await supabaseClient.from('restore_staging').insert({
+            family_code: familyCode,
+            session_id: session,
+            tbl: '_session',
+            rows: []
+          });
           if (error) throw new Error('준비 실패: ' + error.message);
         }
         const counts = {};
@@ -13749,11 +13907,12 @@ function App() {
       return {
         m,
         inc,
-        sp
+        sp,
+        n: es.length
       };
     });
     const max = Math.max(1, ...rows.map(r => Math.max(r.inc, r.sp)));
-    const withData = rows.filter(r => r.inc || r.sp);
+    const withData = rows.filter(r => r.n > 0); // [v2.03] 내역이 있는 달 (예전에는 전액 환불로 0원이 된 달을 빼서 평균이 높게 나왔음)
     const avg = k => withData.length ? Math.round(withData.reduce((t, r) => t + r[k], 0) / withData.length) : 0;
     return /*#__PURE__*/React.createElement("div", {
       className: "bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-2 mb-3"
@@ -13997,11 +14156,15 @@ function App() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex justify-between items-center"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "font-bold text-amber-300"
-  }, "\uD83D\uDEE0\uFE0F DB \uC124\uC815 SQL (\uC2A4\uD0A4\uB9C8 ", REQUIRED_SCHEMA_VERSION, ")"), /*#__PURE__*/React.createElement("button", {
+    className: "font-bold text-amber-300",
+    "data-sql-schema": true
+  }, "\uD83D\uDEE0\uFE0F DB \uC124\uC815 SQL (\uC2A4\uD0A4\uB9C8 ", SETUP_SQL_SCHEMA, ")"), /*#__PURE__*/React.createElement("button", {
     onClick: () => copyToClipboard(EMBEDDED_SQL_SCRIPT, '설정 SQL'),
     className: "bg-amber-600 text-white px-2.5 py-1 rounded font-bold"
-  }, "SQL \uBCF5\uC0AC")), /*#__PURE__*/React.createElement("p", {
+  }, "SQL \uBCF5\uC0AC")), dbSchemaVersion && dbSchemaVersion < SETUP_SQL_SCHEMA ? /*#__PURE__*/React.createElement("p", {
+    className: "text-[0.6875rem] text-amber-200 leading-relaxed",
+    "data-sql-old": true
+  }, "\u26A0\uFE0F \uC9C0\uAE08 DB\uB294 \uC2A4\uD0A4\uB9C8 ", dbSchemaVersion, "\uC608\uC694 \u2192 \uC774 \uC124\uC815 SQL\uC744 \uC2E4\uD589\uD558\uC138\uC694 (\uD3F0\uC5D0\uC11C\uB294 \uD3F0\uC6A9 SQL 33). \uC548 \uD558\uBA74 \uC571\uC740 \uC5F4\uB9AC\uC9C0\uB9CC \uD83D\uDCBE \uC644\uC804\uD788 \uB418\uB3CC\uB9AC\uAE30\uB97C \uC4F8 \uC218 \uC5C6\uC5B4\uC694.") : null, /*#__PURE__*/React.createElement("p", {
     className: "text-[0.6875rem] text-slate-400 leading-relaxed"
   }, "Supabase SQL Editor\uC5D0 \uBD99\uC5EC\uB123\uACE0 Run. \uC5EC\uB7EC \uBC88 \uC2E4\uD589\uD574\uB3C4 \uC548\uC804\uD569\uB2C8\uB2E4. \uD604\uC7AC DB \uC2A4\uD0A4\uB9C8: ", dbSchemaVersion ?? '확인 전', ". \uCC98\uC74C \uC124\uCE58\uD560 \uB54C\uB294 \uD568\uAED8 \uBC1B\uC740 ", /*#__PURE__*/React.createElement("b", null, "\uCD08\uAE30\uD654 SQL"), "\uC744 \uBA3C\uC800 \uD55C \uBC88 \uC2E4\uD589\uD558\uC138\uC694.")), /*#__PURE__*/React.createElement("div", {
     className: "bg-slate-950 p-3 rounded-xl border border-emerald-500/40 space-y-2"
@@ -16642,7 +16805,17 @@ function App() {
     }, "\uFF0B \uC0C8 \uD1B5\uC7A5\uC73C\uB85C \uB4F1\uB85D"), assets.filter(a => a.kind === '통장' && a.status !== '처분').map(a => /*#__PURE__*/React.createElement("option", {
       key: a.id,
       value: a.id
-    }, a.name, a.bank ? ` · ${a.bank}` : '', " \uC794\uC561 \uAC31\uC2E0 (\uC9C0\uAE08 ", Number(a.value).toLocaleString(), "\uC6D0)"))), !isNew && /*#__PURE__*/React.createElement("p", {
+    }, a.name, a.bank ? ` · ${a.bank}` : '', a.owner ? ` · ${ownerLabel(a.owner)}` : '', accountDigits(a.account_no).length >= 4 ? ` · …${accountDigits(a.account_no).slice(-4)}` : '', " \uC794\uC561 \uAC31\uC2E0 (\uC9C0\uAE08 ", Number(a.value).toLocaleString(), "\uC6D0)"))), !isNew && (() => {
+      // [v2.03] 읽은 계좌번호와 고른 통장의 번호가 다르면 알림
+      const a0 = assets.find(a => a.id === d.id);
+      const rd = accountDigits(d.balItem.account_no),
+        ad = accountDigits(a0 && a0.account_no);
+      const off = rd.length >= 8 && ad.length >= 8 ? rd !== ad : rd.length >= 4 && ad.length >= 4 && rd.slice(-4) !== ad.slice(-4);
+      return off ? /*#__PURE__*/React.createElement("p", {
+        className: "text-[0.625rem] text-amber-300 leading-relaxed",
+        "data-bal-numoff": true
+      }, "\u26A0\uFE0F \uC77D\uC740 \uACC4\uC88C\uBC88\uD638(\u2026", rd.slice(-4), ")\uC640 \uC774 \uD1B5\uC7A5\uC758 \uBC88\uD638(\u2026", ad.slice(-4), ")\uAC00 \uB2EC\uB77C\uC694 \u2014 \uB2E4\uB978 \uD1B5\uC7A5\uC774\uBA74 '\uFF0B \uC0C8 \uD1B5\uC7A5\uC73C\uB85C \uB4F1\uB85D'\uC744 \uACE0\uB974\uC138\uC694.") : null;
+    })(), !isNew && /*#__PURE__*/React.createElement("p", {
       className: "text-[0.625rem] text-slate-500"
     }, "\uC800\uC7A5\uD558\uBA74 \uC794\uC561\xB7\uAE30\uC900\uC77C\uC774 \uBC14\uB00C\uACE0 \uD83D\uDCC8 \uD3C9\uAC00 \uAE30\uB85D\uC5D0 \uB0A8\uC544\uC694.")), isNew && !d.balItem && /*#__PURE__*/React.createElement("div", {
       className: "grid grid-cols-4 gap-1"
