@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>밑빠진독 v2.06</title>
+  <title>밑빠진독 v2.08</title>
   <!-- PWA: 홈 화면에 추가하면 앱처럼 실행 -->
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#0f172a" />
@@ -33,7 +33,9 @@
     /* [v1.95] ✂️ 사진 고치기처럼 화면 전체를 쓰는 편집기는 1px 스크롤 대신 touch-action: none으로 뒤 화면이 끌려가지 않게 */
     .fixed.inset-0.no-pull { overflow: hidden; }
     .fixed.inset-0.no-pull::before { content: none; }
-    .overflow-y-auto { overscroll-behavior: contain; }
+    /* [v2.07] 팝업(.fixed) 안의 목록만 끝에 닿은 스크롤을 막음. 화면 안의 목록(가게 분류·동작 기록)은 끝에 닿으면 화면이 이어서 스크롤
+       (예전에는 모든 목록에서 막아, 목록 위에서 손가락으로 밀면 화면이 움직이지 않는 곳이 생겼음) */
+    .fixed .overflow-y-auto { overscroll-behavior: contain; }
   </style>
   <!-- 화면 크기 설정(⚙️ 설정 탭)을 화면이 그려지기 전에 적용 (폰마다 따로 저장) -->
   <script id="ui-size">
@@ -60,7 +62,7 @@ const START_TABS = [['list', '📋 내역'], ['stats', '📊 통계'], ['input',
 
 const SUPABASE_URL = 'https://lkmhimcvtevmpnzoccax.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dLOvYlQtvmUEzVpU89jxmw_RT62v5NL';
-const APP_VERSION = 'v2.06';
+const APP_VERSION = 'v2.08';
 // 🐸 앱 아이콘 (밑 빠진 독을 막는 두꺼비, v1.75 그림) — 내려받은 html 파일에서도 보이게 그림을 코드에 넣어 둠
 const APP_ICON_URI = `data:image/svg+xml;charset=utf-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"%3E%3Cdefs%3E%3ClinearGradient id="bg" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23312e81"/%3E%3Cstop offset="1" stop-color="%235b21b6"/%3E%3C/linearGradient%3E%3ClinearGradient id="jar" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="%23b8693a"/%3E%3Cstop offset="1" stop-color="%237a3b1c"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="512" height="512" rx="112" fill="url(%23bg)"/%3E%3Cg transform="translate(256 262) scale(0.86) translate(-256 -262)"%3E%3Cg%3E%3Ccircle cx="256" cy="74" r="38" fill="%23fbbf24"/%3E%3Ccircle cx="256" cy="74" r="30" fill="none" stroke="%23f59e0b" stroke-width="5"/%3E%3Ctext x="256" y="90" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="44" fill="%2392400e"%3E%E2%82%A9%3C/text%3E%3C/g%3E%3Cpath d="M 198 138 C 146 156, 110 196, 112 254 C 114 322, 156 378, 194 404 L 318 404 C 356 378, 398 322, 400 254 C 402 196, 366 156, 314 138 Z" fill="url(%23jar)"/%3E%3Cpath d="M 150 214 C 176 202, 196 226, 222 214 C 248 202, 264 226, 290 214 C 316 202, 336 226, 362 214" fill="none" stroke="%23e9c49a" stroke-width="7" stroke-linecap="round" opacity="0.85"/%3E%3Cpath d="M 150 196 C 140 240, 146 300, 178 352" fill="none" stroke="%23f3d3ad" stroke-width="12" stroke-linecap="round" opacity="0.35"/%3E%3Crect x="178" y="112" width="156" height="34" rx="16" fill="%236b3518"/%3E%3Cellipse cx="256" cy="118" rx="64" ry="9" fill="%232a1408"/%3E%3Cg%3E%3Cellipse cx="180" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="332" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="256" cy="414" rx="100" ry="56" fill="%2365a30d"/%3E%3Cellipse cx="256" cy="430" rx="64" ry="28" fill="%23d9f99d" opacity="0.6"/%3E%3Ccircle cx="208" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="304" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="208" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="304" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="212" cy="366" r="9" fill="%230f172a"/%3E%3Ccircle cx="300" cy="366" r="9" fill="%230f172a"/%3E%3Cpath d="M 214 410 Q 256 444 298 410" fill="none" stroke="%231a2e05" stroke-width="7" stroke-linecap="round"/%3E%3Ccircle cx="196" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="316" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="236" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="280" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="176" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="336" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="170" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="342" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="256" cy="376" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="190" cy="342" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="322" cy="342" r="5" fill="%234d7c0f"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E `;
 // ★ 이 앱이 필요로 하는 DB 스키마 버전 (Supabase의 schema_meta.schema_version과 비교)
@@ -742,6 +744,219 @@ const loanPayKind = p => Number(p.fee) > 0 || Number(p.principal) >= 1000000 && 
 //   [v1.87] 완납(✅ 다 갚았음)이면 0. 잔액 칸의 0은 '비워 둠'과 같은 값이라 완납 표시는 next_due.paid_off에 둠
 //   기준일 당일의 상환은 빼지 않음: 은행 화면의 그날 잔액에 이미 들어 있는 경우가 대부분 (캡처로 같이 읽은 상환을 두 번 빼지 않게)
 const loanPaidOff = l => !!(l && l.next_due && l.next_due.paid_off);
+
+// [v2.08] 📌 고정 지출 빠짐 — 그 전 3달 매달 나간 고정 지출이 이번 달엔 '보통 날짜 + 3일'이 지나도 없으면 (늦어도 그 달 말일)
+//   ① 대출: 정기 상환 기록이 3달 매달 있었는데 이번 달 없음 (보통 날짜 = 이번 달 다음 납부일, 없으면 3달 가운데 날짜 · 완납·만기 지남·조기상환은 안 봄)
+//   ② 적금·자유적립: 납입 기록이 3달 매달 있었는데 이번 달 없음 (자동 납입은 앱이 채우므로 뺌 · 만기·해지·예금도 뺌)
+//   ③ 지출: 아래 고정비 분류의 같은 가게가 3달 매달 1~2번, 금액이 비슷하고(±25%, 관리비·공과금·통신비 ±60%) 날짜가 비슷한데(7일 안) 이번 달 없음
+//      (대출·적금 기록으로 만든 지출은 ①②에서 봄 · 결제대행사 이름(네이버페이 등)은 금액까지 같아야 같은 것 · 이번 달은 분류와 상관없이 같은 가게면 있음)
+//   지난달 말(마지막 7일)에 나가던 것은 이번 달 7일까지 한 번 더 봄: 그 달 안에는 알릴 틈이 거의 없고, 다음 달 1~2일로 밀려 나가기도 함 (이번 달 초 기록은 지난달 것으로)
+//   한 달을 건너뛴 것(끊은 구독 등)은 다음 달부터 저절로 빠짐
+const FIXED_WATCH = {
+  '주거/고정비': ['관리비', '공과금', '통신비', '보험', '구독', '대출상환'],
+  '저축/투자': ['적금', '예금', '청약', '연금', '투자'],
+  '육아/교육': ['어린이집/학원'],
+  '경조사/선물': ['모임/회비', '기부/후원', '가족 용돈'],
+  '여가/문화': ['운동/취미']
+};
+const FIXED_LOOSE = ['관리비', '공과금', '통신비']; // 달마다 금액이 많이 바뀌는 것
+const FIXED_ICON = {
+  관리비: '🏢',
+  공과금: '💡',
+  통신비: '📱',
+  보험: '🛡️',
+  구독: '📺',
+  대출상환: '🏠',
+  적금: '💰',
+  예금: '💰',
+  청약: '💰',
+  연금: '💰',
+  투자: '📈',
+  '어린이집/학원': '🎒',
+  '모임/회비': '👥',
+  '기부/후원': '🤝',
+  '가족 용돈': '👪',
+  '운동/취미': '🏋️'
+};
+const FIXED_GRACE = 3,
+  FIXED_CARRY = 7; // 보통 날짜 + 3일 · 지난달 마지막 7일 것은 이번 달 7일까지
+const fxYmAdd = (ym, k) => {
+  const [y, m] = ym.split('-').map(Number);
+  const t = y * 12 + (m - 1) + k;
+  return `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, '0')}`;
+};
+const fxLastDay = ym => new Date(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)), 0)).getUTCDate();
+const fxMedian = xs => {
+  const v = xs.filter(x => Number.isFinite(x)).sort((a, b) => a - b);
+  return v.length ? v[Math.floor((v.length - 1) / 2)] : 0;
+};
+const fxStoreKey = e => {
+  const k = String(e.store || '').replace(/\(.*?\)|㈜|주식회사|\s+/g, '').toLowerCase();
+  return isPgStoreName(e.store) ? `${k}|${Math.round(Number(e.amount) || 0)}` : k;
+};
+// 한 달(ym)을 봄: 그 전 3달 매달 있었는데 ym에는 없는 것. late(day): 알릴 때가 됐는지 · carryTo(날짜): 다음 달 그 날까지의 기록도 ym의 것으로 봄
+function fixedScan({
+  expenses,
+  loans,
+  loanPays,
+  savings,
+  savPays,
+  ym,
+  late,
+  carryTo = ''
+}) {
+  const prev = [3, 2, 1].map(k => fxYmAdd(ym, -k)); // 오래된 달부터
+  const span = `${Number(prev[0].slice(5))}~${Number(prev[2].slice(5))}월`;
+  const inYm = d => {
+    const t = String(d || '');
+    return t.slice(0, 7) === ym || !!carryTo && t.slice(0, 7) === carryTo.slice(0, 7) && t.slice(0, 10) <= carryTo;
+  };
+  const dayOf = d => Number(String(d).slice(8, 10)) || 1;
+  const out = [];
+  for (const l of loans) {
+    if (loanPaidOff(l) || l.maturity_date && l.maturity_date < `${ym}-01`) continue;
+    const ps = loanPays.filter(p => p.loan_id === l.id && p.kind !== '조기상환');
+    const at = mm => ps.filter(p => String(p.pay_date).slice(0, 7) === mm).sort((a, b) => String(a.pay_date).localeCompare(String(b.pay_date)));
+    if (!prev.every(mm => at(mm).length) || ps.some(p => inYm(p.pay_date))) continue;
+    const nd = l.next_due && String(l.next_due.date || '').slice(0, 7) === ym ? dayOf(l.next_due.date) : 0;
+    const day = nd || fxMedian(prev.map(mm => dayOf(at(mm)[0].pay_date)));
+    if (!late(day)) continue;
+    const amount = Number(nd && l.next_due.total) || fxMedian(prev.map(mm => Number(at(mm)[0].total) || 0));
+    const later = l.next_due && String(l.next_due.date || '') > `${ym}-31` ? l.next_due.date : ''; // 은행 화면의 다음 납부일이 벌써 다음 달
+    out.push({
+      base: `loan:${l.id}`,
+      kind: 'loan',
+      id: l.id,
+      icon: '🏠',
+      name: `${l.name || '대출'} 상환`,
+      day,
+      amount,
+      payer: l.owner || '',
+      why: `${span} 매달 ${day}일쯤 상환 기록이 있었어요${later ? ` (은행 화면의 다음 납부일은 ${later} — 상환은 됐는데 기록만 없을 수도 있어요)` : ''}`
+    });
+  }
+  for (const a of savings) {
+    if (a.status !== '진행' || a.auto || a.kind === '예금') continue;
+    const ps = savPays.filter(p => p.savings_id === a.id);
+    const at = mm => ps.filter(p => String(p.pay_date).slice(0, 7) === mm).sort((x, y) => String(x.pay_date).localeCompare(String(y.pay_date)));
+    if (!prev.every(mm => at(mm).length) || ps.some(p => inYm(p.pay_date))) continue;
+    const day = a.kind === '적금' && Number(a.pay_day) || fxMedian(prev.map(mm => dayOf(at(mm)[0].pay_date)));
+    if (!late(day)) continue;
+    const amount = Number(a.monthly) || fxMedian(prev.map(mm => at(mm).reduce((t, p) => t + (Number(p.amount) || 0), 0)));
+    out.push({
+      base: `sav:${a.id}`,
+      kind: 'savings',
+      id: a.id,
+      icon: '💰',
+      name: `${a.name || a.kind} 납입`,
+      day,
+      amount,
+      payer: a.owner || '',
+      why: `${span} 매달 ${day}일쯤 납입 기록이 있었어요`
+    });
+  }
+  const from = `${prev[0]}-01`;
+  const groups = new Map(),
+    nowKeys = new Set();
+  for (const e of expenses) {
+    if (e.deleted_at || isIncome(e) || !(Number(e.amount) > 0)) continue;
+    const d = /^\d{4}-\d\d-\d\d/.test(String(e.date || '')) ? String(e.date) : normalizeDateString(e.date);
+    if (d < from) continue;
+    const mm = d.slice(0, 7),
+      k = fxStoreKey(e);
+    if (!k) continue;
+    if (inYm(d)) {
+      nowKeys.add(k);
+      continue;
+    }
+    if (!prev.includes(mm) || e.source === '대출상환' || e.source === '저축') continue;
+    if (!(FIXED_WATCH[e.category] || []).includes(e.sub_category)) continue;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push({
+      e,
+      d,
+      mm
+    });
+  }
+  for (const [k, list] of groups) {
+    if (nowKeys.has(k)) continue;
+    const per = prev.map(mm => list.filter(x => x.mm === mm));
+    if (per.some(p => p.length < 1 || p.length > 2)) continue;
+    const reps = per.map(p => p.reduce((a, b) => Number(b.e.amount) > Number(a.e.amount) ? b : a));
+    const amts = reps.map(r => Number(r.e.amount));
+    const med = fxMedian(amts);
+    const last = reps[reps.length - 1].e;
+    const tol = FIXED_LOOSE.includes(last.sub_category) ? 0.6 : 0.25;
+    if (!med || amts.some(v => Math.abs(v - med) > med * tol)) continue;
+    const days = reps.map(r => dayOf(r.d));
+    if (Math.max(...days) - Math.min(...days) > 7) continue;
+    const day = fxMedian(days);
+    if (!late(day)) continue;
+    const payers = reps.map(r => r.e.payer).filter(Boolean);
+    const payer = [...payers].sort((a, b) => payers.filter(v => v === b).length - payers.filter(v => v === a).length)[0] || '';
+    out.push({
+      base: `exp:${k}`,
+      kind: 'expense',
+      icon: FIXED_ICON[last.sub_category] || '📌',
+      name: last.store,
+      day,
+      amount: med,
+      payer,
+      cat: last.category,
+      sub: last.sub_category,
+      pay: payValueOf(last),
+      why: `${span} 매달 ${day}일쯤 ${med.toLocaleString()}원이 나갔어요`
+    });
+  }
+  return out;
+}
+// 오늘(today) 보여 줄 것: 이번 달 것 + (7일까지) 지난달 마지막 7일 것. key = '빠진 달:항목' (넘기기·알림은 key로, 그만 보기는 항목(base)으로)
+function findMissingFixed({
+  expenses = [],
+  loans = [],
+  loanPays = [],
+  savings = [],
+  savPays = [],
+  today
+}) {
+  const t = String(today).slice(0, 10),
+    ym = t.slice(0, 7),
+    dNow = Number(t.slice(8, 10));
+  const data = {
+    expenses,
+    loans,
+    loanPays,
+    savings,
+    savPays
+  };
+  const out = fixedScan({
+    ...data,
+    ym,
+    late: day => dNow >= Math.min(day + FIXED_GRACE, fxLastDay(ym))
+  }).map(x => ({
+    ...x,
+    ym,
+    prev: false
+  }));
+  if (dNow <= FIXED_CARRY) {
+    const pym = fxYmAdd(ym, -1),
+      pl = fxLastDay(pym);
+    out.push(...fixedScan({
+      ...data,
+      ym: pym,
+      late: day => day >= pl - 6,
+      carryTo: t
+    }).map(x => ({
+      ...x,
+      ym: pym,
+      prev: true
+    })));
+  }
+  return out.map(x => ({
+    ...x,
+    key: `${x.ym}:${x.base}`
+  })).sort((a, b) => b.prev - a.prev || a.day - b.day || a.name.localeCompare(b.name));
+}
 function loanBalanceNow(loan, pays) {
   if (loanPaidOff(loan)) return 0;
   const mine = (pays || []).filter(p => p.loan_id === loan.id);
@@ -1949,6 +2164,16 @@ const EMBEDDED_SQL_SCRIPT = "-- ================================================
 // ▼▼▼ [버전 히스토리 붙여넣는 공간 시작] (업데이트 시 이 블록을 교체하세요) ▼▼▼
 // =====================================================================
 const VERSION_HISTORY = [{
+  version: 'v2.08',
+  date: '2026-12-02',
+  title: '📌 고정 지출 빠짐 알림',
+  changes: ["[📋 내역] 📌 아직 없는 고정 지출: 지난 3달 매달 나간 고정 지출이 이번 달엔 '보통 날짜 + 3일'이 지나도 없으면 맨 위에 보여 줌 (그 달 말일에는 꼭) — 카드 문자·앱 알림이 안 들어왔거나, 자동이체가 안 됐을(연체) 때 빨리 알 수 있게", "[📋 내역] 지난달 말(마지막 7일)에 나가던 것은 이번 달 7일까지 한 번 더 봄 — 그 달 안에는 알릴 틈이 거의 없고 다음 달 1~2일로 밀려 나가기도 해서 (이번 달 초에 들어온 기록은 지난달 것으로 봄)", "[📋 내역] 보는 것: 대출 상환 기록 · 적금·자유적립 납입 기록(자동 납입은 앱이 채워서 뺌) · 관리비·공과금·통신비·보험·구독·대출상환·저축/투자·학원·회비·후원·가족 용돈·운동 분류의 같은 가게 (매달 1~2번, 금액 ±25%(관리비·공과금·통신비 ±60%), 날짜 7일 안)", "[📋 내역] 눌러서 ✍️ 직접 입력(가게·금액·분류·결제 수단·결제자를 채워 둠) · 🏠 대출 / 💰 저축 화면 · 넘기기 · 그만 보기 (이 폰에만 저장) · 새로 생긴 것은 앱을 열 때 한 번 알림 (다른 알림이 떠 있으면 끝난 뒤에)", "[📋 내역] 한 달을 건너뛴 것(끊은 구독 등)은 다음 달부터 저절로 빠짐 (3달 매달이어야 고정 지출로 봄)"]
+}, {
+  version: 'v2.07',
+  date: '2026-12-01',
+  title: '📜 영수증 확인 화면 스크롤',
+  changes: ["[영수증] 여러 장을 차례로 확인할 때 [등록하기]·[품목 합치기]·[취소] 뒤 다음 결제는 맨 위(사진·가게·금액)부터 보임 (예전에는 앞 결제를 누른 자리, 맨 아래에 그대로 있었음)", "[영수증] 품목이 많은 영수증: 품목 칸이 따로 스크롤되는 작은 상자라, 그 위에서 손가락으로 밀면 화면이 움직이지 않던 문제 → 품목을 모두 펼쳐 화면과 함께 스크롤", "[화면] 화면 안의 다른 목록(🏷️ 기억한 가게 분류 · 🐞 동작 기록)도 목록 끝에 닿으면 화면이 이어서 스크롤 (팝업 창 안의 목록은 예전처럼 뒤 화면이 따라 움직이지 않음)"]
+}, {
   version: 'v2.06',
   date: '2026-11-30',
   title: '🔍 업데이트 확인',
@@ -3472,6 +3697,40 @@ function App() {
   const [showLoans, setShowLoans] = useState(false);
   const [loans, setLoans] = useState([]);
   const [loanPays, setLoanPays] = useState([]);
+  // [v2.08] 📌 고정 지출 빠짐 — 넘긴 것(skip)·이미 알린 것(told)은 '빠진 달:항목'으로 지난달·이번 달 것만 · 그만 본 것(off)은 항목으로 계속 (이 폰의 localStorage)
+  const [fixedPrefs, setFixedPrefs] = useState(() => {
+    try {
+      const v = JSON.parse(localStorage.getItem('FIXED_PREFS') || '{}');
+      return v && typeof v === 'object' ? v : {};
+    } catch (e) {
+      return {};
+    }
+  });
+  const fixedToday = getKSTDateTimeString().slice(0, 10);
+  const fixedYm = fixedToday.slice(0, 7);
+  const fxList = (p, k) => p && Array.isArray(p[k]) ? p[k] : [];
+  const saveFixedPrefs = fn => setFixedPrefs(p => {
+    const n = fn(p || {}),
+      keep = k => fxList(n, k).filter(x => String(x).slice(0, 7) >= fxYmAdd(fixedYm, -1));
+    const v = {
+      off: fxList(n, 'off'),
+      skip: keep('skip'),
+      told: keep('told')
+    };
+    try {
+      localStorage.setItem('FIXED_PREFS', JSON.stringify(v));
+    } catch (e) {}
+    return v;
+  });
+  const fixedAll = useMemo(() => findMissingFixed({
+    expenses,
+    loans,
+    loanPays,
+    savings,
+    savPays,
+    today: fixedToday
+  }), [expenses, loans, loanPays, savings, savPays, fixedToday]);
+  const fixedMissing = fixedAll.filter(x => !fxList(fixedPrefs, 'off').includes(x.base) && !fxList(fixedPrefs, 'skip').includes(x.key));
   const [loanState, setLoanState] = useState(''); // '' | 'loading' | 'missing' | 오류 문구
   const [loanOpenId, setLoanOpenId] = useState(null); // 자세히 보는 대출
   const [loanEdit, setLoanEdit] = useState(null); // 대출 정보 입력·고치기
@@ -3551,6 +3810,26 @@ function App() {
     pos: 0,
     total: 0
   }); // 지금 몇 번째 / 전체 몇 건
+  // [v2.07] 여러 장: [등록하기]·[품목 합치기]·[취소] 뒤 다음 결제의 확인 화면은 맨 위(사진·가게·금액)부터 보이게
+  //   (예전에는 앞 결제를 누른 자리(맨 아래)에 그대로 있어서 다음 결제의 위쪽을 보려면 다시 올려야 했음) · 이미 위가 보이면 그대로
+  const scanBoxRef = useRef(null);
+  useEffect(() => {
+    if (queueInfo.pos < 2 || !scanResult) return;
+    const id = requestAnimationFrame(() => {
+      const box = scanBoxRef.current;
+      if (!box) return;
+      const head = document.querySelector('header');
+      const off = (head ? Math.max(0, head.getBoundingClientRect().bottom) : 0) + 8;
+      const top = box.getBoundingClientRect().top;
+      if (top >= off) return;
+      const y = Math.max(0, window.scrollY + top - off);
+      window.scrollTo({
+        top: y,
+        behavior: window.scrollY - y > 3000 ? 'auto' : 'smooth'
+      });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [queueInfo.pos, !!scanResult]); // eslint-disable-line
   const [exportMode, setExportMode] = useState('row'); // 엑셀 저장: 'row' 내역 단위 / 'item' 품목별
   const [openItemIds, setOpenItemIds] = useState(() => new Set()); // 품목을 펼쳐 본 내역
   const ITEMS_PREVIEW = 3; // 접혀 있을 때 보이는 품목 수
@@ -3910,6 +4189,24 @@ function App() {
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     toastTimerRef.current = setTimeout(() => setToastMsg(''), ms);
   };
+  // [v2.08] 📌 고정 지출 빠짐: 새로 생긴 것은 앱을 열 때 한 번 알림 (이미 알린 것은 다시 안 함)
+  //   데이터가 다 들어올 때까지 잠깐 기다리고, 다른 알림(업데이트 확인 등)이 떠 있으면 그 알림이 끝난 뒤에
+  useEffect(() => {
+    if (syncStatus !== 'connected' || !fixedMissing.length || toastMsg) return;
+    const told = fxList(fixedPrefs, 'told');
+    const fresh = fixedMissing.filter(x => !told.includes(x.key));
+    if (!fresh.length) return;
+    const names = fresh.map(x => x.name).join(' · '); // 알림은 한 줄이라 폰 화면에 들어가게 짧을 때만 이름을, 길면 건수만
+    const head = fresh.some(x => x.prev) ? '📌 아직 없는 고정 지출' : '📌 이번 달 아직 없는 고정 지출';
+    const t = setTimeout(() => {
+      showToast(names.length <= 9 ? `${head}: ${names} → 📋 내역` : `${head} ${fresh.length}건 → 📋 내역`, 7000);
+      saveFixedPrefs(p => ({
+        ...p,
+        told: [...new Set([...fxList(p, 'told'), ...fresh.map(x => x.key)])]
+      }));
+    }, 2500);
+    return () => clearTimeout(t);
+  }, [syncStatus, fixedMissing.map(x => x.key).join('|'), !!toastMsg]); // eslint-disable-line
 
   // 안드로이드 뒤로가기 두 번 눌러 종료: 첫 번째는 안내만, 2.5초 안에 한 번 더 누르면 종료
   //   (방문 기록에 '종료 안내' 칸을 하나 쌓아 두고, 그 칸이 빠지면 안내 → 2.5초 뒤 다시 쌓음)
@@ -6644,6 +6941,68 @@ function App() {
     setSavPays(p.data || []);
     setSavState('');
     await autoFillSavings(a.data || [], p.data || [], exList || expenses);
+  };
+  // [v2.08] 📌 고정 지출 빠짐: 눌렀을 때 — 직접 입력(채워 둠) · 대출/저축 화면 · 넘기기 · 그만 보기
+  const onFixedTap = async x => {
+    const amt = x.amount ? ` · 약 ${Number(x.amount).toLocaleString()}원` : '';
+    const when = x.prev ? `${Number(x.ym.slice(5))}월엔 기록이 없었고, 이번 달 들어서도 아직 없어요.` : `이번 달은 ${x.day}일쯤 나갔어야 하는데 아직 기록이 없어요.`;
+    const tip = x.kind === 'expense' ? '카드 문자·앱 알림이 안 들어왔을 수도 있어요 (⚡자동연동/SQL › 📨 문자 수신 기록). 자동이체가 안 됐는지도 확인해 보세요.' : x.kind === 'loan' ? '은행 앱의 상환 내역을 캡처해 넣으면 상환 기록이 생겨요. 연체가 아닌지도 확인해 보세요.' : '은행 앱의 납입 내역을 캡처하거나 직접 넣을 수 있어요.';
+    const v = await askChoice(`${x.icon} ${x.name}${amt}`, `${x.why}\n${when}\n\n${tip}`, [x.kind === 'expense' ? {
+      label: '✍️ 직접 입력',
+      value: 'input'
+    } : {
+      label: x.kind === 'loan' ? '🏠 대출 보기 (상환 기록 넣기)' : '💰 저축 보기 (납입 넣기)',
+      value: 'open'
+    }, {
+      label: x.prev ? '지난달 것은 넘기기' : '이번 달은 넘기기',
+      value: 'skip'
+    }, {
+      label: '그만 보기 (끊었거나 고정 지출이 아님)',
+      value: 'off'
+    }, {
+      label: '닫기',
+      value: ''
+    }]);
+    if (v === 'input') {
+      openManual('expense');
+      const dd = String(Math.min(x.day, fxLastDay(x.ym))).padStart(2, '0'); // 지난달 것은 그 달 보통 날짜로 (고칠 수 있음)
+      setManual(m => m ? {
+        ...m,
+        ...(x.prev ? {
+          date: `${x.ym}-${dd} 09:00`
+        } : {}),
+        store: x.name,
+        amount: String(x.amount || ''),
+        category: x.cat,
+        sub_category: x.sub,
+        catTouched: true,
+        payer: x.payer || m.payer,
+        ...(x.pay && x.pay !== 'none' ? {
+          pay: payRootValue(x.pay),
+          payTouched: true
+        } : {})
+      } : m);
+    } else if (v === 'open') {
+      if (x.kind === 'loan') {
+        openLoans();
+        setLoanOpenId(x.id);
+      } else {
+        openSavings();
+        setSavOpenId(x.id);
+      }
+    } else if (v === 'skip') {
+      saveFixedPrefs(p => ({
+        ...p,
+        skip: [...new Set([...fxList(p, 'skip'), x.key])]
+      }));
+      showToast(`📌 ${x.name}: ${x.prev ? '지난달 것은' : '이번 달은'} 넘겼어요`);
+    } else if (v === 'off') {
+      saveFixedPrefs(p => ({
+        ...p,
+        off: [...new Set([...fxList(p, 'off'), x.base])]
+      }));
+      showToast(`📌 ${x.name}: 이제 고정 지출로 보지 않아요 (이 폰)`);
+    }
   };
   const openSavings = () => {
     setInputReturn(null);
@@ -12569,7 +12928,32 @@ function App() {
         className: n < 0 ? 'text-amber-300' : n <= 3 ? 'text-pink-300 font-bold' : 'text-slate-400'
       }, n < 0 ? '다녀오셨나요? 금액 넣기 ›' : n === 0 ? '오늘' : `D-${n}`));
     }));
-  })(), activeTab === 'list' && /*#__PURE__*/React.createElement("div", {
+  })(), activeTab === 'list' && fixedMissing.length > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "bg-amber-950/40 border border-amber-700/60 rounded-xl p-2.5 mb-2.5 space-y-1 text-xs",
+    "data-fixed-missing": true
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "font-bold text-amber-200"
+  }, "\uD83D\uDCCC ", fixedMissing.some(x => x.prev) ? '' : '이번 달 ', "\uC544\uC9C1 \uC5C6\uB294 \uACE0\uC815 \uC9C0\uCD9C ", fixedMissing.length, "\uAC74"), fixedMissing.map(x => /*#__PURE__*/React.createElement("button", {
+    key: x.key,
+    onClick: () => onFixedTap(x),
+    className: "w-full flex justify-between items-center gap-2 text-left",
+    "data-fixed-row": x.key
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-slate-200 min-w-0 truncate"
+  }, x.icon, " ", x.name, x.payer ? /*#__PURE__*/React.createElement("span", {
+    className: "text-slate-400"
+  }, " \xB7 ", mName(x.payer)) : null), /*#__PURE__*/React.createElement("span", {
+    className: "text-amber-300 shrink-0"
+  }, x.prev ? '지난달' : '보통', " ", x.day, "\uC77C", x.amount ? ` · ${Number(x.amount).toLocaleString()}원` : '', " \u203A"))), /*#__PURE__*/React.createElement("p", {
+    className: "text-[0.625rem] text-slate-400"
+  }, "\uB9E4\uB2EC \uB098\uAC00\uB358 \uAC83\uC778\uB370 \uC544\uC9C1 \uAE30\uB85D\uC774 \uC5C6\uC5B4\uC694 \xB7 \uB20C\uB7EC\uC11C \uB123\uAE30\xB7\uB118\uAE30\uAE30", fxList(fixedPrefs, 'off').length ? /*#__PURE__*/React.createElement(React.Fragment, null, " \xB7 ", /*#__PURE__*/React.createElement("button", {
+    onClick: () => saveFixedPrefs(p => ({
+      ...p,
+      off: []
+    })),
+    className: "underline",
+    "data-fixed-reset": true
+  }, "\uADF8\uB9CC \uBCF8 \uAC83 ", fxList(fixedPrefs, 'off').length, "\uAC1C \uB418\uB3CC\uB9AC\uAE30")) : null)), activeTab === 'list' && /*#__PURE__*/React.createElement("div", {
     className: "space-y-2.5"
   }, (trash.length > 0 || expenses.some(isUncategorized)) && /*#__PURE__*/React.createElement("div", {
     className: "flex justify-end items-center gap-1.5"
@@ -13781,7 +14165,9 @@ function App() {
   }), activeTab === 'input' && /*#__PURE__*/React.createElement("div", {
     className: "space-y-3"
   }, (isScanning || scanResult || scanError) && /*#__PURE__*/React.createElement("div", {
-    className: "bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-4"
+    ref: scanBoxRef,
+    className: "bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-4",
+    "data-scan-box": true
   }, scanPreview.length > 0 && (isScanning || scanResult || scanError) && /*#__PURE__*/React.createElement("div", {
     className: "flex gap-1.5 justify-center"
   }, scanPreview.map((src, i) => /*#__PURE__*/React.createElement("img", {
@@ -14034,7 +14420,8 @@ function App() {
         "data-bin-hint": "new"
       }, "\uD83D\uDCA1 \uC601\uC218\uC99D\uC5D0 \uCE74\uB4DC\uBC88\uD638 \uC55E\uC790\uB9AC(", bin, ")\uB9CC \uCC0D\uD600 \uC788\uC5B4\uC694. \uC704\uC5D0\uC11C \uC774 \uACB0\uC81C\uC758 \uCE74\uB4DC\uB97C \uACE0\uB974\uBA74 \uB2E4\uC74C\uBD80\uD130 \uC774 \uC55E\uC790\uB9AC\uB294 \uADF8 \uCE74\uB4DC\uB85C \uC790\uB3D9\uC73C\uB85C \uACE8\uB77C\uC694.");
     })())), !scanInc && /*#__PURE__*/React.createElement("div", {
-      className: "bg-slate-900 p-2.5 rounded-lg border border-slate-800 space-y-1.5 max-h-72 overflow-y-auto"
+      className: "bg-slate-900 p-2.5 rounded-lg border border-slate-800 space-y-1.5",
+      "data-scan-items": true
     }, /*#__PURE__*/React.createElement("div", {
       className: "flex justify-between items-center gap-2"
     }, /*#__PURE__*/React.createElement("p", {
