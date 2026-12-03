@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>밑빠진독 v2.09</title>
+  <title>밑빠진독 v2.10</title>
   <!-- PWA: 홈 화면에 추가하면 앱처럼 실행 -->
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#0f172a" />
@@ -62,7 +62,7 @@ const START_TABS = [['list', '📋 내역'], ['stats', '📊 통계'], ['input',
 
 const SUPABASE_URL = 'https://lkmhimcvtevmpnzoccax.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dLOvYlQtvmUEzVpU89jxmw_RT62v5NL';
-const APP_VERSION = 'v2.09';
+const APP_VERSION = 'v2.10';
 // 🐸 앱 아이콘 (밑 빠진 독을 막는 두꺼비, v1.75 그림) — 내려받은 html 파일에서도 보이게 그림을 코드에 넣어 둠
 const APP_ICON_URI = `data:image/svg+xml;charset=utf-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"%3E%3Cdefs%3E%3ClinearGradient id="bg" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23312e81"/%3E%3Cstop offset="1" stop-color="%235b21b6"/%3E%3C/linearGradient%3E%3ClinearGradient id="jar" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="%23b8693a"/%3E%3Cstop offset="1" stop-color="%237a3b1c"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="512" height="512" rx="112" fill="url(%23bg)"/%3E%3Cg transform="translate(256 262) scale(0.86) translate(-256 -262)"%3E%3Cg%3E%3Ccircle cx="256" cy="74" r="38" fill="%23fbbf24"/%3E%3Ccircle cx="256" cy="74" r="30" fill="none" stroke="%23f59e0b" stroke-width="5"/%3E%3Ctext x="256" y="90" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="44" fill="%2392400e"%3E%E2%82%A9%3C/text%3E%3C/g%3E%3Cpath d="M 198 138 C 146 156, 110 196, 112 254 C 114 322, 156 378, 194 404 L 318 404 C 356 378, 398 322, 400 254 C 402 196, 366 156, 314 138 Z" fill="url(%23jar)"/%3E%3Cpath d="M 150 214 C 176 202, 196 226, 222 214 C 248 202, 264 226, 290 214 C 316 202, 336 226, 362 214" fill="none" stroke="%23e9c49a" stroke-width="7" stroke-linecap="round" opacity="0.85"/%3E%3Cpath d="M 150 196 C 140 240, 146 300, 178 352" fill="none" stroke="%23f3d3ad" stroke-width="12" stroke-linecap="round" opacity="0.35"/%3E%3Crect x="178" y="112" width="156" height="34" rx="16" fill="%236b3518"/%3E%3Cellipse cx="256" cy="118" rx="64" ry="9" fill="%232a1408"/%3E%3Cg%3E%3Cellipse cx="180" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="332" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="256" cy="414" rx="100" ry="56" fill="%2365a30d"/%3E%3Cellipse cx="256" cy="430" rx="64" ry="28" fill="%23d9f99d" opacity="0.6"/%3E%3Ccircle cx="208" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="304" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="208" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="304" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="212" cy="366" r="9" fill="%230f172a"/%3E%3Ccircle cx="300" cy="366" r="9" fill="%230f172a"/%3E%3Cpath d="M 214 410 Q 256 444 298 410" fill="none" stroke="%231a2e05" stroke-width="7" stroke-linecap="round"/%3E%3Ccircle cx="196" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="316" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="236" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="280" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="176" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="336" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="170" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="342" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="256" cy="376" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="190" cy="342" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="322" cy="342" r="5" fill="%234d7c0f"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E `;
 // ★ 이 앱이 필요로 하는 DB 스키마 버전 (Supabase의 schema_meta.schema_version과 비교)
@@ -141,6 +141,10 @@ const UPD_SQL = {
   }
 };
 const UPD_LATEST_PHONE = 36;
+const UPD_SCHEMA_PHONE = {
+  20: 33,
+  21: 36
+}; // [v2.10] 그 스키마를 만드는 폰용 SQL (함수는 같은데 스키마만 낮을 때 안내)
 const EXPECTED_FN_VERSION = 'v2.06'; // 서버 함수 scan-receipt
 const EXPECTED_SW_VERSION = 'v1.91'; // sw.js
 const verParts = v => {
@@ -249,6 +253,22 @@ const BACKUP_REFS = {
   assets: ['loan_id'],
   gift_records: ['person_id', 'event_id', 'expense_id']
 };
+// [v2.10] 고정 지출 목록 안의 번호(뺀 것·넘긴 것의 대출·저축 · 고른 거래의 내역)를 새 번호로 (map: 옛 번호 → 새 번호)
+const remapFixedIds = (fx, map) => {
+  if (!fx || typeof fx !== 'object' || Array.isArray(fx)) return fx;
+  const base = b => {
+    const m = /^(loan|sav):(.+)$/.exec(String(b));
+    return m && map[m[2]] ? `${m[1]}:${map[m[2]]}` : b;
+  };
+  const key = k => /^\d{4}-\d\d:/.test(String(k)) ? `${String(k).slice(0, 8)}${base(String(k).slice(8))}` : k;
+  const out = {
+    ...fx
+  };
+  if (Array.isArray(fx.off)) out.off = fx.off.map(x => typeof x === 'string' ? base(x) : x);
+  if (Array.isArray(fx.skip)) out.skip = fx.skip.map(x => typeof x === 'string' ? key(x) : x);
+  if (fx.link && typeof fx.link === 'object' && !Array.isArray(fx.link)) out.link = Object.fromEntries(Object.entries(fx.link).map(([k, v]) => [key(k), typeof v === 'string' && map[v] ? map[v] : v]));
+  return out;
+};
 const remapBackupRows = (rows, tag) => {
   const sav = new Set((rows.savings || []).map(r => r.id)),
     ev = new Set((rows.gift_events || []).map(r => r.id));
@@ -310,7 +330,8 @@ const mergeBackupConfig = (cur, bk) => {
       rules: 0,
       senders: 0,
       budget: 0,
-      fixed: 0
+      fixed: 0,
+      fixedSet: 0
     };
   const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
   const cats = (key, defs) => {
@@ -397,10 +418,17 @@ const mergeBackupConfig = (cur, bk) => {
     }
     const off = [...new Set([...c0.off, ...b0.off])],
       skip = [...new Set([...c0.skip, ...b0.skip])];
-    if (add.fixed || off.length !== c0.off.length || skip.length !== c0.skip.length) patch.fixed = {
+    const link = {
+      ...b0.link,
+      ...c0.link
+    }; // [v2.10] 고른 거래 (지금 고른 것이 먼저)
+    // [v2.10] 뺀 것·넘긴 것·고른 거래만 더해도 되살릴 것으로 셈 (예전에는 직접 넣은 것만 세어 '되살릴 것 없음'으로 닫혔음)
+    add.fixedSet = off.length - c0.off.length + (skip.length - c0.skip.length) + (Object.keys(link).length - Object.keys(c0.link).length);
+    if (add.fixed || add.fixedSet) patch.fixed = {
       items,
       off,
-      skip
+      skip,
+      link
     };
   }
   return {
@@ -862,13 +890,78 @@ const normFixed = raw => {
     const n = normFixedItem(it);
     if (n && !items.some(x => x.id === n.id)) items.push(n);
   }
+  // [v2.10] 고른 거래: '그 달:항목' → 내역 번호('' = 이 달은 결제 없음)
+  const link = {};
+  if (o.link && typeof o.link === 'object' && !Array.isArray(o.link)) for (const [k, v] of Object.entries(o.link)) if (/^\d{4}-\d\d:./.test(k) && typeof v === 'string') link[k] = v;
   return {
     items,
     off: strs(o.off),
-    skip: strs(o.skip)
+    skip: strs(o.skip),
+    link
   };
 };
-// 한 달(ym)의 고정 지출: 그 전 3달 매달 있던 것(자동) + 직접 넣은 것, 각 줄에 그 달 기록(found) · carryTo(날짜): 다음 달 그 날까지의 기록도 ym의 것으로
+// [v2.10] '나감' 판정 보완 (검토 2건)
+//   ① 금액: 예상의 절반~2배(관리비·공과금·통신비는 1/4~5배)인 기록만 그 항목의 결제 (같은 보험사의 3천 원 · 쿠팡 와우에 쿠팡 장보기 45,000원은 아님)
+//      금액을 모르면(0) 그 가게 기록이면 나감 · 금액이 먼 기록만 있으면 '비슷한 결제'(near)로 보여 주고 나감으로 보지 않음
+//   ② 취소: 같은 가게·같은 금액의 취소(-)가 있으면 그 결제는 없던 것(cancelled) · 일부 취소는 남은 금액으로
+//   ③ 월말 이월: 그 달 마지막 7일에 나가는 것이 다음 달 1~7일에 나가면(주말·휴일) 그 전달 몫 — 그 전달에 맞는 기록이 없을 때만
+//      이번 달 몫으로 두 번 세지 않고, 3달 매달(자동) 셈에도 같은 규칙 (예전에는 11월분이 12/1에 나가면 12월분도 나감, 자동 줄은 석 달 동안 사라졌음)
+//   ④ 고른 거래 link { '그 달:항목': 내역 번호 | '' }: 🔁 다른 거래 고르기 · ⏪ 지난달분으로 옮기기 · ✂️ 이 달은 결제 없음 → 고른 거래는 다른 달·항목의 짝에서 빠짐
+const FIXED_NEAR = [0.5, 2],
+  FIXED_NEAR_LOOSE = [0.25, 5];
+const fxNear = (amt, want, loose) => {
+  if (!(want > 0)) return true;
+  const [lo, hi] = loose ? FIXED_NEAR_LOOSE : FIXED_NEAR;
+  return amt >= want * lo && amt <= want * hi;
+};
+const fxIsLate = (ym, day) => !!day && day >= fxLastDay(ym) - (FIXED_CARRY - 1); // 그 달 마지막 7일
+const fxDayOf = d => Number(String(d).slice(8, 10)) || 1;
+// 기록(날짜 순, r.day = 'YYYY-MM-DD')을 몫인 달로 나눔: 다음 달 1~7일 기록 → 그 전달 몫 (lateOf(그 전달) = 그 달 것이 월말 항목 · 그 전달에 nearOf인 기록이 없을 때)
+//   r.m = 몫인 달 · r.carry = 다음 달에 나간 것(이월 납부)
+function fxAttribute(recs, lateOf, nearOf = () => true) {
+  const by = new Map();
+  for (const r of recs) {
+    r.m = r.day.slice(0, 7);
+    r.carry = false;
+    if (!by.has(r.m)) by.set(r.m, []);
+    by.get(r.m).push(r);
+  }
+  for (const m of [...by.keys()].sort()) {
+    const pm = fxYmAdd(m, -1);
+    if (!lateOf(pm) || (by.get(pm) || []).some(r => nearOf(r, pm))) continue;
+    const early = (by.get(m) || []).find(r => fxDayOf(r.day) <= FIXED_CARRY && nearOf(r, pm));
+    if (!early) continue;
+    by.set(m, by.get(m).filter(r => r !== early));
+    if (!by.has(pm)) by.set(pm, []);
+    by.get(pm).push(early);
+    early.m = pm;
+    early.carry = true;
+  }
+  return by;
+}
+// 같은 가게 기록(날짜 순)에 취소(-)를 반영: 같은 금액 → 그 결제는 전액 취소(cancel) · 아니면 그 전 가장 가까운 더 큰 결제에서 뺌(일부 취소) → net
+//   같은 달이거나 7일 안의 결제만 (지난달 결제를 한참 뒤에 환불한 것은 그 달 결제를 없애지 않음 → 자동 줄이 사라지지 않게)
+function fxNetRecs(recs) {
+  const pos = recs.filter(r => r.amount > 0).map(r => ({
+    ...r,
+    net: r.amount,
+    cancel: null
+  }));
+  const near = (p, n) => p.day <= n.day && (p.day.slice(0, 7) === n.day.slice(0, 7) || Date.parse(n.day) - Date.parse(p.day) <= FIXED_CARRY * 86400000);
+  for (const n of recs.filter(r => r.amount < 0)) {
+    const a = -n.amount;
+    const full = pos.filter(p => !p.cancel && p.net === a && near(p, n)).pop() || pos.filter(p => !p.cancel && p.net === a && p.day.slice(0, 7) === n.day.slice(0, 7)).pop();
+    if (full) {
+      full.cancel = n;
+      full.net = 0;
+      continue;
+    }
+    const part = pos.filter(p => !p.cancel && p.net > a && near(p, n)).pop();
+    if (part) part.net -= a;
+  }
+  return pos;
+}
+// 한 달(ym)의 고정 지출: 그 전 3달 매달 있던 것(자동) + 직접 넣은 것, 각 줄에 그 달 기록(found: date·amount·id(내역)·eid(상환·납입의 내역)·carry·linked)
 function fixedScan({
   expenses = [],
   loans = [],
@@ -876,27 +969,42 @@ function fixedScan({
   savings = [],
   savPays = [],
   items = FX_NONE,
-  ym,
-  carryTo = ''
+  link = null,
+  ym
 }) {
   const prev = [3, 2, 1].map(k => fxYmAdd(ym, -k)); // 오래된 달부터
   const span = `${Number(prev[0].slice(5))}~${Number(prev[2].slice(5))}월`;
-  const inYm = d => {
-    const t = String(d || '');
-    return t.slice(0, 7) === ym || !!carryTo && t.slice(0, 7) === carryTo.slice(0, 7) && t.slice(0, 10) <= carryTo;
-  };
-  const dayOf = d => Number(String(d).slice(8, 10)) || 1;
-  const byDate = (a, b) => String(a.pay_date).localeCompare(String(b.pay_date));
+  const cd = String(FIXED_CARRY).padStart(2, '0');
+  const from = `${prev[0]}-01`,
+    until = `${fxYmAdd(ym, 1)}-${cd}`,
+    ymCut = `${ym}-${cd}`; // 그 전 3달 첫날 ~ 다음 달 7일(월말 것의 이월)
+  const dateOf = d => /^\d{4}-\d\d-\d\d/.test(String(d || '')) ? String(d) : normalizeDateString(d);
+  const byDay = (a, b) => a.day.localeCompare(b.day) || String(a.d).localeCompare(String(b.d));
+  const effDay = r => r.carry ? fxLastDay(r.m) + fxDayOf(r.day) : fxDayOf(r.day); // 이월(다음 달 1~7일)은 그 달 말일 뒤로 셈
+  const L = link && typeof link === 'object' && !Array.isArray(link) ? link : {};
+  const linkOf = base => Object.prototype.hasOwnProperty.call(L, `${ym}:${base}`) ? L[`${ym}:${base}`] : null; // null = 안 고름 · '' = 결제 없음 · 내역 번호
+  const linkedIds = new Set(Object.values(L).filter(v => typeof v === 'string' && v));
   const out = [];
+  // 대출 상환 · 적금 납입: 그 대출·적금의 기록 (금액은 보지 않음) · 월말 것은 다음 달 1~7일 기록을 그 전달 몫으로
+  const payRows = list => list.map(p => ({
+    p,
+    d: String(p.pay_date),
+    day: String(p.pay_date).slice(0, 10)
+  })).filter(r => r.day >= from && r.day <= until).sort(byDay);
+  const payBy = (rows, dueDay) => {
+    const d0 = rows.filter(r => r.day < `${ym}-01` && fxDayOf(r.day) > FIXED_CARRY).map(r => fxDayOf(r.day));
+    const typ = dueDay || (d0.length ? fxMedian(d0) : 0);
+    return fxAttribute(rows, pm => fxIsLate(pm, typ));
+  };
   for (const l of loans) {
     if (loanPaidOff(l) || l.maturity_date && l.maturity_date < `${ym}-01`) continue;
-    const ps = loanPays.filter(p => p.loan_id === l.id && p.kind !== '조기상환');
-    const at = mm => ps.filter(p => String(p.pay_date).slice(0, 7) === mm).sort(byDate);
+    const nd = l.next_due && String(l.next_due.date || '').slice(0, 7) === ym ? fxDayOf(l.next_due.date) : 0;
+    const by = payBy(payRows(loanPays.filter(p => p.loan_id === l.id && p.kind !== '조기상환')), nd);
+    const at = mm => by.get(mm) || [];
     if (!prev.every(mm => at(mm).length)) continue;
-    const got = ps.filter(p => inYm(p.pay_date)).sort(byDate)[0];
-    const nd = l.next_due && String(l.next_due.date || '').slice(0, 7) === ym ? dayOf(l.next_due.date) : 0;
-    const day = nd || fxMedian(prev.map(mm => dayOf(at(mm)[0].pay_date)));
-    const amount = Number(nd && l.next_due.total) || fxMedian(prev.map(mm => Number(at(mm)[0].total) || 0));
+    const got = at(ym)[0];
+    const day = nd || Math.min(31, fxMedian(prev.map(mm => effDay(at(mm)[0]))));
+    const amount = Number(nd && l.next_due.total) || fxMedian(prev.map(mm => Number(at(mm)[0].p.total) || 0));
     const later = !got && l.next_due && String(l.next_due.date || '') > `${ym}-31` ? l.next_due.date : ''; // 은행 화면의 다음 납부일이 벌써 다음 달
     out.push({
       base: `loan:${l.id}`,
@@ -911,19 +1019,22 @@ function fixedScan({
       every: 1,
       why: `${span} 매달 ${day}일쯤 상환 기록이 있었어요${later ? ` (은행 화면의 다음 납부일은 ${later} — 상환은 됐는데 기록만 없을 수도 있어요)` : ''}`,
       found: got ? {
-        date: String(got.pay_date),
-        amount: Number(got.total) || 0
+        date: got.d,
+        amount: Number(got.p.total) || 0,
+        carry: got.carry,
+        eid: got.p.expense_id || null
       } : null
     });
   }
   for (const a of savings) {
     if (a.status !== '진행' || a.auto || a.kind === '예금') continue;
-    const ps = savPays.filter(p => p.savings_id === a.id);
-    const at = mm => ps.filter(p => String(p.pay_date).slice(0, 7) === mm).sort(byDate);
+    const pd = a.kind === '적금' && Number(a.pay_day) ? Number(a.pay_day) : 0;
+    const by = payBy(payRows(savPays.filter(p => p.savings_id === a.id)), pd);
+    const at = mm => by.get(mm) || [];
     if (!prev.every(mm => at(mm).length)) continue;
-    const got = ps.filter(p => inYm(p.pay_date)).sort(byDate)[0];
-    const day = a.kind === '적금' && Number(a.pay_day) || fxMedian(prev.map(mm => dayOf(at(mm)[0].pay_date)));
-    const amount = Number(a.monthly) || fxMedian(prev.map(mm => at(mm).reduce((t, p) => t + (Number(p.amount) || 0), 0)));
+    const got = at(ym)[0];
+    const day = pd || Math.min(31, fxMedian(prev.map(mm => effDay(at(mm)[0]))));
+    const amount = Number(a.monthly) || fxMedian(prev.map(mm => at(mm).reduce((t, r) => t + (Number(r.p.amount) || 0), 0)));
     out.push({
       base: `sav:${a.id}`,
       kind: 'savings',
@@ -937,40 +1048,76 @@ function fixedScan({
       every: 1,
       why: `${span} 매달 ${day}일쯤 납입 기록이 있었어요`,
       found: got ? {
-        date: String(got.pay_date),
-        amount: Number(got.amount) || 0
+        date: got.d,
+        amount: Number(got.p.amount) || 0,
+        carry: got.carry,
+        eid: got.p.expense_id || null
       } : null
     });
   }
-  const from = `${prev[0]}-01`;
-  const groups = new Map(),
-    nowRecs = new Map(); // 가게 → 그 전 3달 기록 · 그 달 기록(분류 상관없음)
+  // 가게별 지출 기록 (그 전 3달 첫날 ~ 다음 달 7일 · 분류 상관없음) → 취소 반영 · 고른 거래는 자동 짝에서 빠짐
+  const rawBy = new Map(),
+    linkedRec = new Map();
   for (const e of expenses) {
-    if (e.deleted_at || isIncome(e) || !(Number(e.amount) > 0)) continue;
-    const d = /^\d{4}-\d\d-\d\d/.test(String(e.date || '')) ? String(e.date) : normalizeDateString(e.date);
-    if (d < from) continue;
-    const mm = d.slice(0, 7),
-      k = fxStoreKey(e);
-    if (!k) continue;
-    if (inYm(d)) {
-      if (!nowRecs.has(k)) nowRecs.set(k, []);
-      nowRecs.get(k).push({
-        d,
-        amount: Number(e.amount) || 0
-      });
-      continue;
-    }
-    if (!prev.includes(mm) || e.source === '대출상환' || e.source === '저축') continue;
-    if (!(FIXED_WATCH[e.category] || []).includes(e.sub_category)) continue;
-    if (!groups.has(k)) groups.set(k, []);
-    groups.get(k).push({
-      e,
+    if (e.deleted_at || isIncome(e) || !Number(e.amount)) continue;
+    const d = dateOf(e.date),
+      day = d.slice(0, 10),
+      amount = Number(e.amount) || 0;
+    if (linkedIds.has(e.id)) linkedRec.set(e.id, {
+      id: e.id,
       d,
-      mm
+      day,
+      amount
+    });
+    if (day < from || day > until) continue;
+    const k = fxStoreKey({
+      store: e.store,
+      amount: Math.abs(amount)
+    });
+    if (!k) continue;
+    if (!rawBy.has(k)) rawBy.set(k, []);
+    rawBy.get(k).push({
+      id: e.id,
+      d,
+      day,
+      amount,
+      e
     });
   }
-  for (const v of nowRecs.values()) v.sort((a, b) => a.d.localeCompare(b.d));
-  // 직접 넣은 것: 가게가 같은 것끼리 그 달 기록을 금액이 가까운 것부터 짝지음 (하나뿐이면 그 가게 기록이 있으면 나감)
+  const netBy = new Map();
+  for (const [k, list] of rawBy) netBy.set(k, fxNetRecs(list.sort(byDay)).filter(r => !linkedIds.has(r.id)));
+  const foundOf = (lk, r) => {
+    if (lk === '') return null;
+    const x = lk ? linkedRec.get(lk) : null;
+    if (x) return {
+      date: x.d,
+      amount: x.amount,
+      id: x.id,
+      linked: true
+    };
+    return r ? {
+      date: r.d,
+      amount: r.net,
+      id: r.id,
+      carry: !!r.carry
+    } : null;
+  };
+  const nearOf = (recs, want, used) => {
+    const c = recs.filter(r => !used.has(r)).sort((a, b) => Math.abs(a.net - want) - Math.abs(b.net - want))[0];
+    return c ? {
+      date: c.d,
+      amount: c.net,
+      id: c.id
+    } : null;
+  };
+  const cancelIn = (k, want, loose) => {
+    const c = (netBy.get(k) || []).find(r => r.cancel && r.day.slice(0, 7) === ym && fxNear(r.amount, want, loose));
+    return c ? {
+      date: c.d,
+      amount: c.amount
+    } : null;
+  };
+  // 직접 넣은 것: 같은 가게끼리 그 달 기록을 금액이 맞는 것부터 짝지음 (하나뿐이면 금액 범위 안에서 가장 가까운 것)
   const mine = new Map();
   for (const it of items) {
     const k = fxStoreKey({
@@ -982,34 +1129,38 @@ function fixedScan({
     mine.get(k).push(it);
   }
   for (const [k, list] of mine) {
-    const recs = nowRecs.get(k) || [],
+    const looseOf = it => FIXED_LOOSE.includes(it.sub);
+    const pool = (netBy.get(k) || []).filter(r => r.net > 0).map(r => ({
+      ...r
+    }));
+    const by = fxAttribute(pool, pm => list.some(it => fxDue(it, pm) && fxIsLate(pm, it.day)), (r, pm) => list.some(it => fxDue(it, pm) && fxNear(r.net, it.amount, looseOf(it))));
+    const recs = by.get(ym) || [],
       dueList = list.filter(it => fxDue(it, ym)),
-      pick = new Map();
-    if (dueList.length === 1) {
-      if (recs.length) pick.set(dueList[0].id, recs[0]);
-    } else if (dueList.length > 1) {
-      const pairs = [];
-      dueList.forEach(it => recs.forEach((r, ri) => {
-        const diff = Math.abs(r.amount - it.amount);
-        if (!it.amount || diff <= (FIXED_LOOSE.includes(it.sub) ? 0.6 : 0.25) * it.amount) pairs.push({
-          it,
-          ri,
-          diff
-        });
-      }));
-      pairs.sort((a, b) => a.diff - b.diff);
-      const used = new Set();
-      for (const p of pairs) if (!pick.has(p.it.id) && !used.has(p.ri)) {
-        pick.set(p.it.id, recs[p.ri]);
-        used.add(p.ri);
-      }
+      pick = new Map(),
+      used = new Set(),
+      pairs = [];
+    dueList.forEach(it => recs.forEach(r => {
+      const diff = it.amount > 0 ? Math.abs(r.net - it.amount) : 0;
+      const ok = dueList.length === 1 ? fxNear(r.net, it.amount, looseOf(it)) : !it.amount || diff <= (looseOf(it) ? 0.6 : 0.25) * it.amount;
+      if (ok) pairs.push({
+        it,
+        r,
+        diff
+      });
+    }));
+    pairs.sort((a, b) => a.diff - b.diff || a.r.day.localeCompare(b.r.day));
+    for (const p of pairs) if (!pick.has(p.it.id) && !used.has(p.r)) {
+      pick.set(p.it.id, p.r);
+      used.add(p.r);
     }
     for (const it of list) {
       const due = fxDue(it, ym),
         ev = fxEvery(it),
-        r = pick.get(it.id);
+        base = `fix:${it.id}`,
+        lk = linkOf(base);
+      const f = due ? foundOf(lk, pick.get(it.id)) : null;
       out.push({
-        base: `fix:${it.id}`,
+        base,
         kind: 'expense',
         src: 'manual',
         id: it.id,
@@ -1026,31 +1177,48 @@ function fixedScan({
         due,
         next: due ? '' : fxNextDue(it, ym),
         why: `직접 넣은 고정 지출 · ${fxEveryLabel(ev)} ${it.day}일쯤${it.amount ? ` ${it.amount.toLocaleString()}원` : ''}`,
-        found: due && r ? {
-          date: r.d,
-          amount: r.amount
-        } : null
+        found: f,
+        linkSet: lk !== null,
+        unlinked: lk === '',
+        near: due && !f && lk !== '' ? nearOf(recs, it.amount, used) : null,
+        cancelled: due && !f ? cancelIn(k, it.amount, looseOf(it)) : null
       });
     }
   }
-  for (const [k, list] of groups) {
+  // 자동: 그 전 3달 매달 1~2번 · 금액이 비슷 · 날짜가 7일 안 (월말 것의 다음 달 1~7일 기록은 그 전달 몫)
+  for (const [k, all] of netBy) {
     if (mine.has(k)) continue; // 직접 넣은 것이 대신함
-    const per = prev.map(mm => list.filter(x => x.mm === mm));
+    const pool = all.filter(r => r.net > 0);
+    const W = pool.filter(r => r.day <= ymCut && r.e.source !== '대출상환' && r.e.source !== '저축' && (FIXED_WATCH[r.e.category] || []).includes(r.e.sub_category)).map(r => ({
+      ...r
+    }));
+    if (W.length < 3) continue;
+    const d0 = W.filter(r => r.day < `${ym}-01` && fxDayOf(r.day) > FIXED_CARRY).map(r => fxDayOf(r.day));
+    const typ = d0.length ? fxMedian(d0) : 0;
+    const wb = fxAttribute(W, pm => fxIsLate(pm, typ));
+    const per = prev.map(mm => wb.get(mm) || []);
     if (per.some(p => p.length < 1 || p.length > 2)) continue;
-    const reps = per.map(p => p.reduce((a, b) => Number(b.e.amount) > Number(a.e.amount) ? b : a));
-    const amts = reps.map(r => Number(r.e.amount));
+    const reps = per.map(p => p.reduce((a, b) => b.net > a.net ? b : a));
+    const amts = reps.map(r => r.net);
     const med = fxMedian(amts);
     const last = reps[reps.length - 1].e;
-    const tol = FIXED_LOOSE.includes(last.sub_category) ? 0.6 : 0.25;
-    if (!med || amts.some(v => Math.abs(v - med) > med * tol)) continue;
-    const days = reps.map(r => dayOf(r.d));
+    const loose = FIXED_LOOSE.includes(last.sub_category);
+    if (!med || amts.some(v => Math.abs(v - med) > med * (loose ? 0.6 : 0.25))) continue;
+    const days = reps.map(effDay);
     if (Math.max(...days) - Math.min(...days) > 7) continue;
-    const day = fxMedian(days);
+    const day = Math.min(31, fxMedian(days));
     const payers = reps.map(r => r.e.payer).filter(Boolean);
     const payer = [...payers].sort((a, b) => payers.filter(v => v === b).length - payers.filter(v => v === a).length)[0] || '';
-    const got = (nowRecs.get(k) || [])[0];
+    const base = `exp:${k}`,
+      lk = linkOf(base);
+    const ab = fxAttribute(pool.map(r => ({
+      ...r
+    })), pm => fxIsLate(pm, day), r => fxNear(r.net, med, loose));
+    const recs = ab.get(ym) || [];
+    const got = recs.filter(r => fxNear(r.net, med, loose)).sort((a, b) => Math.abs(a.net - med) - Math.abs(b.net - med) || a.day.localeCompare(b.day))[0];
+    const f = foundOf(lk, got);
     out.push({
-      base: `exp:${k}`,
+      base,
       kind: 'expense',
       src: 'auto',
       icon: FIXED_ICON[last.sub_category] || '📌',
@@ -1063,17 +1231,18 @@ function fixedScan({
       sub: last.sub_category,
       pay: payValueOf(last),
       why: `${span} 매달 ${day}일쯤 ${med.toLocaleString()}원이 나갔어요`,
-      found: got ? {
-        date: got.d,
-        amount: got.amount
-      } : null
+      found: f,
+      linkSet: lk !== null,
+      unlinked: lk === '',
+      near: !f && lk !== '' ? nearOf(recs, med, new Set()) : null,
+      cancelled: !f ? cancelIn(k, med, loose) : null
     });
   }
   return out;
 }
-// 오늘(today)의 고정 지출: 이번 달 것 전부(상태 포함) + (7일까지) 지난달 마지막 7일 것 중 빠진 것
+// 오늘(today)의 고정 지출: 이번 달 것 전부(상태 포함) + (7일까지) 지난달 마지막 7일 것 중 빠진 것 · 이번 달 1~7일에 나간 것(이월 납부)
 //   status: paid(나감) · wait(아직 날짜 전) · missing(보통 날짜 + 3일이 지나도 없음 · 지난달 것) · later(직접 넣은 것 중 이번 달은 안 나감)
-//   key = '그 달:항목' (넘기기·알림은 key로, 빼기는 항목(base)으로)
+//   key = '그 달:항목' (넘기기·알림·고른 거래는 key로, 빼기는 항목(base)으로)
 function fixedStatus({
   expenses = [],
   loans = [],
@@ -1081,6 +1250,7 @@ function fixedStatus({
   savings = [],
   savPays = [],
   items = FX_NONE,
+  link = null,
   today
 }) {
   const t = String(today).slice(0, 10),
@@ -1092,7 +1262,8 @@ function fixedStatus({
     loanPays,
     savings,
     savPays,
-    items
+    items,
+    link
   };
   const late = day => dNow >= Math.min(day + FIXED_GRACE, fxLastDay(ym));
   const out = fixedScan({
@@ -1109,13 +1280,12 @@ function fixedStatus({
       pl = fxLastDay(pym);
     out.push(...fixedScan({
       ...data,
-      ym: pym,
-      carryTo: t
-    }).filter(x => x.due !== false && !x.found && x.day >= pl - 6).map(x => ({
+      ym: pym
+    }).filter(x => x.due !== false && x.day >= pl - 6 && (!x.found || x.found.carry && String(x.found.date).slice(0, 7) === ym)).map(x => ({
       ...x,
       ym: pym,
       prev: true,
-      status: 'missing'
+      status: x.found ? 'paid' : 'missing'
     })));
   }
   return out.map(x => ({
@@ -1125,6 +1295,16 @@ function fixedStatus({
 }
 function findMissingFixed(args) {
   return fixedStatus(args).filter(x => x.status === 'missing');
+}
+// [v2.10] 그날(date, 'YYYY-MM-DD')의 남은 원금: 은행 잔액(기준일)에서 그 뒤 원금 상환은 빼고, 그 사이 앞의 상환은 더함 · 잔액이 없으면 빌린 돈 − 그날까지 원금 상환
+function loanBalanceAt(loan, pays, date) {
+  const mine = (pays || []).filter(p => p.loan_id === loan.id);
+  const prin = f => mine.filter(f).reduce((t, p) => t + (Number(p.principal) || 0), 0);
+  const pd = p => String(p.pay_date || '').slice(0, 10);
+  if (loan.balance_date && Number(loan.balance) > 0) {
+    return Math.max(0, date >= loan.balance_date ? Number(loan.balance) - prin(p => pd(p) > loan.balance_date && pd(p) <= date) : Number(loan.balance) + prin(p => pd(p) > date && pd(p) <= loan.balance_date));
+  }
+  return Math.max(0, Number(loan.principal || 0) - prin(p => pd(p) <= date));
 }
 function loanBalanceNow(loan, pays) {
   if (loanPaidOff(loan)) return 0;
@@ -1785,12 +1965,19 @@ const knownIssuer = x => {
 };
 function otherCard(cards, a, b, byIssuer = true) {
   if (!a || !b || !a.card_num || !b.card_num) return false;
+  const ra = resolveCard(cards, a.card_issuer || '', a.card_num),
+    rb = resolveCard(cards, b.card_issuer || '', b.card_num);
+  // [v2.10] 카드 관리에 따로 등록된 두 카드가 주인이 다르거나 카드사가 다르면(BC 빼고) 번호 모양이 맞아도 다른 카드
+  //   (신한 '1*3*'(남편) 문자 ↔ 삼성 '1234'(아내) 카드사 파일 줄이 '이미 일치'로 빠졌음 — 부부가 같은 가게·같은 분에 각자 같은 금액을 낸 경우)
+  if (ra && rb && ra.id !== rb.id) {
+    const xa = knownIssuer(ra.issuer),
+      xb = knownIssuer(rb.issuer);
+    if (ra.owner && rb.owner && ra.owner !== rb.owner || xa && xb && xa !== xb && xa !== 'BC' && xb !== 'BC') return true;
+  }
   const ia = byIssuer ? knownIssuer(a.card_issuer) : '',
     ib = byIssuer ? knownIssuer(b.card_issuer) : '';
   const differ = !cardNumMatch(a.card_num, b.card_num) || !!(ia && ib && ia !== ib);
   if (!differ) return false;
-  const ra = resolveCard(cards, a.card_issuer || '', a.card_num),
-    rb = resolveCard(cards, b.card_issuer || '', b.card_num);
   return !(ra && rb && ra.id === rb.id);
 }
 // 카드 이름: 붙인 이름 → 없으면 묶음 안에서 번호가 다 보이는 카드 기준 ('롯데 1*3*' 묶음에 1234가 있으면 '롯데 1234')
@@ -1989,6 +2176,12 @@ const SYSTEM_MEMO_RE = /^\s*(문자 자동(등록|인식)( · [0-9]+)?|문자 �
 function userMemo(memo) {
   const m = String(memo || '').replace(/\s*\(영수증 품목 병합\)/g, '').trim();
   return SYSTEM_MEMO_RE.test(m) ? '' : m;
+}
+// [v2.10] 메모에 같은 문구를 또 붙이지 않음 (예전: '2026-11 급여 명세서 / 2026-11 급여 명세서')
+function memoPlus(memo, add) {
+  const a = userMemo(memo),
+    b = String(add || '').trim();
+  return !b || a.split(' / ').includes(b) ? a : [a, b].filter(Boolean).join(' / ');
 }
 const SOURCE_LABELS = {
   '자동문자수신': '📩 문자',
@@ -2333,6 +2526,11 @@ const EMBEDDED_SQL_SCRIPT = "-- ================================================
 // ▼▼▼ [버전 히스토리 붙여넣는 공간 시작] (업데이트 시 이 블록을 교체하세요) ▼▼▼
 // =====================================================================
 const VERSION_HISTORY = [{
+  version: 'v2.10',
+  date: '2026-12-04',
+  title: '🔧 검토 반영 + 📊 고정·변동 · 🧾 월 마감 · 💳 카드 실적 · 📈 순자산 추이',
+  changes: ["[카드사 파일] 이용금액 칸이 0원·빈칸인 줄은 빼고 몇 줄 뺐는지 알림 (예전에는 옆의 잔액 칸 숫자를 결제로 읽어 35만·27만 원이 지출로 들어갔음). 금액 칸을 못 찾은 파일도 잔액·누적·한도·포인트·할인 칸은 금액으로 안 봄", "[카드사 파일] 카드 관리에 따로 등록된 두 카드가 주인이나 카드사가 다르면 같은 분·같은 금액이어도 다른 결제 (신한 문자 ↔ 삼성 카드 파일 줄이 '이미 일치'로 빠지던 더치페이)", "[영수증 2장] 카드사가 다르고 끝 네 자리만 같은 두 영수증, 가게 이름이 전혀 다른 두 영수증(약국 ↔ 분식집)은 바로 합치지 않고 '같은 결제일 수도'만 (예전에는 기본 버튼으로 결제가 빠지거나 먼저 올린 내역이 덮어써졌음)", "[영수증 2장] 확인 화면에서 고친 분류는 가게 이름이 같아도 반영 · [건너뛰기]여도 카드번호 앞자리를 기억", "[저장] 첫 저장의 응답이 끊긴 뒤 값을 고쳐 다시 저장하면 저장돼 있던 것을 지금 입력으로 고침 — 직접 입력·영수증·급여명세서 (예전에는 처음 값이 남고 알림만 고친 값)", "[급여명세서] 다시 저장할 때 그때 만든 급여 수입을 고치고 메모를 두 번 붙이지 않음 (명세서 260만 / 수입 250만으로 갈라지던 문제)", "[백업] 서버에 있어야 하는 표를 못 읽으면 백업을 만들지 않고 실패 안내 (예전에는 빈 표로 적혀, 그 파일로 완전히 되돌리면 그 표가 지워졌음) · 완전히 되돌리기에서 백업에 하나도 없는 것을 경고", "[📌 고정 지출] 금액이 예상의 절반~2배(관리비·공과금·통신비는 1/4~5배)인 기록만 나감 — 같은 보험사의 3천 원, 쿠팡 와우에 쿠팡 장보기는 아님. 금액이 먼 기록은 '비슷한 결제'로 보여 줌", "[📌 고정 지출] 결제 후 같은 금액이 취소되면 ↩️ 취소됨(나감 아님) · 일부 취소는 남은 금액", "[📌 고정 지출] 월말 것이 다음 달 1~7일에 나가면 지난달 몫(이월 납부) — 이번 달 몫으로 두 번 세지 않고, 자동으로 찾은 줄이 석 달 동안 사라지지 않음", "[📌 고정 지출] 줄을 누르면 🔎 연결된 거래 보기 · 🔁 다른 거래 고르기 · ⏪ 지난달분으로 옮기기 · ✂️ 결제 없음 (두 폰이 같이)", "[📌 고정 지출] 직접 넣기의 가게 이름을 예전 내역에서 자모·초성으로 찾아 고르기 · 자동 줄을 직접 관리로 바꿀 때 이름은 그대로 · 1년마다 → 매달로 바꿔도 이번 달부터", "[📌 고정 지출] 빠진 것만 되살리기에서 뺀 것·넘긴 것만 있어도 되살림 · 다른 보안 코드 백업은 그 안의 대출·저축 번호도 새 번호로 · 저장은 차례로", "[📊 통계] 📌 고정·변동 지출: 고정 지출 목록에서 그 달 나간 것과 나머지 + 지난달보다 늘고 준 금액 · 분류마다 지난달 대비", "[📊 통계] 🧾 월 마감 대조: 급여명세서·적금 납입·대출 상환 기록과 연결된 가계부 내역의 금액이 다르거나 없는 것 (가계부에 넣도록 한 것만)", "[💳 카드] 카드별 월 실적 목표 · 실적에서 뺄 분류 (⚙️ 카드 관리) → 📊 통계에 그 달 실적 막대", "[🏦 자산] 📈 순자산 추이: 최근 12달 달마다 말일의 자산 − 대출 (자산 평가 기록 · 저축 납입 · 대출 상환으로 계산) — 누르면 그 달 자세히", "[🏦 자산] 📈 평가 기록 줄 지우기(✕) · 기준일은 오늘까지만", "[업데이트 확인] 인터넷 문제로 '확인 못 함'이면 다음에 열 때 다시 확인 · 서버 스키마가 낮으면 덜 된 것으로", "[화면] 긴 알림도 줄을 바꿔 끝까지 보임"]
+}, {
   version: 'v2.09',
   date: '2026-12-02',
   title: '📋 고정 지출 목록 관리',
@@ -3902,9 +4100,13 @@ function App() {
   const [fixedServer, setFixedServer] = useState(false); // 서버에 fixed 칸이 있음
   const [showFixed, setShowFixed] = useState(false); // 📋 목록 창
   const [fixedForm, setFixedForm] = useState(null); // ✏️ 직접 넣기·고치기 (저장 전)
+  const [fixedPick, setFixedPick] = useState(null); // [v2.10] 🔗 거래 고르기 { x: 고정 지출 줄, q: 찾기 }
+  const [fxSugOpen, setFxSugOpen] = useState(false); // [v2.10] 직접 넣기의 가게 이름 추천 (자모·초성 찾기)
+  const fxSugBlurRef = useRef(null);
   const fixedItems = fixedServer ? fixedCfg.items : FX_NONE;
   const fixedOff = fixedServer ? fixedCfg.off : fxList(fixedPrefs, 'off');
   const fixedSkip = fixedServer ? fixedCfg.skip : fxList(fixedPrefs, 'skip');
+  const fixedLink = fixedServer ? fixedCfg.link : null; // [v2.10] 고른 거래
   const fixedAll = useMemo(() => fixedStatus({
     expenses,
     loans,
@@ -3912,8 +4114,9 @@ function App() {
     savings,
     savPays,
     items: fixedItems,
+    link: fixedLink,
     today: fixedToday
-  }), [expenses, loans, loanPays, savings, savPays, fixedItems, fixedToday]);
+  }), [expenses, loans, loanPays, savings, savPays, fixedItems, fixedLink, fixedToday]);
   const fixedList = fixedAll.filter(x => !fixedOff.includes(x.base)); // 고정 지출 (뺀 것 빼고)
   const fixedMissing = fixedList.filter(x => x.status === 'missing' && !fixedSkip.includes(x.key));
   const fixedStateOf = x => x.status !== 'paid' && fixedSkip.includes(x.key) ? 'skip' : x.status; // 넘긴 것은 skip
@@ -4057,6 +4260,8 @@ function App() {
   // 카드 목록 (가족 공용): 처음 보는 카드번호는 자동 등록, 같은 카드 연결·주인 지정
   const [cards, setCards] = useState([]);
   const [cardNameDrafts, setCardNameDrafts] = useState({});
+  const [cardGoalDrafts, setCardGoalDrafts] = useState({}); // [v2.10] 🎯 월 실적 목표 입력 중
+  const [nwSel, setNwSel] = useState(null); // [v2.10] 📈 순자산 추이에서 누른 달 (null = 이번 달)
   const [cardUse, setCardUse] = useState({}); // [v1.94] 🧾 사용 내역을 펼친 카드: 대표 카드 id → 보이는 줄 수
   const [cardCmp, setCardCmp] = useState(null); // [v1.94] 🔗 카드 비교·합치기 창 { a: 이 카드, b: 비교할 카드(없으면 고르기 목록), mode: 'suggest'|'pick', more: {a, b} }
   const [cardAdd, setCardAdd] = useState(null); // 💳 카드 직접 추가 입력값 { issuer, num, name, owner, at } · at: 없음=설정 화면, 'manual'·'scan'·'edit:내역id'=그 입력 화면의 결제 수단 아래
@@ -4119,21 +4324,24 @@ function App() {
       loadGifts(true);
     }
   }, [activeTab, supabaseClient]); // eslint-disable-line
+  useEffect(() => {
+    if (activeTab === 'stats' && supabaseClient && syncStatus === 'connected') loadPayslips();
+  }, [activeTab, supabaseClient, syncStatus]); // eslint-disable-line   // [v2.10] 🧾 월 마감 대조
   const syncTimerRef = useRef(null);
   const broadcastChannelRef = useRef(null);
 
   // 안드로이드 뒤로가기: 팝업·수정창이 열려 있으면 앱을 닫지 않고 그 창만 닫음
   // (창이 열릴 때 방문 기록을 한 칸 쌓아 두고, 뒤로가기가 그 칸을 지우면 창을 닫음)
-  const overlayOpen = cardCmp !== null || restorePlan !== null || stmtRecon !== null || photoEdit !== null || showGifts || giftRecEdit !== null || giftEventEdit !== null || assetEdit !== null || showVersionModal || showWebhookModal || showInbox || showTrash || showUncat || manual !== null || showPayslips || showLoans || showSavings || statDrill !== null || budgetEdit !== null || showPeriod || showCodeMigrateModal || choiceDlg !== null || editingId !== null || catAdder !== null || memoEdit !== null || showFixed || fixedForm !== null;
+  const overlayOpen = cardCmp !== null || restorePlan !== null || stmtRecon !== null || photoEdit !== null || showGifts || giftRecEdit !== null || giftEventEdit !== null || assetEdit !== null || showVersionModal || showWebhookModal || showInbox || showTrash || showUncat || manual !== null || showPayslips || showLoans || showSavings || statDrill !== null || budgetEdit !== null || showPeriod || showCodeMigrateModal || choiceDlg !== null || editingId !== null || catAdder !== null || memoEdit !== null || showFixed || fixedForm !== null || fixedPick !== null;
   const closeTopOverlayRef = useRef(() => true);
   // 겹쳐 열린 창 수 (예: 급여명세서 목록 위에 편집 화면) → 위 창만 닫으면 방문 기록 칸을 다시 쌓음
   const overlayLayersRef = useRef(0);
-  const fullModalOpen = cardCmp !== null || restorePlan !== null || stmtRecon !== null || photoEdit !== null || showGifts || giftRecEdit !== null || giftEventEdit !== null || assetEdit !== null || showVersionModal || showWebhookModal || showInbox || showTrash || showUncat || manual !== null || showPayslips || showLoans || showSavings || statDrill !== null || budgetEdit !== null || showPeriod || showCodeMigrateModal || choiceDlg !== null || showFixed || fixedForm !== null;
+  const fullModalOpen = cardCmp !== null || restorePlan !== null || stmtRecon !== null || photoEdit !== null || showGifts || giftRecEdit !== null || giftEventEdit !== null || assetEdit !== null || showVersionModal || showWebhookModal || showInbox || showTrash || showUncat || manual !== null || showPayslips || showLoans || showSavings || statDrill !== null || budgetEdit !== null || showPeriod || showCodeMigrateModal || choiceDlg !== null || showFixed || fixedForm !== null || fixedPick !== null;
   // 내역 카드 안의 수정·메모·새 분류 입력은 큰 창이 열리면 곧 닫히므로 그때는 세지 않음
   //   (세면 방문 기록을 한 칸 쌓았다가 바로 지우는 왕복이 생김)
   const inlineLayer = open => open && !fullModalOpen;
   // ➕ 입력 탭에서 연 급여·대출 입력 창은 뒤에 깔린 목록 창을 세지 않음 (입력 창을 닫으면 목록도 함께 닫히므로 한 칸만)
-  overlayLayersRef.current = [cardCmp !== null, restorePlan !== null, stmtRecon !== null, photoEdit !== null, showGifts, giftPersonId !== null, giftEventId !== null, giftRecEdit !== null, giftEventEdit !== null, assetEdit !== null, showVersionModal, showWebhookModal, showInbox, showTrash, showUncat, manual !== null, showPayslips && inputReturn !== 'payslip', psEdit !== null, showLoans && inputReturn !== 'loan', loanOpenId !== null, showSavings && inputReturn !== 'savings', savOpenId !== null, savEdit !== null, savPayEdit !== null, savClose !== null, savRead !== null, loanEdit !== null, loanRead !== null, payEdit !== null, statDrill !== null, budgetEdit !== null, showPeriod, showFixed, fixedForm !== null, showCodeMigrateModal, choiceDlg !== null, inlineLayer(editingId !== null), catAdder !== null && (catAdder.where === 'manual' || !fullModalOpen), inlineLayer(memoEdit !== null),
+  overlayLayersRef.current = [cardCmp !== null, restorePlan !== null, stmtRecon !== null, photoEdit !== null, showGifts, giftPersonId !== null, giftEventId !== null, giftRecEdit !== null, giftEventEdit !== null, assetEdit !== null, showVersionModal, showWebhookModal, showInbox, showTrash, showUncat, manual !== null, showPayslips && inputReturn !== 'payslip', psEdit !== null, showLoans && inputReturn !== 'loan', loanOpenId !== null, showSavings && inputReturn !== 'savings', savOpenId !== null, savEdit !== null, savPayEdit !== null, savClose !== null, savRead !== null, loanEdit !== null, loanRead !== null, payEdit !== null, statDrill !== null, budgetEdit !== null, showPeriod, showFixed, fixedForm !== null, fixedPick !== null, showCodeMigrateModal, choiceDlg !== null, inlineLayer(editingId !== null), catAdder !== null && (catAdder.where === 'manual' || !fullModalOpen), inlineLayer(memoEdit !== null),
   // 내역 탭 = 홈: 다른 탭에 있으면 한 칸 (탭을 누를 때 쌓음 → 뒤로가기 = 내역 탭으로. 입력→통계처럼 옮겨 다녀도 한 칸)
   activeTab !== 'list' && tabLayerOk].filter(Boolean).length;
   closeTopOverlayRef.current = () => {
@@ -4248,6 +4456,10 @@ function App() {
       setShowSavings(false);
       return true;
     }
+    if (fixedPick) {
+      setFixedPick(null);
+      return true;
+    } // [v2.10] 🔗 거래 고르기 (목록 창 위)
     if (fixedForm) {
       setFixedForm(null);
       return true;
@@ -4311,7 +4523,7 @@ function App() {
   };
   // 맨 위 창이 입력하는 창인지 (바깥 터치로 닫지 않음). 순서는 위 closeTopOverlayRef와 같음
   const topIsFormRef = useRef(false);
-  topIsFormRef.current = choiceDlg ? false : photoEdit || stmtRecon || restorePlan ? true : cardCmp ? false : catAdder || manual || psEdit ? true : showPayslips ? false : payEdit || loanEdit || loanRead ? true : loanOpenId || showLoans ? false : giftRecEdit || giftEventEdit ? true : giftPersonId || giftEventId || showGifts ? false : assetEdit || savRead || savClose || savPayEdit || savEdit ? true : savOpenId || showSavings ? false : fixedForm ? true : showFixed || statDrill || showPeriod ? false : budgetEdit ? true : showInbox || showTrash || showUncat || showVersionModal || showWebhookModal ? false : !!showCodeMigrateModal;
+  topIsFormRef.current = choiceDlg ? false : photoEdit || stmtRecon || restorePlan ? true : cardCmp ? false : catAdder || manual || psEdit ? true : showPayslips ? false : payEdit || loanEdit || loanRead ? true : loanOpenId || showLoans ? false : giftRecEdit || giftEventEdit ? true : giftPersonId || giftEventId || showGifts ? false : assetEdit || savRead || savClose || savPayEdit || savEdit ? true : savOpenId || showSavings ? false : fixedPick ? false : fixedForm ? true : showFixed || statDrill || showPeriod ? false : budgetEdit ? true : showInbox || showTrash || showUncat || showVersionModal || showWebhookModal ? false : !!showCodeMigrateModal;
   // 팝업 바깥(어두운 배경)을 터치하면 맨 위 창을 닫음 (뒤로가기와 같음). 입력 창은 안내만
   //   누른 곳과 뗀 곳이 모두 배경일 때만 (창 안에서 누르고 바깥에서 떼거나, 그 반대는 무시)
   useEffect(() => {
@@ -4599,12 +4811,16 @@ function App() {
         const names = bad.map(sig => sig.split('(')[0]);
         const newer = cmpVer(fp?.sql, UPD_SQL.sql) > 0;
         const from = names.length ? Math.min(...names.map(n => UPD_SQL.from[n] || UPD_LATEST_PHONE)) : 0;
+        // [v2.10] 함수는 다 같은데 스키마가 낮음 (칸만 더하는 SQL을 안 함)도 덜 된 것으로
+        const schN = Number(fp?.schema || 0),
+          lowSch = !newer && !bad.length && schN > 0 && schN < SETUP_SQL_SCHEMA;
+        const schFrom = Math.min(UPD_LATEST_PHONE, ...Object.entries(UPD_SCHEMA_PHONE).filter(([k]) => Number(k) > schN).map(([, n]) => n));
         rows.push({
           k: 'sql',
           label: '서버 SQL',
           now: `${fp?.sql || '판 표시 없음'} · 스키마 ${fp?.schema ?? '?'} · 함수 ${all.length - bad.length}/${all.length}개 같음`,
-          ok: newer ? null : bad.length === 0,
-          todo: newer ? `서버 SQL(${fp.sql})이 이 앱보다 새 판 → index.html을 새 판으로 올리기` : bad.length ? `${phoneRange(from)} — 다른 함수: ${names.slice(0, 5).join(', ')}${names.length > 5 ? ` 외 ${names.length - 5}개` : ''} (그래도 안 맞으면 PC에서 설정 SQL 전체를 한 번)` : ''
+          ok: newer ? null : bad.length === 0 && !lowSch,
+          todo: newer ? `서버 SQL(${fp.sql})이 이 앱보다 새 판 → index.html을 새 판으로 올리기` : lowSch ? `${phoneRange(schFrom)} — 서버 스키마 ${schN} < ${SETUP_SQL_SCHEMA}` : bad.length ? `${phoneRange(from)} — 다른 함수: ${names.slice(0, 5).join(', ')}${names.length > 5 ? ` 외 ${names.length - 5}개` : ''} (그래도 안 맞으면 PC에서 설정 SQL 전체를 한 번)` : ''
         });
       }
     } catch (e) {
@@ -4719,10 +4935,15 @@ function App() {
     updAutoRef.current = true;
     runUpdateCheck().then(rows => {
       const bad = rows.filter(r => r.ok === false);
+      // [v2.10] 서버 SQL·서버 함수(GitHub에서 연 앱이면 GitHub 앱도)를 확인해서 맞을 때만 이 판은 '다 됨'
+      //   (예전에는 인터넷이 끊겨 '확인 못 함'이어도 다 됨으로 기억해 이 판에서는 다시 확인하지 않았음)
+      const must = rows.filter(r => r.k === 'sql' || r.k === 'fn' || r.k === 'web' && /^https?:$/.test(location.protocol));
       if (!bad.length) {
-        try {
-          localStorage.setItem('UPD_OK', APP_VERSION);
-        } catch (e) {}
+        if (must.length && must.every(r => r.ok === true)) {
+          try {
+            localStorage.setItem('UPD_OK', APP_VERSION);
+          } catch (e) {}
+        }
         return;
       }
       if (told !== APP_VERSION) {
@@ -5181,7 +5402,9 @@ function App() {
   };
 
   //   opts.sameIdOk [v2.02]: 같은 번호가 이미 서버에 있으면(첫 저장의 응답만 끊긴 뒤 다시 누름) 새로 넣지 않고 저장된 것으로
+  const sameIdFixRef = useRef(null); // [v2.10] 마지막 등록에서 지금 입력으로 고친 같은 번호의 내역 [{ id, from, to }]
   const insertExpenseRows = async (rowsArray, opts = {}) => {
+    sameIdFixRef.current = null;
     if (!ensureConnected()) return false;
     const rowsWithMeta = rowsArray.map(r => ({
       ...r,
@@ -5202,6 +5425,47 @@ function App() {
         } = await supabaseClient.from('expenses').select('*').in('id', chunk.map(r => r.id)).eq('family_code', familyCode);
         const live = new Map((have || []).filter(r => !r.deleted_at).map(r => [r.id, r]));
         if (live.size && live.size === (have || []).length) {
+          // [v2.10] opts.sameIdUpdate (직접 입력·영수증·급여명세서): 다시 누르기 전에 고친 칸이 있으면 저장돼 있던 것을 지금 입력으로 고침
+          //   (예전에는 12,500원이 남고 알림만 '15,000원 등록')
+          const fixed = [];
+          if (opts.sameIdUpdate) {
+            for (const r of chunk) {
+              const h = live.get(r.id);
+              if (!h) continue;
+              const patch = {};
+              for (const k of Object.keys(r)) if (!['id', 'family_code', 'updated_by', 'created_at', 'updated_at'].includes(k) && JSON.stringify(r[k] ?? null) !== JSON.stringify(h[k] ?? null)) patch[k] = r[k];
+              if (!Object.keys(patch).length) continue;
+              const {
+                error: e3
+              } = await supabaseClient.from('expenses').update({
+                ...patch,
+                updated_by: MY_DEVICE_ID
+              }).eq('id', r.id).eq('family_code', familyCode);
+              if (e3) {
+                appLog('E', 'db', '같은 번호 내역 고치기 실패', {
+                  ec: e3.code,
+                  err: e3.message
+                });
+                showToast('⚠️ 저장 실패: ' + e3.message);
+                return false;
+              }
+              live.set(r.id, {
+                ...h,
+                ...patch
+              });
+              fixed.push({
+                id: r.id,
+                from: Number(h.amount) || 0,
+                to: Number(r.amount) || 0
+              });
+            }
+            if (fixed.length) appLog('I', 'db', '같은 번호 내역을 지금 입력으로 고침', {
+              n: fixed.length,
+              id: fixed[0].id,
+              from: fixed[0].from,
+              to: fixed[0].to
+            });
+          }
           const rest = chunk.filter(r => !live.has(r.id));
           const {
             error: e2
@@ -5209,6 +5473,7 @@ function App() {
             error: null
           };
           if (!e2) {
+            if (fixed.length) sameIdFixRef.current = [...(sameIdFixRef.current || []), ...fixed];
             appLog('I', 'db', '같은 번호가 이미 저장돼 있음 (다시 누름)', {
               n: live.size,
               rest: rest.length,
@@ -5801,10 +6066,12 @@ function App() {
       memo: manual.memo.trim().slice(0, 200),
       items: []
     }], {
-      sameIdOk: true
+      sameIdOk: true,
+      sameIdUpdate: true
     });
     if (ok) {
-      showToast(`${inc ? '💰 수입' : '✍️ 지출'} 등록: ${manual.store.trim()} ${amt.toLocaleString()}원`);
+      const fx = (sameIdFixRef.current || [])[0];
+      showToast(fx ? `${inc ? '💰' : '✍️'} 먼저 저장돼 있던 ${fx.from !== amt ? `${fx.from.toLocaleString()}원을 ${amt.toLocaleString()}원으로` : '내역을 지금 입력으로'} 고쳤어요: ${manual.store.trim()}` : `${inc ? '💰 수입' : '✍️ 지출'} 등록: ${manual.store.trim()} ${amt.toLocaleString()}원`);
       showRegistered([manual.date]);
       setManual(null);
       setActiveTab('list');
@@ -6091,6 +6358,12 @@ function App() {
           store: d.company ? `${d.company} ${label}` : label,
           memo: `${d.pay_month} ${label} 명세서${t.yearEnd < 0 ? ' · 연말정산 환급 포함' : t.yearEnd > 0 ? ' · 연말정산 추가 납부' : ''}`
         };
+        // [v2.10] 급여 수입만 저장되고 명세서 저장이 끊긴 뒤 다시 저장: 그때 만든 수입(inc-ps-번호)을 지금 값으로 고침
+        //   (예전에는 같은 금액이면 '같은 금액 입금'으로 다시 이어 메모가 두 번 붙고, 금액을 고쳤으면 수입은 처음 금액 그대로 → 명세서 260만 / 수입 250만)
+        if (!income_id) {
+          const own = expenses.find(e => e.id === 'inc-ps-' + id && !e.deleted_at);
+          if (own) income_id = own.id;
+        }
         const linked = income_id && expenses.find(e => e.id === income_id);
         // [v1.87] 연결된 수입이 휴지통에 있으면(내역만 지웠거나 '수입으로 등록'을 껐다 켬) 같은 id로 새로 넣지 않고 되살릴지 물어봄
         const binId = linked ? null : [income_id, 'inc-ps-' + id].find(x => x && trash.some(e => e.id === x)) || null;
@@ -6160,7 +6433,7 @@ function App() {
             if (!(await updateExpenseRow(cand.id, {
               category: incCat.name,
               sub_category: incSub,
-              memo: [userMemo(cand.memo), fields.memo].filter(Boolean).join(' / '),
+              memo: memoPlus(cand.memo, fields.memo),
               ...(fixPayer ? {
                 payer: d.owner
               } : {})
@@ -6182,7 +6455,8 @@ function App() {
               verified: true,
               items: []
             }], {
-              sameIdOk: true
+              sameIdOk: true,
+              sameIdUpdate: true
             }))) {
               showToast('⚠️ 급여 수입을 저장하지 못해서 명세서도 저장하지 않았어요. 인터넷을 확인하고 다시 저장해 주세요.', 7000);
               return;
@@ -7188,9 +7462,33 @@ function App() {
     const st = fixedStateOf(x);
     const amt = x.amount ? ` · 약 ${Number(x.amount).toLocaleString()}원` : '';
     const M = Number(x.ym.slice(5));
-    const when = st === 'paid' ? `${x.prev ? `${M}월` : '이번 달'}은 ${Number(x.found.date.slice(8, 10))}일에 ${Number(x.found.amount).toLocaleString()}원 나갔어요.` : st === 'wait' ? `이번 달은 ${x.day}일쯤 나갈 예정이에요.` : st === 'later' ? `이번 달은 나가는 달이 아니에요${x.next ? ` (다음: ${x.next.slice(0, 4)}년 ${Number(x.next.slice(5))}월)` : ''}.` : st === 'skip' ? `${x.prev ? `${M}월` : '이번 달'} 것은 넘기기로 했어요.` : x.prev ? `${M}월엔 기록이 없었고, 이번 달 들어서도 아직 없어요.` : `이번 달은 ${x.day}일쯤 나갔어야 하는데 아직 기록이 없어요.`;
+    const fd = d => `${Number(String(d).slice(5, 7))}월 ${Number(String(d).slice(8, 10))}일`;
+    const when = st === 'paid' ? x.prev && x.found.carry ? `${M}월분이 ${fd(x.found.date)}에 ${Number(x.found.amount).toLocaleString()}원 나갔어요 (이월 납부).` : `${x.prev ? `${M}월` : '이번 달'}은 ${Number(x.found.date.slice(8, 10))}일에 ${Number(x.found.amount).toLocaleString()}원 나갔어요.${x.found.linked ? ' (직접 고른 거래)' : ''}` : x.unlinked ? `${x.prev ? `${M}월` : '이번 달'}은 결제 없음으로 골랐어요.` : st === 'wait' ? `이번 달은 ${x.day}일쯤 나갈 예정이에요.` : st === 'later' ? `이번 달은 나가는 달이 아니에요${x.next ? ` (다음: ${x.next.slice(0, 4)}년 ${Number(x.next.slice(5))}월)` : ''}.` : st === 'skip' ? `${x.prev ? `${M}월` : '이번 달'} 것은 넘기기로 했어요.` : x.prev ? `${M}월엔 기록이 없었고, 이번 달 들어서도 아직 없어요.` : `이번 달은 ${x.day}일쯤 나갔어야 하는데 아직 기록이 없어요.`;
     const tip = st !== 'missing' ? '' : x.kind === 'expense' ? '\n\n카드 문자·앱 알림이 안 들어왔을 수도 있어요 (⚡자동연동/SQL › 📨 문자 수신 기록). 자동이체가 안 됐는지도 확인해 보세요.' : x.kind === 'loan' ? '\n\n은행 앱의 상환 내역을 캡처해 넣으면 상환 기록이 생겨요. 연체가 아닌지도 확인해 보세요.' : '\n\n은행 앱의 납입 내역을 캡처하거나 직접 넣을 수 있어요.';
+    // [v2.10] 금액이 먼 같은 가게 기록 · 취소된 결제
+    const more = (x.cancelled ? `\n\n↩️ ${fd(x.cancelled.date)} ${Number(x.cancelled.amount).toLocaleString()}원 결제는 취소됐어요.` : '') + (x.near ? `\n\n비슷한 결제: ${fd(x.near.date)} ${Number(x.near.amount).toLocaleString()}원 — 금액이 많이 달라 이 항목의 결제로 보지 않았어요. 맞으면 [🔗 거래 고르기]로 고르세요.` : '');
     const ch = [];
+    const lk = fixedServer && x.kind === 'expense'; // 고른 거래는 서버 목록에 (폰용 SQL 36)
+    if (lk && x.found && x.found.id) ch.push({
+      label: '🔎 연결된 거래 보기',
+      value: 'show'
+    });
+    if (lk && x.due !== false) ch.push({
+      label: x.found ? '🔁 다른 거래 고르기' : '🔗 거래 고르기',
+      value: 'pick'
+    });
+    if (lk && x.found && x.found.id && !x.prev) ch.push({
+      label: '⏪ 지난달분으로 옮기기',
+      value: 'toprev'
+    });
+    if (lk && x.found) ch.push({
+      label: `✂️ ${x.prev ? '그 달' : '이 달'}은 결제 없음 (연결 끊기)`,
+      value: 'unlink'
+    });
+    if (lk && x.linkSet) ch.push({
+      label: '↩️ 고른 것 풀기 (자동으로 찾기)',
+      value: 'autolink'
+    });
     if (x.kind === 'expense' && (st === 'missing' || st === 'skip')) ch.push({
       label: '✍️ 직접 입력',
       value: 'input'
@@ -7223,8 +7521,24 @@ function App() {
       label: '닫기',
       value: ''
     });
-    const v = await askChoice(`${x.icon} ${x.name}${amt}`, `${x.why}\n${when}${tip}`, ch);
-    if (v === 'input') fixedPrefill(x);else if (v === 'open') {
+    const v = await askChoice(`${x.icon} ${x.name}${amt}`, `${x.why}\n${when}${tip}${more}`, ch);
+    const setLink = (key, val, msg) => saveFixed(c => {
+      const l = Object.fromEntries(Object.entries(c.link || {}).filter(([k, id]) => k !== key && !(val && id === val))); // 한 거래는 한 곳에만
+      if (val !== undefined) l[key] = val;
+      return {
+        ...c,
+        link: l
+      };
+    }, msg);
+    if (v === 'input') fixedPrefill(x);else if (v === 'show') {
+      setShowFixed(false);
+      const d = String(x.found.date).slice(0, 10);
+      if (!inPeriod(d)) pickMonth(d.slice(0, 7));
+      setTimeout(() => goToExpense(x.found.id), 80);
+    } else if (v === 'pick') setFixedPick({
+      x,
+      q: ''
+    });else if (v === 'toprev') setLink(`${fxYmAdd(x.ym, -1)}:${x.base}`, x.found.id, `⏪ ${x.name}: ${fd(x.found.date)} 결제를 ${Number(fxYmAdd(x.ym, -1).slice(5))}월분으로 옮겼어요`);else if (v === 'unlink') setLink(x.key, '', `✂️ ${x.name}: ${x.prev ? `${M}월` : '이번 달'}은 결제 없음으로 했어요`);else if (v === 'autolink') setLink(x.key, undefined, `↩️ ${x.name}: 고른 것을 풀고 자동으로 찾아요`);else if (v === 'open') {
       if (x.kind === 'loan') {
         openLoans();
         setLoanOpenId(x.id);
@@ -7321,13 +7635,15 @@ function App() {
     if (!(day >= 1 && day <= 31)) return showToast('며칠에 나가는지 1~31로 넣어 주세요');
     if (fxEvery(f) > 1 && !/^\d{4}-\d\d$/.test(String(f.start || ''))) return showToast('나가는 달을 하나 골라 주세요');
     const id = f.id || 'fx' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    // [v2.10] 매달이면 나가는 달이 앞날이 아니게 (1년마다 → 2027-03 → 매달로 바꾸면 고른 달이 남아 '다음 3월'로 숨겨졌음)
+    const start0 = f.start || fixedYm;
     const it = normFixedItem({
       ...f,
       id,
       name,
       day,
       amount: Number(String(f.amount).replace(/[^0-9]/g, '')) || 0,
-      start: f.start || fixedYm
+      start: fxEvery(f) === 1 && start0 > fixedYm ? fixedYm : start0
     });
     const ok = await saveFixed(c => {
       const items = c.items.some(i => i.id === id) ? c.items.map(i => i.id === id ? it : i) : [...c.items, it];
@@ -8078,6 +8394,7 @@ function App() {
     if (String(d.value ?? '').trim() === '' || String(d.value).trim() === '-') return showToast(`⚠️ ${d.kind === '통장' ? '잔액' : '지금 가치'}을 입력해주세요.`);
     if (!ensureConnected()) return;
     const today = getKSTDateTimeString().slice(0, 10);
+    if (d.value_date && d.value_date > today) return showToast('⚠️ 기준일이 오늘보다 뒤예요. 날짜를 확인해 주세요.'); // [v2.10] 앞날 기준일이 있으면 그 뒤 입력이 모두 '지난 값'이 됐음
     const row = assetRowOf({
       ...d,
       id: d.id || 'asset-' + Date.now(),
@@ -8107,7 +8424,7 @@ function App() {
       value: row.value,
       date: row.value_date
     };
-    const latest = hist.length ? hist[hist.length - 1] : null;
+    const latest = hist.filter(h => h.date <= today).slice(-1)[0] || null; // [v2.10] 앞날 기록(예전에 잘못 넣은 것)은 빼고
     const pastOnly = !!(prev && latest && latest.date > row.value_date);
     if (pastOnly) {
       row.value = Number(latest.value) || 0;
@@ -8124,6 +8441,52 @@ function App() {
     const nx = nextBal(d);
     setAssetEdit(nx);
     showToast(pastOnly ? `📈 ${row.name}: ${entered.date} ${row.kind === '통장' ? '잔액' : '가치'} ${entered.value.toLocaleString()}원은 평가 기록에 넣었어요 (지금 값은 ${row.value_date} 기준 ${row.value.toLocaleString()}원 그대로)${nx ? ` · 다음 계좌 (${nx.balQ.pos}/${nx.balQ.total})` : ''}` : `${assetIcon(row.kind)} ${row.name} ${prev ? d.balItem ? '잔액 갱신' : '저장' : '등록'}: ${row.value.toLocaleString()}원${nx ? ` · 다음 계좌 (${nx.balQ.pos}/${nx.balQ.total})` : ''}`, pastOnly ? 7000 : undefined);
+  };
+  // [v2.10] 📈 평가 기록 한 줄 지우기 (잘못 넣은 날짜·값) · 지운 것이 지금 값이면 남은 기록 중 가장 최근 것(오늘까지)이 지금 값
+  const deleteAssetHist = async date => {
+    const d = assetEdit;
+    const a = d && d.id ? assets.find(x => x.id === d.id) : null;
+    if (!a || !ensureConnected()) return;
+    const today = getKSTDateTimeString().slice(0, 10);
+    const all = Array.isArray(a.history) ? a.history : [];
+    const h0 = all.find(h => h.date === date);
+    const hist = all.filter(h => h.date !== date);
+    const latest = hist.filter(h => h.date <= today).slice(-1)[0] || null;
+    const cur = a.value_date === date;
+    const v = await askChoice('🗑️ 평가 기록 지우기', `${date} ${Number((h0 || {}).value || 0).toLocaleString()}원 기록을 지울까요?${cur ? latest ? `\n지금 값은 ${latest.date} 기록(${Number(latest.value).toLocaleString()}원)으로 바뀌어요.` : '\n남은 기록이 없어 지금 값은 그대로예요.' : ''}`, [{
+      value: 'del',
+      label: '지우기',
+      tone: 'danger'
+    }, {
+      value: null,
+      label: '취소'
+    }]);
+    if (!v) return;
+    const row = assetRowOf({
+      ...a,
+      history: hist,
+      ...(cur && latest ? {
+        value: latest.value,
+        value_date: latest.date
+      } : {})
+    });
+    setAssetBusy('saving');
+    const {
+      error
+    } = await supabaseClient.from('assets').upsert(row);
+    setAssetBusy('');
+    if (error) return showToast('⚠️ 지우지 못했어요: ' + error.message);
+    setAssets(list => [...list.filter(x => x.id !== row.id), row]);
+    setAssetEdit(e => e && e.id === row.id ? {
+      ...e,
+      history: hist,
+      ...(cur && latest ? {
+        value: String(row.value),
+        value_date: row.value_date
+      } : {})
+    } : e);
+    notifyPartner();
+    showToast(`🗑️ ${a.name}: ${date} 평가 기록을 지웠어요`);
   };
   const deleteAsset = async () => {
     const d = assetEdit;
@@ -9641,13 +10004,23 @@ function App() {
   //   서버에 칸이 없으면 이 폰에만 (뺀 것·넘긴 것, v2.08처럼)
   const pruneFixed = f => {
     const n = normFixed(f),
-      keepFrom = fxYmAdd(getKSTDateTimeString().slice(0, 7), -1);
+      cur = getKSTDateTimeString().slice(0, 7),
+      keepFrom = fxYmAdd(cur, -1),
+      linkFrom = fxYmAdd(cur, -6);
     return {
       ...n,
-      skip: n.skip.filter(k => k.slice(0, 7) >= keepFrom)
-    };
+      skip: n.skip.filter(k => k.slice(0, 7) >= keepFrom),
+      link: Object.fromEntries(Object.entries(n.link).filter(([k]) => k.slice(0, 7) >= linkFrom))
+    }; // 고른 거래는 6달
   };
-  const saveFixed = async (mut, okMsg) => {
+  // [v2.10] 차례로 저장 (빠르게 두 번 눌러 하나가 실패해도 다른 것이 화면에서 지워지지 않게)
+  const fixedSaveQ = useRef(Promise.resolve(true));
+  const saveFixed = (mut, okMsg) => {
+    const run = fixedSaveQ.current.then(() => saveFixedNow(mut, okMsg));
+    fixedSaveQ.current = run.catch(() => false);
+    return run;
+  };
+  const saveFixedNow = async (mut, okMsg) => {
     if (!fixedServer) {
       saveFixedPrefs(p => {
         const n = mut({
@@ -9664,15 +10037,18 @@ function App() {
       if (okMsg) showToast(okMsg);
       return true;
     }
-    const before = fixedCfg;
-    setFixedCfg(c => pruneFixed(mut(c))); // 바로 보이게 (서버 답이 오면 그 값으로)
+    let before = null;
+    setFixedCfg(c => {
+      before = c;
+      return pruneFixed(mut(c));
+    }); // 바로 보이게 (서버 답이 오면 그 값으로)
     const r = await casConfig('fixed', raw => {
       const cur = normFixed(raw),
         next = pruneFixed(mut(cur));
       return JSON.stringify(next) === JSON.stringify(cur) ? null : next;
     });
     if (!r.ok) {
-      setFixedCfg(before);
+      setFixedCfg(c => before || c);
       showToast(r.stage === 'read' ? '⚠️ 고정 지출 목록을 읽지 못했어요: ' + r.err : '⚠️ 고정 지출 목록 저장 실패: ' + r.err, 6000);
       return false;
     }
@@ -10802,6 +11178,16 @@ function App() {
     const srCard = payFieldsOf(sr.pay || 'none');
     const srRoot = srCard.card_num ? resolveCard(cards, srCard.card_issuer, srCard.card_num) : null;
     const cardOff = e => !!(srCard.card_num && e.card_num && !cardNumLooseMatch(srCard.card_num, e.card_num) && !(srRoot && (resolveCard(cards, e.card_issuer, e.card_num) || {}).id === srRoot.id));
+    // [v2.10] 둘 다 카드번호가 찍힌 영수증인데 카드사가 다르면(신한 ↔ 삼성, 끝 네 자리만 같음) 바로 합치지 않음 — 카드 관리에서 같은 카드로 묶은 카드는 같은 카드
+    //   (BC는 은행 카드가 BC로 찍히기도 하고, ○○페이는 결제 수단 이름이라 빼고)
+    const payWord = x => /페이|pay|월렛|wallet/i.test(String(x || ''));
+    const issuerOff = e => {
+      if (!srCard.card_num || !e.card_num || payWord(srCard.card_issuer) || payWord(e.card_issuer)) return false;
+      const a = knownIssuer(srCard.card_issuer),
+        b = knownIssuer(e.card_issuer);
+      if (!a || !b || a === b || a === 'BC' || b === 'BC') return false;
+      return !(srRoot && (resolveCard(cards, e.card_issuer, e.card_num) || {}).id === srRoot.id);
+    };
     const mins = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
     const list = expenses.filter(e => !isIncome(e) && SCAN_SOURCES.includes(e.source) && e.amount === amount && !cardOff(e)).map(e => {
       const en = normalizeDateString(e.date),
@@ -10810,14 +11196,19 @@ function App() {
         e,
         day: en.slice(0, 10),
         dt: time !== '00:00' && et !== '00:00' ? Math.abs(mins(et) - mins(time)) : null,
-        sim: isSimilarStoreName(sr.store, e.store)
+        sim: isSimilarStoreName(sr.store, e.store),
+        iss: issuerOff(e),
+        pg: isPgStoreName(sr.store) || isPgStoreName(e.store)
       };
-    }).filter(x => x.day === day && (x.dt === null ? x.sim : x.dt <= 10)).sort((a, b) => Number(b.sim) - Number(a.sim) || (a.dt ?? 99) - (b.dt ?? 99));
+    }).filter(x => x.day === day && (x.dt === null ? x.sim : x.dt <= 10)).sort((a, b) => Number(a.iss) - Number(b.iss) || Number(b.sim) - Number(a.sim) || (a.dt ?? 99) - (b.dt ?? 99));
     if (!list.length) return null;
     const x = list[0];
+    // [v2.10] 바로 합치는 것: 가게 이름이 비슷하거나, 3분 안 + 한쪽이 결제대행사 이름(배민 화면 ↔ 네이버페이 영수증) · 카드사가 같음 · 결제자가 같음
+    //   가게 이름이 전혀 다른 두 영수증(약국 ↔ 분식집)은 '같은 결제일 수도'만 (예전에는 기본 버튼 [건너뛰기]로 분식집 결제가 빠지거나, [품목 합치기]로 약국 내역이 덮어써졌음)
     return {
       e: x.e,
-      strong: (x.sim || x.dt !== null && x.dt <= 3) && (!x.e.payer || x.e.payer === sr.payer)
+      strong: (x.sim || x.dt !== null && x.dt <= 3 && x.pg) && !x.iss && (!x.e.payer || x.e.payer === sr.payer),
+      iss: x.iss
     };
   };
   // [v2.04] 두 장을 합칠 때 바뀌는 칸과 그 설명 (확인 화면에 보여 주고, 저장할 때 그대로 씀)
@@ -10846,6 +11237,13 @@ function App() {
       fields.category = sr.category;
       fields.sub_category = sr.sub_category;
       what.push(`가게 이름 '${sr.store}'`);
+    }
+    // [v2.10] 가게 이름이 같아도: 확인 화면에서 분류를 직접 고쳤거나 먼저 올린 내역이 미분류면 이 영수증의 분류로 (영수증+문자 합치기와 같게)
+    const uncat = !target.category || target.category === '기타' && (!target.sub_category || target.sub_category === '미분류');
+    if (!('category' in fields) && sr.category && (sr.catTouched || uncat) && (sr.category !== target.category || (sr.sub_category || '') !== (target.sub_category || ''))) {
+      fields.category = sr.category;
+      fields.sub_category = sr.sub_category;
+      what.push(`분류 ${sr.category}${sr.sub_category ? ` › ${sr.sub_category}` : ''}`);
     }
     const f = payFieldsOf(sr.pay || 'none');
     const digits = n => (String(n || '').match(/[0-9]/g) || []).length;
@@ -11037,9 +11435,10 @@ function App() {
         memo: (sr.memo || '').trim(),
         items: []
       }], {
-        sameIdOk: true
+        sameIdOk: true,
+        sameIdUpdate: true
       });
-      if (ok) showToast('💰 수입이 등록되었습니다.');
+      if (ok) showToast((sameIdFixRef.current || []).length ? '💰 먼저 저장돼 있던 수입을 지금 내용으로 고쳤어요.' : '💰 수입이 등록되었습니다.');
     } else if (target && pair) {
       // [v2.04] 먼저 올린 영수증·앱 화면 내역에 이 사진에서 더 알게 된 것만 채움 (품목·카드·부가세·가게 이름)
       const plan = scanPairPlan(sr, target);
@@ -11049,9 +11448,14 @@ function App() {
           target: target.id,
           amt: amount
         });
+        // [v2.10] 건너뛰어도 이 영수증의 카드번호 앞자리는 그 카드로 기억 (같은 결제의 카드)
+        const learned = !sr.fromSms && sr.cardBin ? learnCardBin(sr, {
+          card_issuer: target.card_issuer || '',
+          card_num: target.card_num || ''
+        }) : null;
         setScanResult(null);
         setScanPreview([]);
-        if (!readNextInQueue()) setActiveTab('list');
+        if (!readNextInQueue(learned)) setActiveTab('list');
         return;
       }
       binCard = plan.fields.pay_method ? payFields : {
@@ -11117,9 +11521,13 @@ function App() {
         memo: (sr.memo || '').trim(),
         items: sr.items
       }], {
-        sameIdOk: true
+        sameIdOk: true,
+        sameIdUpdate: true
       });
-      if (ok) showToast(sr.fromSms ? `📩 문자 내역이 등록되었습니다: ${sr.store}` : '☁️ 영수증 내역이 등록되었습니다.');
+      if (ok) {
+        const fx = (sameIdFixRef.current || [])[0];
+        showToast(fx ? `☁️ 먼저 저장돼 있던 내역을 지금 내용으로 고쳤어요${fx.from !== fx.to ? ` (${fx.from.toLocaleString()} → ${fx.to.toLocaleString()}원)` : ''}` : sr.fromSms ? `📩 문자 내역이 등록되었습니다: ${sr.store}` : '☁️ 영수증 내역이 등록되었습니다.');
+      }
     }
     appLog(ok ? 'I' : 'W', 'scan', ok ? '등록' : '등록 안 됨', {
       how: sr.kind === 'income' ? 'income' : target ? pair ? 'pair' : 'merge' : opts.separate ? 'separate' : sr.fromSms ? 'sms' : 'new',
@@ -11745,7 +12153,10 @@ function App() {
       // [v2.02] 가맹점 칸은 '[취소] …'·'… (승인취소)'처럼 따로 붙은 표시만 취소로 (가맹점 이름 안의 '예매취소수수료'는 정상 결제)
       const isCancelMark = c => /^\s*[\[(（【]\s*(승인|부분|전체|매출)?\s*취소\s*[\])）】]|[\[(（【]\s*(승인|부분|전체|매출)?\s*취소\s*[\])）】]\s*$/.test(String(c || ''));
       const badDates = []; // [v2.02] 날짜를 못 읽은 줄 (오늘 날짜로 넣지 않고 빼고 알려 줌)
-
+      // [v2.10] 이용금액 칸이 있는데 0원·빈칸인 줄은 뺌 (예전에는 옆의 잔액 칸 숫자를 결제 금액으로 읽어 35만·27만 원이 지출로 들어갔음)
+      //   금액 칸을 못 찾은 파일에서도 잔액·누적·한도·포인트·할인 같은 칸은 금액으로 보지 않음
+      let zeroRows = 0;
+      const NOT_AMT_RE = /잔액|누적|한도|포인트|적립|할인|혜택|캐시백|마일리지|이자|수수료/;
       for (let i = headerIdx + 1; i < rows2D.length; i++) {
         const cols = rows2D[i].map(c => String(c ?? '').trim());
         if (cols.length < 2) continue;
@@ -11793,7 +12204,7 @@ function App() {
             if (!dateVal && !dateRaw && /^(?:20\d{2}|\d{2})\s*[\-\.\/]?\s*\d{1,2}\s*[\-\.\/]?\s*\d{1,2}/.test(col) && col.replace(/[^0-9]/g, '').length >= 6) {
               dateVal = normalizeDateStrict(col) || '';
               if (!dateVal && !dateRaw) dateRaw = col;
-            } else if (amountVal === 0 && /^-?[0-9,]+(\.[0-9]+)?원?$/.test(col)) {
+            } else if (amountVal === 0 && amountCol === -1 && !NOT_AMT_RE.test(hName.replace(/\s+/g, '')) && /^-?[0-9,]+(\.[0-9]+)?원?$/.test(col)) {
               const rawDigits = col.replace(/[^0-9]/g, '');
               if (!col.includes(',') && !col.includes('.') && rawDigits.length === 8) return;
               const w = parseWonAmount(col);
@@ -11827,6 +12238,10 @@ function App() {
         } else if (chosen) {
           rowPay = chosen;
         }
+        if (amountCol !== -1 && amountVal === 0 && (dateVal || dateRaw || storeVal)) {
+          zeroRows++;
+          continue;
+        } // [v2.10]
         if (amountVal !== 0 && !isNaN(amountVal) && !dateVal) {
           badDates.push(`${dateRaw || '날짜 없음'} ${storeVal || ''} ${Math.abs(amountVal).toLocaleString()}원`.replace(/\s+/g, ' ').trim());
           continue;
@@ -11856,7 +12271,13 @@ function App() {
         showToast(`⚠️ 날짜를 읽지 못한 줄 ${badDates.length}개는 넣지 않았어요: ${badDates.slice(0, 2).map(x => `'${x}'`).join(', ')}${badDates.length > 2 ? ' …' : ''} — 파일의 날짜를 확인해 주세요`, 9000);
       }
       // [v1.92] 🧾 카드 명세서 대조: 바로 등록하지 않고 '이미 일치 · 명세서에만 · 취소·금액 확인 · 가계부에만'으로 나눠 보여 줌 → 체크한 것만 등록
-      if (rawExtracted.length === 0) return badDates.length ? null : showToast('⚠️ 파일에서 등록할 결제 내역을 찾지 못했습니다.');
+      if (zeroRows) {
+        appLog('I', 'file', '이용금액이 0원·빈칸인 줄은 뺌', {
+          n: zeroRows
+        });
+        if (!badDates.length) showToast(`ℹ️ 이용금액이 0원이거나 빈 줄 ${zeroRows}개는 뺐어요`, 6000);
+      }
+      if (rawExtracted.length === 0) return badDates.length || zeroRows ? null : showToast('⚠️ 파일에서 등록할 결제 내역을 찾지 못했습니다.');
       const plan = buildStmtPlan(rawExtracted, fileName);
       appLog('I', 'file', '카드사 파일 읽음 → 명세서 대조', {
         ext: fileName.split('.').pop(),
@@ -11925,15 +12346,21 @@ function App() {
     return data || {};
   };
   // 지금 가계부 전체 → 백업 내용 (아직 없는 표 = 예전 SQL이면 빈 표)
+  //   [v2.10] 스키마 19부터 백업 표 10개가 다 있음 → 그 뒤로는 표를 못 읽으면('표 없음' 오류도) 백업을 만들지 않음
+  //   (예전에는 잠깐 못 읽은 표를 빈 표로 적어, 그 파일로 완전히 되돌리면 그 표가 다 지워졌음) · 더 옛 서버에서 없는 표는 missing에 적음
+  const BACKUP_ALL_SCHEMA = 19;
   const buildBackup = async () => {
     const tables = {},
-      counts = {};
+      counts = {},
+      missing = [];
+    const allThere = (dbSchemaVersion || REQUIRED_SCHEMA_VERSION) >= BACKUP_ALL_SCHEMA;
     for (const [t, label] of BACKUP_TABLES) {
       const {
         data,
         error
       } = await readAllOf(t);
-      if (error && !isMissingTable(error)) throw new Error(`${label} 읽기 실패: ${error.message}`);
+      if (error && (allThere || !isMissingTable(error))) throw new Error(`${label} 읽기 실패: ${error.message}`);
+      if (error) missing.push(t);
       tables[t] = (data || []).map(r => dropFamilyCode(r)); // [v2.02] 안쪽(휴지통 보관 사본)의 가족 코드도
       counts[t] = tables[t].length;
     }
@@ -11949,6 +12376,9 @@ function App() {
       created_at: getKSTDateTimeString(),
       family_tag: cacheTag(familyCode),
       counts,
+      ...(missing.length ? {
+        missing
+      } : {}),
       config,
       tables
     };
@@ -12073,7 +12503,7 @@ function App() {
         data,
         error
       } = await readAllOf(t, t === 'expenses' ? 'id,deleted_at' : 'id');
-      if (error && !isMissingTable(error)) throw new Error(`${label} 읽기 실패: ${error.message}`);
+      if (error && ((dbSchemaVersion || REQUIRED_SCHEMA_VERSION) >= BACKUP_ALL_SCHEMA || !isMissingTable(error))) throw new Error(`${label} 읽기 실패: ${error.message}`);
       nowIds[t] = new Set((data || []).map(r => r.id));
       if (t === 'expenses') nowTrash = new Set((data || []).filter(r => r.deleted_at).map(r => r.id));
     }
@@ -12083,7 +12513,14 @@ function App() {
     const total = BACKUP_TABLES.reduce((n, [t]) => n + rows[t].length, 0);
     const overlap = BACKUP_TABLES.reduce((n, [t]) => n + rows[t].filter(r => nowIds[t].has(r.id)).length, 0);
     const remap = !same && total > 0 && overlap === 0;
-    if (remap) Object.assign(rows, remapBackupRows(rows, cacheTag(familyCode)));
+    const idMap = {}; // [v2.10] 옛 번호 → 새 번호 (고정 지출 목록 안의 번호도 같이)
+    if (remap) {
+      const before = Object.fromEntries(['loans', 'savings', 'expenses'].map(t => [t, rows[t].map(r => r.id)]));
+      Object.assign(rows, remapBackupRows(rows, cacheTag(familyCode)));
+      for (const t of Object.keys(before)) before[t].forEach((id, i) => {
+        if (rows[t][i]) idMap[id] = rows[t][i].id;
+      });
+    }
     // [v1.95] 대출·저축이 없는 상환·납입 기록은 넣지 않음 (서버가 거부해 되돌리기가 중간에 멈춤)
     //   완전히 되돌리기: 백업에 그 대출·저축이 있어야 · 빠진 것만 되살리기: 백업이나 지금 가계부에 있으면
     const PARENT = {
@@ -12105,7 +12542,11 @@ function App() {
       rows[t] = keep;
     }
     const revive = rows.expenses.filter(r => !r.deleted_at && nowTrash.has(r.id)).map(r => r.id); // 백업에는 살아 있고 지금은 휴지통에 있는 내역
-    const cfg = b.config && typeof b.config === 'object' && !Array.isArray(b.config) ? b.config : {};
+    const cfg0 = b.config && typeof b.config === 'object' && !Array.isArray(b.config) ? b.config : {};
+    const cfg = remap && cfg0.fixed ? {
+      ...cfg0,
+      fixed: remapFixedIds(cfg0.fixed, idMap)
+    } : cfg0; // [v2.10]
     // [v2.02] 완전히 되돌리기 전에 백업 파일이 온전한지: 표가 빠졌거나, 적힌 줄 수와 다르거나, 읽을 수 없는 줄이 있으면 완전히 되돌리기를 막음
     //   (예전에는 대출 표가 빠진 파일로도 지금 가계부의 대출을 지우고 아무것도 넣지 않았음)
     const broken = [];
@@ -12113,6 +12554,10 @@ function App() {
       if (!Array.isArray(b.tables[t])) broken.push(`${label} 표가 없음`);else if (b.counts && typeof b.counts === 'object' && typeof b.counts[t] === 'number' && b.counts[t] !== b.tables[t].length) broken.push(`${label} 줄 수가 다름 (파일 ${b.tables[t].length.toLocaleString()} · 적힌 수 ${b.counts[t].toLocaleString()})`);
     }
     if (bad) broken.push(`읽을 수 없는 줄 ${bad.toLocaleString()}개`);
+    for (const t of Array.isArray(b.missing) ? b.missing : []) {
+      const lb = (BACKUP_TABLES.find(([x]) => x === t) || [])[1];
+      if (lb) broken.push(`${lb} 표 없이 만든 백업`);
+    } // [v2.10]
     return {
       name,
       at: String(b.created_at || '').slice(0, 16),
@@ -12897,6 +13342,110 @@ function App() {
   const knownCatNames = categories.map(c => c.name);
   // 통계는 품목 분류대로 나눠서 합산 (영수증 한 건에 식비·생필품이 섞여 있으면 각각에)
   const categoryParts = monthSpend.flatMap(splitExpenseByCategory);
+  // [v2.10] 📊 한 달을 볼 때: 지난달 같은 조건의 지출 · 📌 고정·변동 (고정 = 고정 지출 목록에서 그 달 나간 것 · 대출·저축은 가계부에 넣은 상환·납입 내역)
+  const statPrevMonth = singleMonth ? fxYmAdd(selectedMonth, -1) : null;
+  // 이번 달(아직 안 끝남)을 볼 때는 지난달도 같은 날까지와 비교 (4일에 '지난달 전체보다 −71만'처럼 보이지 않게)
+  const statNow = getKSTDateTimeString().slice(0, 10);
+  const statPrevCut = singleMonth && selectedMonth === statNow.slice(0, 7) ? Math.min(Number(statNow.slice(8, 10)), fxLastDay(statPrevMonth)) : 0;
+  const spendOfMonth = (m, cut = 0) => expenses.filter(e => !isIncome(e) && !e.deleted_at && String(e.date || '').startsWith(m) && (!cut || Number(String(e.date).slice(8, 10)) <= cut) && userFilterOk(e)).map(condView).filter(Boolean);
+  const prevSpend = activeTab === 'stats' && statPrevMonth ? spendOfMonth(statPrevMonth, statPrevCut) : [];
+  const prevLabel = statPrevMonth ? `${Number(statPrevMonth.slice(5))}월${statPrevCut ? ` ${statPrevCut}일까지` : ''}` : '';
+  const prevSpendTotal = prevSpend.reduce((t, e) => t + e.amount, 0);
+  const prevCatMap = new Map();
+  for (const x of prevSpend.flatMap(splitExpenseByCategory)) prevCatMap.set(x.category, (prevCatMap.get(x.category) || 0) + x.amount);
+  const fixedIdsOf = m => {
+    const ids = new Set();
+    for (const x of fixedScan({
+      expenses,
+      loans,
+      loanPays,
+      savings,
+      savPays,
+      items: fixedItems,
+      link: fixedLink,
+      ym: m
+    })) {
+      if (fixedOff.includes(x.base) || !x.found) continue;
+      if (x.found.id) ids.add(x.found.id);
+      if (x.found.eid) ids.add(x.found.eid);
+    }
+    return ids;
+  };
+  const fixedSplit = activeTab === 'stats' && singleMonth ? (() => {
+    const part = (m, sp) => {
+      const ids = fixedIdsOf(m),
+        hit = sp.filter(e => ids.has(e.id));
+      const fixed = hit.reduce((t, e) => t + e.amount, 0),
+        all = sp.reduce((t, e) => t + e.amount, 0);
+      return {
+        fixed,
+        vari: all - fixed,
+        all,
+        n: hit.length
+      };
+    };
+    return {
+      cur: part(selectedMonth, monthSpend),
+      prev: part(statPrevMonth, prevSpend)
+    };
+  })() : null;
+  // 늘고 준 금액 (만 원): +12만 · −0.8만 · 천 원이 안 되면 ±0
+  const manWon = n => {
+    const a = Math.abs(Math.round(n));
+    if (a < 1000) return '±0';
+    return (n > 0 ? '+' : '−') + (a >= 100000 ? `${Math.round(a / 10000).toLocaleString()}만` : `${Math.round(a / 1000) / 10}만`);
+  };
+  const deltaCls = v => v >= 1000 ? 'text-rose-300' : v <= -1000 ? 'text-emerald-300' : 'text-slate-500'; // 지출이 늘면 빨강 · 줄면 초록 (부호로도)
+  // [v2.10] 🧾 월 마감 대조 (한 달을 볼 때): 급여명세서·적금 납입·대출 상환·적금 만기 받은 돈과 연결된 가계부 내역 (가계부에 넣도록 한 것만 = 연결 번호가 있는 것)
+  const monthCheck = activeTab === 'stats' && singleMonth ? (() => {
+    const M = selectedMonth,
+      live = new Map(expenses.map(e => [e.id, e])),
+      bin = new Set(trash.map(e => e.id));
+    const rows = [];
+    let n = 0;
+    const chk = (label, want, id, open) => {
+      n++;
+      const e = live.get(id);
+      if (!e || e.deleted_at) rows.push({
+        label,
+        want,
+        got: null,
+        bin: bin.has(id),
+        open
+      });else if (Math.round(Number(e.amount) || 0) !== Math.round(want)) rows.push({
+        label,
+        want,
+        got: Number(e.amount) || 0,
+        open
+      });
+    };
+    for (const p of payslips) if (p.income_id && String(p.pay_date || p.pay_month || '').slice(0, 7) === M) chk(`💼 ${mName(p.owner)} ${p.pay_month} ${payslipTypeOf(p.pay_type)} 명세서`, Number(p.net) || 0, p.income_id, () => {
+      openPayslips();
+      editPayslip(p);
+    });
+    for (const p of savPays) if (p.expense_id && String(p.pay_date || '').slice(0, 7) === M) {
+      const a = savings.find(x => x.id === p.savings_id);
+      chk(`💰 ${a ? a.name || a.kind : '저축'} ${String(p.pay_date).slice(5, 10)} 납입`, Number(p.amount) || 0, p.expense_id, () => {
+        openSavings();
+        setSavOpenId(p.savings_id);
+      });
+    }
+    for (const p of loanPays) if (p.expense_id && String(p.pay_date || '').slice(0, 7) === M) {
+      const l = loans.find(x => x.id === p.loan_id);
+      chk(`🏠 ${l ? l.name || '대출' : '대출'} ${String(p.pay_date).slice(5, 10)} 상환`, loanCost(p), p.expense_id, () => {
+        openLoans();
+        setLoanOpenId(p.loan_id);
+      });
+    }
+    for (const a of savings) if (a.payout_income_id && String(a.closed_date || '').slice(0, 7) === M) chk(`💰 ${a.name || a.kind} 만기·해지 받은 돈`, Number(a.payout) || 0, a.payout_income_id, () => {
+      openSavings();
+      setSavOpenId(a.id);
+    });
+    return {
+      n,
+      rows
+    };
+  })() : null;
   // 📊 통계 항목을 눌렀을 때 보여줄 내역 (카테고리는 품목 분류대로 나눈 금액)
   const NO_SUB = '(세부 없음)';
   const drillRows = !statDrill ? [] : statDrill.kind === 'pay' ? monthSpend.filter(e => payGroupKey(e) === statDrill.key).map(e => ({
@@ -12964,6 +13513,17 @@ function App() {
       past: selectedMonth < cur
     };
   })();
+  // [v2.10] 💳 카드 실적: 그 달 그 카드(같은 카드로 합친 묶음)의 결제 − 취소, 실적에서 뺀 분류는 빼고 (영수증 품목 분류대로)
+  const cardPerf = (rootId, ym) => {
+    const root = cards.find(c => c.id === rootId);
+    const ex = new Set(Array.isArray(root && root.goal_ex) ? root.goal_ex : []);
+    let sum = 0;
+    for (const e of expenses) {
+      if (e.deleted_at || isIncome(e) || !String(e.date || '').startsWith(ym) || expenseRootMap.get(e.id) !== rootId) continue;
+      for (const p of splitExpenseByCategory(e)) if (!ex.has(p.category) && !ex.has(`${p.category}›${p.sub_category || ''}`)) sum += p.amount;
+    }
+    return sum;
+  };
   const goToExpense = id => {
     setStatDrill(null);
     setListQuery('');
@@ -13055,7 +13615,8 @@ function App() {
     style: {
       marginBottom: 'env(safe-area-inset-bottom)'
     },
-    className: "fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-indigo-600 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap"
+    className: "fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-indigo-600 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl w-max max-w-[92vw] text-center whitespace-normal break-keep leading-snug",
+    "data-toast": true
   }, toastMsg), !isUnlocked ? /*#__PURE__*/React.createElement("div", {
     className: "min-h-screen flex items-center justify-center p-4 bg-slate-950"
   }, /*#__PURE__*/React.createElement("div", {
@@ -13755,6 +14316,79 @@ function App() {
     const who = k => `${memberOf(k).emoji || ''} ${mName(k)}`.trim();
     const actSav = savings.filter(a => a.status === '진행');
     const saveSum = actSav.reduce((t, a) => t + savPaidSum(a.id), 0);
+    // [v2.10] 📈 순자산 추이: 최근 12달, 달마다 말일(이번 달은 오늘 = 위 순자산)의 자산 − 대출
+    //   통장·부동산 등 = 그날까지의 평가 기록 중 가장 최근 값(기록 전이면 셈에 없음) · 저축 = 그날까지 넣은 돈 · 대출 = 그날의 남은 원금(상환 기록으로)
+    const nwSeries = (() => {
+      const ymNow = today.slice(0, 7),
+        pts = [];
+      const histOf = a => {
+        const h = (Array.isArray(a.history) ? a.history : []).filter(x => x && x.date).slice().sort((x, y) => String(x.date).localeCompare(String(y.date)));
+        return h.length ? h : a.value_date ? [{
+          date: a.value_date,
+          value: Number(a.value) || 0
+        }] : [];
+      };
+      const hs = assets.map(a => ({
+        a,
+        h: histOf(a)
+      }));
+      for (let k = 11; k >= 1; k--) {
+        const m = fxYmAdd(ymNow, -k),
+          end = `${m}-${String(fxLastDay(m)).padStart(2, '0')}`;
+        let asset = 0,
+          sav = 0,
+          loan = 0,
+          known = false;
+        for (const {
+          a,
+          h
+        } of hs) {
+          if (a.status === '처분' && (!a.sold_date || a.sold_date <= end)) continue;
+          const v = h.filter(x => x.date <= end).slice(-1)[0];
+          if (v) {
+            asset += Number(v.value) || 0;
+            known = true;
+          }
+        }
+        for (const a of savings) {
+          if (a.start_date && a.start_date > end) continue;
+          if (a.status !== '진행' && (!a.closed_date || a.closed_date <= end)) continue;
+          const sv = savPays.filter(p => p.savings_id === a.id && String(p.pay_date || '').slice(0, 10) <= end).reduce((t, p) => t + (Number(p.amount) || 0), 0);
+          if (sv) {
+            sav += sv;
+            known = true;
+          }
+        }
+        for (const l of loans) {
+          if (l.start_date && l.start_date > end) continue;
+          const b = loanBalanceAt(l, loanPays, end);
+          if (b) {
+            loan += b;
+            known = true;
+          }
+        }
+        pts.push({
+          m,
+          end,
+          asset: asset + sav,
+          loan,
+          net: asset + sav - loan,
+          known
+        });
+      }
+      const nowAsset = assets.filter(a => a.status !== '처분').reduce((t, a) => t + (Number(a.value) || 0), 0) + saveSum,
+        nowLoan = loans.reduce((t, l) => t + loanBalanceNow(l, loanPays), 0);
+      pts.push({
+        m: ymNow,
+        end: today,
+        asset: nowAsset,
+        loan: nowLoan,
+        net: nowAsset - nowLoan,
+        known: nowAsset > 0 || nowLoan > 0
+      });
+      const first = pts.findIndex(p => p.known);
+      return first < 0 ? [] : pts.slice(first);
+    })();
     const loanRows = loans.map(l => ({
       l,
       bal: loanBalanceNow(l, loanPays)
@@ -13885,9 +14519,157 @@ function App() {
       className: "text-slate-500"
     }, r.plus.toLocaleString(), " \u2212 ", r.minus.toLocaleString(), " = ") : null, /*#__PURE__*/React.createElement("b", {
       className: r.plus - r.minus >= 0 ? 'text-emerald-300' : 'text-rose-300'
-    }, (r.plus - r.minus).toLocaleString()))))), /*#__PURE__*/React.createElement("p", {
+    }, (r.plus - r.minus).toLocaleString()))))), nwSeries.length >= 2 ? (() => {
+      // [v2.10] 📈 순자산 추이 — 선 하나(초록) · 누르면 그 달 (값이 먼저) · 표로 보기
+      const W = 320,
+        H = 112,
+        PL = 6,
+        PR = 6,
+        PT = 10,
+        PB = 18;
+      const vals = nwSeries.map(p => p.net);
+      let lo = Math.min(0, ...vals),
+        hi = Math.max(0, ...vals);
+      if (hi === lo) hi = lo + 1;
+      const pad = (hi - lo) * 0.08;
+      hi += pad;
+      if (lo < 0) lo -= pad;
+      const X = i => PL + (nwSeries.length === 1 ? 0 : i * (W - PL - PR) / (nwSeries.length - 1));
+      const Y = v => PT + (hi - v) / (hi - lo) * (H - PT - PB);
+      const sel = nwSel !== null && nwSel < nwSeries.length ? nwSel : nwSeries.length - 1;
+      const p = nwSeries[sel],
+        pPrev = sel > 0 ? nwSeries[sel - 1] : null;
+      const fmt = n => {
+        const a = Math.abs(n),
+          sg = n < 0 ? '−' : '';
+        return a >= 1e8 ? `${sg}${Math.round(a / 1e7) / 10}억` : a >= 1e4 ? `${sg}${Math.round(a / 1e4).toLocaleString()}만` : `${sg}${Math.round(a).toLocaleString()}`;
+      };
+      const line = nwSeries.map((q, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(q.net).toFixed(1)}`).join(' ');
+      const area = `${line} L${X(nwSeries.length - 1).toFixed(1)},${Y(Math.max(lo, 0)).toFixed(1)} L${X(0).toFixed(1)},${Y(Math.max(lo, 0)).toFixed(1)} Z`;
+      const pick = ev => {
+        const r = ev.currentTarget.getBoundingClientRect();
+        const x = (ev.clientX - r.left) / r.width * W;
+        let bi = 0;
+        nwSeries.forEach((q, i) => {
+          if (Math.abs(X(i) - x) < Math.abs(X(bi) - x)) bi = i;
+        });
+        setNwSel(bi);
+      };
+      const lab = q => `${Number(q.m.slice(5))}월`;
+      return /*#__PURE__*/React.createElement("div", {
+        className: "pt-1.5 border-t border-slate-800 space-y-1",
+        "data-networth": true
+      }, /*#__PURE__*/React.createElement("div", {
+        className: "flex justify-between items-baseline gap-2"
+      }, /*#__PURE__*/React.createElement("p", {
+        className: "text-[0.625rem] text-slate-400 font-bold"
+      }, "\uD83D\uDCC8 \uC21C\uC790\uC0B0 \uCD94\uC774"), /*#__PURE__*/React.createElement("p", {
+        className: "text-[0.625rem] text-slate-400 text-right",
+        "data-networth-readout": true
+      }, /*#__PURE__*/React.createElement("b", {
+        className: "text-slate-100 text-xs"
+      }, p.net.toLocaleString(), "\uC6D0"), " \xB7 ", p.m.slice(2).replace('-', '.'), sel === nwSeries.length - 1 ? ' 지금' : ' 말', pPrev ? /*#__PURE__*/React.createElement("span", {
+        className: pPrev && p.net - pPrev.net >= 0 ? 'text-emerald-300' : 'text-rose-300'
+      }, " (", p.net - pPrev.net >= 0 ? '+' : '−', fmt(Math.abs(p.net - pPrev.net)), ")") : null)), /*#__PURE__*/React.createElement("svg", {
+        viewBox: `0 0 ${W} ${H}`,
+        className: "w-full h-auto touch-none select-none",
+        onPointerDown: pick,
+        onPointerMove: ev => {
+          if (ev.buttons || ev.pointerType !== 'mouse') pick(ev);
+        },
+        role: "img",
+        "aria-label": `순자산 추이 ${nwSeries.map(q => `${lab(q)} ${fmt(q.net)}`).join(', ')}`
+      }, [hi, (hi + lo) / 2, lo].map((v, i) => /*#__PURE__*/React.createElement("line", {
+        key: i,
+        x1: PL,
+        x2: W - PR,
+        y1: Y(v),
+        y2: Y(v),
+        stroke: "#1e293b",
+        strokeWidth: "1"
+      })), lo < 0 && /*#__PURE__*/React.createElement("line", {
+        x1: PL,
+        x2: W - PR,
+        y1: Y(0),
+        y2: Y(0),
+        stroke: "#475569",
+        strokeWidth: "1"
+      }), /*#__PURE__*/React.createElement("path", {
+        d: area,
+        fill: "#10b981",
+        fillOpacity: "0.1"
+      }), /*#__PURE__*/React.createElement("path", {
+        d: line,
+        fill: "none",
+        stroke: "#10b981",
+        strokeWidth: "2",
+        strokeLinejoin: "round",
+        strokeLinecap: "round"
+      }), /*#__PURE__*/React.createElement("line", {
+        x1: X(sel),
+        x2: X(sel),
+        y1: PT - 4,
+        y2: H - PB,
+        stroke: "#64748b",
+        strokeWidth: "1"
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: X(sel),
+        cy: Y(p.net),
+        r: "4.5",
+        fill: "#10b981",
+        stroke: "#0f172a",
+        strokeWidth: "2"
+      }), /*#__PURE__*/React.createElement("text", {
+        x: PL,
+        y: H - 4,
+        fontSize: "9",
+        fill: "#94a3b8"
+      }, lab(nwSeries[0])), /*#__PURE__*/React.createElement("text", {
+        x: W - PR,
+        y: H - 4,
+        fontSize: "9",
+        fill: "#94a3b8",
+        textAnchor: "end"
+      }, lab(nwSeries[nwSeries.length - 1])), /*#__PURE__*/React.createElement("text", {
+        x: PL + 1,
+        y: PT - 1,
+        fontSize: "9",
+        fill: "#64748b"
+      }, fmt(hi))), /*#__PURE__*/React.createElement("p", {
+        className: "text-[0.625rem] text-slate-500"
+      }, "\uC790\uC0B0 ", p.asset.toLocaleString(), " \xB7 \uB300\uCD9C \u2212", p.loan.toLocaleString(), " \xB7 \uC120\uC744 \uB204\uB974\uBA74 \uADF8 \uB2EC"), /*#__PURE__*/React.createElement("details", {
+        className: "text-[0.625rem]"
+      }, /*#__PURE__*/React.createElement("summary", {
+        className: "text-slate-500 cursor-pointer"
+      }, "\uD45C\uB85C \uBCF4\uAE30"), /*#__PURE__*/React.createElement("div", {
+        className: "mt-1 grid grid-cols-[auto_1fr_1fr_1fr] gap-x-2 gap-y-0.5 tabular-nums"
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "text-slate-500"
+      }, "\uB2EC"), /*#__PURE__*/React.createElement("span", {
+        className: "text-right text-slate-500"
+      }, "\uC790\uC0B0"), /*#__PURE__*/React.createElement("span", {
+        className: "text-right text-slate-500"
+      }, "\uB300\uCD9C"), /*#__PURE__*/React.createElement("span", {
+        className: "text-right text-slate-500"
+      }, "\uC21C\uC790\uC0B0"), nwSeries.map(q => [/*#__PURE__*/React.createElement("span", {
+        key: q.m + 'm',
+        className: "text-slate-400"
+      }, q.m.slice(2).replace('-', '.')), /*#__PURE__*/React.createElement("span", {
+        key: q.m + 'a',
+        className: "text-right text-slate-300"
+      }, fmt(q.asset)), /*#__PURE__*/React.createElement("span", {
+        key: q.m + 'l',
+        className: "text-right text-slate-300"
+      }, "\u2212", fmt(q.loan)), /*#__PURE__*/React.createElement("span", {
+        key: q.m + 'n',
+        className: "text-right text-slate-100 font-bold"
+      }, fmt(q.net))]))));
+    })() : /*#__PURE__*/React.createElement("p", {
+      className: "text-[0.625rem] text-slate-500 pt-1.5 border-t border-slate-800",
+      "data-networth-none": true
+    }, "\uD83D\uDCC8 \uC790\uC0B0 \uD3C9\uAC00 \uAE30\uB85D\xB7\uC800\uCD95 \uB0A9\uC785\xB7\uB300\uCD9C \uC0C1\uD658\uC774 \uB450 \uB2EC \uB118\uAC8C \uC313\uC774\uBA74 \uB2EC\uB9C8\uB2E4 \uC21C\uC790\uC0B0 \uCD94\uC774\uB97C \uBCF4\uC5EC \uB4DC\uB824\uC694."), /*#__PURE__*/React.createElement("p", {
       className: "text-[0.625rem] text-slate-500"
-    }, "\uBD80\uB3D9\uC0B0\xB7\uC790\uB3D9\uCC28\xB7\uD1B5\uC7A5\uC740 \uC9C1\uC811 \uB123\uC740 \uAC12, \uC800\uCD95\uC740 \uB123\uC740 \uB3C8(\uC774\uC790\uB294 \uB9CC\uAE30 \uB54C), \uB300\uCD9C\uC740 \uC9C0\uAE08 \uB0A8\uC740 \uC6D0\uAE08\uC785\uB2C8\uB2E4. \uC9D1\uC5D0 \uC5F0\uACB0\uD55C \uB300\uCD9C\uC740 \uBA85\uC758\uBCC4\uC5D0\uC11C \uADF8 \uC9D1 \uBA85\uC758\uB85C \uC149\uB2C8\uB2E4."))), card('border-teal-800/60', /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    }, "\uBD80\uB3D9\uC0B0\xB7\uC790\uB3D9\uCC28\xB7\uD1B5\uC7A5\uC740 \uC9C1\uC811 \uB123\uC740 \uAC12, \uC800\uCD95\uC740 \uB123\uC740 \uB3C8(\uC774\uC790\uB294 \uB9CC\uAE30 \uB54C), \uB300\uCD9C\uC740 \uC9C0\uAE08 \uB0A8\uC740 \uC6D0\uAE08\uC785\uB2C8\uB2E4. \uC9D1\uC5D0 \uC5F0\uACB0\uD55C \uB300\uCD9C\uC740 \uBA85\uC758\uBCC4\uC5D0\uC11C \uADF8 \uC9D1 \uBA85\uC758\uB85C \uC149\uB2C8\uB2E4. \uCD94\uC774\uC758 \uC9C0\uB09C\uB2EC\uB4E4\uC740 \uADF8\uB54C\uAE4C\uC9C0\uC758 \uD3C9\uAC00 \uAE30\uB85D\xB7\uB0A9\uC785\xB7\uC0C1\uD658\uC73C\uB85C \uC149\uB2C8\uB2E4."))), card('border-teal-800/60', /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
       className: "flex justify-between items-center"
     }, /*#__PURE__*/React.createElement("h3", {
       className: "font-bold text-base text-teal-300"
@@ -14422,6 +15204,76 @@ function App() {
         className: "text-rose-400 font-bold ml-0.5",
         title: "\uC774 \uCE74\uB4DC\uAC00 \uC544\uB2C8\uBA74 \uC9C0\uC6B0\uAE30"
       }, "\u2715"))));
+    })(), (() => {
+      // [v2.10] 🎯 월 실적 목표 (이 카드 묶음) · 실적에서 뺄 분류 (관리비·공과금·세금 등)
+      const g = Number(root.goal) || 0;
+      const dv = cardGoalDrafts[root.id];
+      const ym0 = getKSTDateTimeString().slice(0, 7);
+      const perf = g ? cardPerf(root.id, ym0) : 0;
+      const ex = Array.isArray(root.goal_ex) ? root.goal_ex : [];
+      const toggle = k => updateCard(root.id, {
+        goal_ex: ex.includes(k) ? ex.filter(x => x !== k) : [...ex, k]
+      });
+      const chip = (k, label, on, dim) => /*#__PURE__*/React.createElement("button", {
+        key: k,
+        onClick: () => toggle(k),
+        disabled: dim,
+        className: `px-1.5 py-0.5 rounded border text-[0.625rem] ${on ? 'bg-rose-900/50 border-rose-700 text-rose-200' : 'bg-slate-900 border-slate-700 text-slate-400'} ${dim ? 'opacity-50' : ''}`,
+        "data-card-goal-ex": k
+      }, on ? '✕ ' : '', label);
+      return /*#__PURE__*/React.createElement("div", {
+        className: "bg-slate-900/60 border border-slate-800 rounded-lg px-2 py-1.5 space-y-1",
+        "data-card-goal": root.id
+      }, /*#__PURE__*/React.createElement("div", {
+        className: "flex items-center gap-2"
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "text-[0.6875rem] text-slate-400 shrink-0"
+      }, "\uD83C\uDFAF \uC6D4 \uC2E4\uC801 \uBAA9\uD45C"), /*#__PURE__*/React.createElement("input", {
+        inputMode: "numeric",
+        value: dv ?? (g ? g.toLocaleString() : ''),
+        onChange: e => setCardGoalDrafts(d => ({
+          ...d,
+          [root.id]: e.target.value.replace(/[^0-9]/g, '')
+        })),
+        onBlur: async () => {
+          if (dv === undefined) return;
+          const n = Number(dv) || 0;
+          if (n !== g) await updateCard(root.id, {
+            goal: n
+          });
+          setCardGoalDrafts(d => {
+            const x = {
+              ...d
+            };
+            delete x[root.id];
+            return x;
+          });
+        },
+        placeholder: "\uC5C6\uC74C (\uC608: 300000)",
+        className: "flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-slate-100 text-right",
+        "data-card-goal-input": true
+      }), /*#__PURE__*/React.createElement("span", {
+        className: "text-[0.6875rem] text-slate-500 shrink-0"
+      }, "\uC6D0")), g > 0 && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+        className: "h-1.5 bg-slate-800 rounded-full overflow-hidden"
+      }, /*#__PURE__*/React.createElement("div", {
+        className: `h-full rounded-full ${perf >= g ? 'bg-emerald-500' : 'bg-sky-500'}`,
+        style: {
+          width: `${Math.max(0, Math.min(100, Math.round(perf / g * 100)))}%`
+        }
+      })), /*#__PURE__*/React.createElement("p", {
+        className: "text-[0.625rem] text-slate-400",
+        "data-card-goal-now": true
+      }, Number(ym0.slice(5)), "\uC6D4 \uC2E4\uC801 ", perf.toLocaleString(), "\uC6D0 / ", g.toLocaleString(), "\uC6D0 \xB7 ", perf >= g ? '✅ 달성' : `${(g - perf).toLocaleString()}원 남음`), /*#__PURE__*/React.createElement("details", {
+        className: "text-[0.625rem]"
+      }, /*#__PURE__*/React.createElement("summary", {
+        className: "text-slate-400 cursor-pointer"
+      }, "\uC2E4\uC801\uC5D0\uC11C \uBE84 \uBD84\uB958 ", ex.length ? `${ex.length}개` : '없음', " (\uAD00\uB9AC\uBE44\xB7\uACF5\uACFC\uAE08\xB7\uC138\uAE08 \uB4F1)"), /*#__PURE__*/React.createElement("div", {
+        className: "mt-1 space-y-1"
+      }, categories.map(c => /*#__PURE__*/React.createElement("div", {
+        key: c.id,
+        className: "flex flex-wrap gap-1 items-center"
+      }, chip(c.name, c.name, ex.includes(c.name), false), (Array.isArray(c.subs) ? c.subs : []).map(sb => chip(`${c.name}›${sb}`, sb, ex.includes(c.name) || ex.includes(`${c.name}›${sb}`), ex.includes(c.name)))))))));
     })(), /*#__PURE__*/React.createElement("div", {
       className: "flex items-center justify-between gap-2"
     }, /*#__PURE__*/React.createElement("p", {
@@ -14768,6 +15620,7 @@ function App() {
           ...scanResult,
           category: e.target.value,
           sub_category: newSub,
+          catTouched: true,
           items: retargetItems(scanResult.items, scanResult.category, scanResult.sub_category, e.target.value, newSub)
         });
       },
@@ -14784,6 +15637,7 @@ function App() {
         setScanResult({
           ...scanResult,
           sub_category: e.target.value,
+          catTouched: true,
           items: retargetItems(scanResult.items, scanResult.category, scanResult.sub_category, scanResult.category, e.target.value)
         });
       },
@@ -14990,7 +15844,7 @@ function App() {
       "data-merge-maybe": true
     }, /*#__PURE__*/React.createElement("p", null, "\uD83D\uDD0E \uAC19\uC740 \uACB0\uC81C\uC77C \uC218\uB3C4 \uC788\uB294 \uB0B4\uC5ED: ", mergeCand.date, " \xB7 ", mergeCand.store, " \xB7 ", Number(mergeCand.amount).toLocaleString(), "\uC6D0 (", mName(mergeCand.payer), ")"), /*#__PURE__*/React.createElement("p", {
       className: "text-[0.625rem] text-sky-300/80"
-    }, pair ? '먼저 올린 영수증·앱 화면 내역과 금액이 같고 시각이 가까워요. 가게 이름이나 결제자가 달라서 새 내역으로 등록해요. 같은 결제가 맞으면 ↓' : '시각·금액만 같고 가게 이름·카드가 달라서 새 내역으로 등록해요. 같은 결제가 맞으면 ↓'), /*#__PURE__*/React.createElement("button", {
+    }, pair ? '먼저 올린 영수증·앱 화면 내역과 금액이 같고 시각이 가까워요. 가게 이름·카드사·결제자 중 다른 것이 있어서 새 내역으로 등록해요. 같은 결제가 맞으면 ↓' : '시각·금액만 같고 가게 이름·카드가 달라서 새 내역으로 등록해요. 같은 결제가 맞으면 ↓'), /*#__PURE__*/React.createElement("button", {
       onClick: () => setScanResult({
         ...scanResult,
         mergeOk: true
@@ -15209,7 +16063,33 @@ function App() {
       }),
       className: "text-[0.6875rem] text-slate-400"
     }, "\uAE30\uD0C0 \uBD84\uB958 +", other.toLocaleString(), "\uC6D0 \u203A") : null];
-  })()), activeTab === 'stats' && /*#__PURE__*/React.createElement("button", {
+  })()), activeTab === 'stats' && monthCheck && monthCheck.n > 0 && /*#__PURE__*/React.createElement("div", {
+    className: `bg-slate-900 p-3.5 rounded-2xl border ${monthCheck.rows.length ? 'border-rose-800/60' : 'border-slate-800'} space-y-1.5 mb-3`,
+    "data-month-check": true
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex justify-between items-end gap-2"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "font-bold text-white text-sm"
+  }, "\uD83E\uDDFE ", Number(selectedMonth.slice(5)), "\uC6D4 \uB9C8\uAC10 \uB300\uC870"), /*#__PURE__*/React.createElement("span", {
+    className: "text-[0.625rem] text-slate-500 shrink-0"
+  }, "\uAE09\uC5EC\xB7\uC801\uAE08\xB7\uB300\uCD9C \uAE30\uB85D ", monthCheck.n, "\uAC74")), monthCheck.rows.length === 0 ? /*#__PURE__*/React.createElement("p", {
+    className: "text-[0.6875rem] text-emerald-300"
+  }, "\u2705 \uAE09\uC5EC\uBA85\uC138\uC11C\xB7\uC801\uAE08 \uB0A9\uC785\xB7\uB300\uCD9C \uC0C1\uD658 \uAE30\uB85D\uACFC \uAC00\uACC4\uBD80 \uB0B4\uC5ED\uC758 \uAE08\uC561\uC774 \uBAA8\uB450 \uB9DE\uC544\uC694") : monthCheck.rows.map((r, i) => /*#__PURE__*/React.createElement("button", {
+    key: i,
+    onClick: r.open,
+    className: "w-full text-left bg-slate-950 rounded-xl border border-slate-800 px-2.5 py-1.5 text-[0.6875rem] space-y-0.5",
+    "data-month-check-row": true
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "block text-slate-100 font-bold truncate"
+  }, r.label, " ", /*#__PURE__*/React.createElement("span", {
+    className: "text-slate-500"
+  }, "\u203A")), /*#__PURE__*/React.createElement("span", {
+    className: "block text-slate-400"
+  }, "\uAE30\uB85D ", r.want.toLocaleString(), "\uC6D0 / \uAC00\uACC4\uBD80 ", r.got === null ? r.bin ? '휴지통에 있음' : '없음' : `${r.got.toLocaleString()}원`, r.got !== null ? /*#__PURE__*/React.createElement("b", {
+    className: "text-rose-300"
+  }, " \xB7 \uCC28\uC774 ", (r.want - r.got).toLocaleString(), "\uC6D0") : null))), monthCheck.rows.length > 0 && /*#__PURE__*/React.createElement("p", {
+    className: "text-[0.625rem] text-slate-500 leading-relaxed"
+  }, "\uB204\uB974\uBA74 \uADF8 \uAE30\uB85D\uC744 \uC5F4\uC5B4\uC694. \uAE30\uB85D\uC744 \uB2E4\uC2DC \uC800\uC7A5\uD558\uBA74 \uAC00\uACC4\uBD80 \uB0B4\uC5ED\uB3C4 \uB9DE\uCDB0\uC838\uC694.")), activeTab === 'stats' && /*#__PURE__*/React.createElement("button", {
     onClick: () => goTab('assets'),
     className: "w-full mb-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-[0.6875rem] text-slate-400"
   }, "\uD83D\uDCBC \uAE09\uC5EC\uBA85\uC138\uC11C \xB7 \uD83C\uDFE0 \uB300\uCD9C \xB7 \uD83C\uDFE6 \uC800\uCD95\uC740 \uC544\uB798 ", /*#__PURE__*/React.createElement("b", {
@@ -15283,6 +16163,58 @@ function App() {
     }, r.sp ? r.sp.toLocaleString() : '-'))))), withData.length > 1 && /*#__PURE__*/React.createElement("p", {
       className: "text-[0.625rem] text-slate-500"
     }, "\uB0B4\uC5ED\uC774 \uC788\uB294 ", withData.length, "\uAC1C\uC6D4 \uD3C9\uADE0: \uC218\uC785 ", avg('inc').toLocaleString(), "\uC6D0 \xB7 \uC9C0\uCD9C ", avg('sp').toLocaleString(), "\uC6D0", filterUser !== '전체' ? ` (${mName(filterUser)})` : ''));
+  })(), activeTab === 'stats' && fixedSplit && fixedSplit.cur.all > 0 && (() => {
+    // [v2.10] 📌 고정·변동 지출 (그 달 · 지난달 대비) — 한 덩어리를 둘로 나눈 막대 (고정 = 주황 · 변동 = 남색)
+    const {
+      cur,
+      prev
+    } = fixedSplit;
+    const M = Number(selectedMonth.slice(5));
+    const pct = Math.max(0, Math.min(100, Math.round(cur.fixed / cur.all * 100)));
+    const dlt = (a, b) => prev.all > 0 ? /*#__PURE__*/React.createElement("span", {
+      className: `text-right ${deltaCls(a - b)}`
+    }, manWon(a - b)) : /*#__PURE__*/React.createElement("span", null);
+    return /*#__PURE__*/React.createElement("div", {
+      className: "bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-2 mb-3",
+      "data-fixed-split": true
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "flex justify-between items-end gap-2"
+    }, /*#__PURE__*/React.createElement("h3", {
+      className: "font-bold text-white text-base"
+    }, "\uD83D\uDCCC \uACE0\uC815 \xB7 \uBCC0\uB3D9 \uC9C0\uCD9C"), /*#__PURE__*/React.createElement("span", {
+      className: "text-[0.625rem] text-slate-500 shrink-0"
+    }, M, "\uC6D4", prev.all > 0 ? ` · 끝의 +/−는 ${prevLabel}보다` : '')), /*#__PURE__*/React.createElement("div", {
+      className: "flex gap-[2px] h-2",
+      role: "img",
+      "aria-label": `고정 지출 ${pct}% · 변동 지출 ${100 - pct}%`
+    }, cur.fixed > 0 && /*#__PURE__*/React.createElement("div", {
+      className: "bg-amber-600 rounded-full",
+      style: {
+        width: `${pct}%`
+      }
+    }), cur.vari > 0 && /*#__PURE__*/React.createElement("div", {
+      className: "bg-indigo-500 rounded-full flex-1"
+    })), /*#__PURE__*/React.createElement("div", {
+      className: "grid grid-cols-[1fr_auto_auto] gap-x-3 gap-y-0.5 text-[0.6875rem] items-center"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "text-slate-300"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "inline-block w-2.5 h-2.5 rounded-sm bg-amber-600 align-[-1px] mr-1"
+    }), "\uACE0\uC815 \uC9C0\uCD9C ", /*#__PURE__*/React.createElement("span", {
+      className: "text-slate-500"
+    }, pct, "% \xB7 ", cur.n, "\uAC74")), /*#__PURE__*/React.createElement("b", {
+      className: "text-right text-slate-100"
+    }, cur.fixed.toLocaleString(), "\uC6D0"), dlt(cur.fixed, prev.fixed), /*#__PURE__*/React.createElement("span", {
+      className: "text-slate-300"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "inline-block w-2.5 h-2.5 rounded-sm bg-indigo-500 align-[-1px] mr-1"
+    }), "\uBCC0\uB3D9 \uC9C0\uCD9C ", /*#__PURE__*/React.createElement("span", {
+      className: "text-slate-500"
+    }, 100 - pct, "%")), /*#__PURE__*/React.createElement("b", {
+      className: "text-right text-slate-100"
+    }, cur.vari.toLocaleString(), "\uC6D0"), dlt(cur.vari, prev.vari)), /*#__PURE__*/React.createElement("p", {
+      className: "text-[0.625rem] text-slate-500 leading-relaxed"
+    }, "\uACE0\uC815 \uC9C0\uCD9C = \uD83D\uDCCC \uACE0\uC815 \uC9C0\uCD9C \uBAA9\uB85D\uC5D0\uC11C \uADF8 \uB2EC \uB098\uAC04 \uAC83 (\uB300\uCD9C\xB7\uC800\uCD95\uC740 \uAC00\uACC4\uBD80\uC5D0 \uB123\uC740 \uC0C1\uD658\xB7\uB0A9\uC785). \uC9C0\uB09C\uB2EC\uBCF4\uB2E4 \uB298\uBA74 +, \uC904\uBA74 \u2212"));
   })(), activeTab === 'stats' && /*#__PURE__*/React.createElement("div", {
     className: "bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-3"
   }, /*#__PURE__*/React.createElement("div", {
@@ -15291,7 +16223,7 @@ function App() {
     className: "font-bold text-white text-base"
   }, "\uD83D\uDCCA \uCE74\uD14C\uACE0\uB9AC\uBCC4 \uD1B5\uACC4 (", periodShort, ")")), /*#__PURE__*/React.createElement("p", {
     className: "text-[0.6875rem] text-slate-500 -mt-2"
-  }, "\uC601\uC218\uC99D \uD488\uBAA9\uC5D0 \uBD84\uB958\uAC00 \uC788\uC73C\uBA74 \uD488\uBAA9\uBCC4\uB85C \uB098\uB220\uC11C \uB354\uD569\uB2C8\uB2E4."), (() => {
+  }, "\uC601\uC218\uC99D \uD488\uBAA9\uC5D0 \uBD84\uB958\uAC00 \uC788\uC73C\uBA74 \uD488\uBAA9\uBCC4\uB85C \uB098\uB220\uC11C \uB354\uD569\uB2C8\uB2E4.", singleMonth && prevSpendTotal > 0 ? ` 끝의 +/−는 ${prevLabel}보다.` : ''), (() => {
     // 지출이 있는 분류만, 금액이 큰 순서로 (분류가 많아도 한눈에)
     const rows = categories.map(c => ({
       c,
@@ -15328,7 +16260,13 @@ function App() {
       className: "text-slate-500"
     }, "\u203A")), /*#__PURE__*/React.createElement("span", {
       className: "font-bold"
-    }, sum.toLocaleString(), "\uC6D0 (", pct, "%)")), /*#__PURE__*/React.createElement("div", {
+    }, sum.toLocaleString(), "\uC6D0 (", pct, "%)", singleMonth && prevSpendTotal > 0 && (() => {
+      const v = sum - (prevCatMap.get(c.name) || 0);
+      return /*#__PURE__*/React.createElement("span", {
+        className: `ml-1.5 font-normal text-[0.625rem] ${deltaCls(v)}`,
+        "data-cat-delta": true
+      }, manWon(v));
+    })())), /*#__PURE__*/React.createElement("div", {
       className: "w-full h-2 bg-slate-800 rounded-full overflow-hidden"
     }, /*#__PURE__*/React.createElement("div", {
       className: "h-full bg-indigo-500",
@@ -15392,6 +16330,44 @@ function App() {
     }, g.sum.toLocaleString(), "\uC6D0 ", /*#__PURE__*/React.createElement("span", {
       className: "text-slate-500 font-normal"
     }, "(", g.count, "\uAC74)")))));
+  })(), singleMonth && (() => {
+    // [v2.10] 🎯 카드 실적: 목표를 정한 카드의 그 달 실적 (결제 − 취소 · 뺀 분류 빼고)
+    const goals = cardRootsList.filter(r => Number(r.goal) > 0);
+    if (!goals.length) return null;
+    return /*#__PURE__*/React.createElement("div", {
+      className: "pt-3 border-t border-slate-800 space-y-1.5",
+      "data-card-goals": true
+    }, /*#__PURE__*/React.createElement("h4", {
+      className: "font-bold text-white text-sm"
+    }, "\uD83C\uDFAF \uCE74\uB4DC \uC2E4\uC801 (", Number(selectedMonth.slice(5)), "\uC6D4)"), goals.map(root => {
+      const g = Number(root.goal),
+        perf = cardPerf(root.id, selectedMonth),
+        ok = perf >= g;
+      return /*#__PURE__*/React.createElement("div", {
+        key: root.id,
+        className: "space-y-0.5 text-xs",
+        "data-card-goal-row": root.id
+      }, /*#__PURE__*/React.createElement("div", {
+        className: "flex justify-between gap-2"
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "text-slate-200 truncate"
+      }, "\uD83D\uDCB3 ", cardDisplayName(root, cards), root.owner ? ` (${mName(root.owner)})` : ''), /*#__PURE__*/React.createElement("span", {
+        className: "shrink-0"
+      }, /*#__PURE__*/React.createElement("b", null, perf.toLocaleString()), /*#__PURE__*/React.createElement("span", {
+        className: "text-slate-500"
+      }, " / ", g.toLocaleString(), "\uC6D0"), " ", ok ? '✅' : /*#__PURE__*/React.createElement("span", {
+        className: "text-slate-400 text-[0.625rem]"
+      }, (g - perf).toLocaleString(), "\uC6D0 \uB0A8\uC74C"))), /*#__PURE__*/React.createElement("div", {
+        className: "h-2 bg-slate-800 rounded-full overflow-hidden"
+      }, /*#__PURE__*/React.createElement("div", {
+        className: `h-full rounded-full ${ok ? 'bg-emerald-500' : 'bg-sky-500'}`,
+        style: {
+          width: `${Math.max(0, Math.min(100, Math.round(perf / g * 100)))}%`
+        }
+      })));
+    }), /*#__PURE__*/React.createElement("p", {
+      className: "text-[0.625rem] text-slate-500"
+    }, "\uCDE8\uC18C\uB294 \uBE7C\uACE0 \uC148 \xB7 \uBAA9\uD45C\uC640 \uC2E4\uC801\uC5D0\uC11C \uBE84 \uBD84\uB958\uB294 \u2699\uFE0F \uC124\uC815 \u203A \uD83D\uDCB3 \uCE74\uB4DC \uAD00\uB9AC"));
   })(), /*#__PURE__*/React.createElement("div", {
     className: "pt-3 border-t border-slate-800 space-y-2"
   }, /*#__PURE__*/React.createElement("h4", {
@@ -15858,7 +16834,7 @@ function App() {
     }), `📌 ${nm}: 다시 고정 지출로 봐요`);
     const badge = x => {
       const st = fixedStateOf(x);
-      return st === 'paid' ? ['text-emerald-300', `✅ ${Number(x.found.date.slice(8, 10))}일 ${won(x.found.amount)}`] : st === 'wait' ? ['text-slate-400', `⏳ ${x.day}일 예정`] : st === 'missing' ? ['text-amber-300', x.prev ? '📌 지난달 것 없음' : '📌 아직 없음'] : st === 'skip' ? ['text-slate-500', '⏭️ 넘김'] : ['text-slate-500', `🗓️ 다음 ${x.next ? `${Number(x.next.slice(5))}월` : '-'}`];
+      return st === 'paid' ? ['text-emerald-300', x.prev && x.found.carry ? `✅ ${Number(x.found.date.slice(5, 7))}/${Number(x.found.date.slice(8, 10))} 이월 납부` : `✅ ${Number(x.found.date.slice(8, 10))}일 ${won(x.found.amount)}${x.found.linked ? ' 🔗' : ''}`] : st === 'wait' ? ['text-slate-400', `⏳ ${x.day}일 예정`] : st === 'missing' ? ['text-amber-300', x.cancelled ? '↩️ 취소됨' : x.prev ? '📌 지난달 것 없음' : '📌 아직 없음'] : st === 'skip' ? ['text-slate-500', '⏭️ 넘김'] : ['text-slate-500', `🗓️ 다음 ${x.next ? `${Number(x.next.slice(5))}월` : '-'}`];
     };
     const row = x => {
       const [cls, txt] = badge(x);
@@ -15875,7 +16851,10 @@ function App() {
         className: "text-slate-400"
       }, " \xB7 ", mName(x.payer)) : null), /*#__PURE__*/React.createElement("span", {
         className: "block text-[0.625rem] text-slate-500"
-      }, x.src === 'manual' ? '✍️ 직접' : '🔎 자동', " \xB7 ", fxEveryLabel(x.every), " ", x.day, "\uC77C", x.amount ? ` · ${won(x.amount)}` : '')), /*#__PURE__*/React.createElement("span", {
+      }, x.src === 'manual' ? '✍️ 직접' : '🔎 자동', " \xB7 ", fxEveryLabel(x.every), " ", x.day, "\uC77C", x.amount ? ` · ${won(x.amount)}` : '', x.unlinked ? ' · ✂️ 결제 없음으로 고름' : ''), (x.near || x.cancelled) && fixedStateOf(x) !== 'paid' && /*#__PURE__*/React.createElement("span", {
+        className: "block text-[0.625rem] text-amber-200/80",
+        "data-fixed-near": true
+      }, x.cancelled ? `↩️ ${Number(x.cancelled.date.slice(5, 7))}/${Number(x.cancelled.date.slice(8, 10))} ${won(x.cancelled.amount)} 결제 취소됨` : `비슷한 결제 ${Number(x.near.date.slice(5, 7))}/${Number(x.near.date.slice(8, 10))} ${won(x.near.amount)} (금액이 달라 안 셈)`)), /*#__PURE__*/React.createElement("span", {
         className: `shrink-0 text-[0.6875rem] font-bold ${cls}`
       }, txt));
     };
@@ -15898,14 +16877,14 @@ function App() {
       className: "text-slate-100 font-bold"
     }, M, "\uC6D4 ", dueNow.length, "\uAC1C \xB7 \uC57D ", won(sum)), /*#__PURE__*/React.createElement("p", {
       className: "text-[0.6875rem] text-slate-400"
-    }, "\u2705 \uB098\uAC10 ", n('paid'), " \xB7 \u23F3 \uC608\uC815 ", n('wait'), " \xB7 \uD83D\uDCCC \uBE60\uC9D0 ", n('missing') + prevs.length, n('skip') ? ` · ⏭️ 넘김 ${n('skip')}` : '')), !fixedServer && /*#__PURE__*/React.createElement("p", {
+    }, "\u2705 \uB098\uAC10 ", n('paid'), " \xB7 \u23F3 \uC608\uC815 ", n('wait'), " \xB7 \uD83D\uDCCC \uBE60\uC9D0 ", n('missing') + prevs.filter(x => x.status === 'missing').length, n('skip') ? ` · ⏭️ 넘김 ${n('skip')}` : '')), !fixedServer && /*#__PURE__*/React.createElement("p", {
       className: "text-[0.6875rem] text-amber-200 leading-relaxed",
       "data-fixed-local": true
     }, "\u26A0\uFE0F \uD3F0\uC6A9 SQL 36\uC744 \uC2E4\uD589\uD558\uBA74 \uC9C1\uC811 \uB123\uC744 \uC218 \uC788\uACE0, \uB118\uAE30\uAE30\xB7\uBE7C\uAE30\uB97C \uB450 \uD3F0\uC774 \uAC19\uC774 \uC368\uC694. \uC9C0\uAE08\uC740 \uB118\uAE30\uAE30\xB7\uBE7C\uAE30\uAC00 \uC774 \uD3F0\uC5D0\uB9CC \uC800\uC7A5\uB3FC\uC694."), prevs.length > 0 && /*#__PURE__*/React.createElement("div", {
       className: "space-y-1.5"
     }, /*#__PURE__*/React.createElement("p", {
       className: "text-[0.6875rem] font-bold text-amber-200"
-    }, "\uC9C0\uB09C\uB2EC \uB9D0 \uAC83 (\uC774\uBC88 \uB2EC 7\uC77C\uAE4C\uC9C0)"), prevs.map(row)), dueNow.length === 0 && later.length === 0 && prevs.length === 0 && /*#__PURE__*/React.createElement("p", {
+    }, "\uC9C0\uB09C\uB2EC \uB9D0 \uAC83 (\uC774\uBC88 \uB2EC 7\uC77C\uAE4C\uC9C0 \xB7 1~7\uC77C\uC5D0 \uB098\uAC00\uBA74 \uC774\uC6D4 \uB0A9\uBD80)"), prevs.map(row)), dueNow.length === 0 && later.length === 0 && prevs.length === 0 && /*#__PURE__*/React.createElement("p", {
       className: "text-slate-500 leading-relaxed"
     }, "\uC544\uC9C1 \uACE0\uC815 \uC9C0\uCD9C\uC774 \uC5C6\uC5B4\uC694. 3\uB2EC \uB9E4\uB2EC \uAC19\uC740 \uB0A0\uCBE4 \uB098\uAC04 \uAD00\uB9AC\uBE44\xB7\uD1B5\uC2E0\uBE44\xB7\uBCF4\uD5D8\xB7\uAD6C\uB3C5\xB7\uB300\uCD9C\xB7\uC801\uAE08 \uB4F1\uC740 \uC571\uC774 \uCC3E\uC544 \uC8FC\uACE0, \uC9C1\uC811 \uB123\uC744 \uC218\uB3C4 \uC788\uC5B4\uC694."), dueNow.length > 0 && /*#__PURE__*/React.createElement("div", {
       className: "space-y-1.5"
@@ -15976,6 +16955,19 @@ function App() {
         }
       };
       const hit = fixedSugg.find(x => x.store === v.trim());
+      const old = !hit && !p.id ? pastStoreOf(v.trim(), 'expense') : null; // [v2.10] 6달보다 오래된 가게: 예전 내역 요약으로 (분류·금액·날짜)
+      if (old && old.name === v.trim()) {
+        const t = p.touched || {};
+        if (!t.cat && old.cat) {
+          const [c0, s0] = String(old.cat).split('›');
+          if (categories.some(c => c.name === c0)) {
+            nx.cat = c0;
+            nx.sub = s0 || '';
+          }
+        }
+        if (!t.amount && old.amounts && old.amounts[0]) nx.amount = String(old.amounts[0]);
+        if (!t.day && old.last) nx.day = String(Number(String(old.last).slice(8, 10)) || p.day);
+      }
       if (hit && !p.id) {
         // 지난 내역의 가게를 고르면 그 마지막 내역으로 채움 (손댄 칸은 그대로)
         const e = hit.e,
@@ -16009,18 +17001,57 @@ function App() {
     }, "\u2715")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
       className: lab
     }, "\uAC00\uAC8C \uC774\uB984 (\uCE74\uB4DC \uBB38\uC790\xB7\uB0B4\uC5ED\uC5D0 \uCC0D\uD788\uB294 \uC774\uB984)"), /*#__PURE__*/React.createElement("input", {
-      list: "fixed-store-list",
       value: f.name,
-      onChange: e => onName(e.target.value),
+      readOnly: !!f.fromAuto,
+      autoComplete: "off",
+      onChange: e => {
+        onName(e.target.value);
+        clearTimeout(fxSugBlurRef.current);
+        setFxSugOpen(true);
+      },
+      onFocus: () => {
+        clearTimeout(fxSugBlurRef.current);
+        if (!f.fromAuto) setFxSugOpen(true);
+      },
+      onBlur: () => {
+        clearTimeout(fxSugBlurRef.current);
+        fxSugBlurRef.current = setTimeout(() => setFxSugOpen(false), 250);
+      },
       placeholder: "\uC608: \uB137\uD50C\uB9AD\uC2A4 \xB7 \uC9C0\uB09C \uB0B4\uC5ED\uC5D0\uC11C \uACE0\uB974\uBA74 \uB098\uBA38\uC9C0\uB97C \uCC44\uC6CC\uC694",
-      className: inp,
+      className: inp + (f.fromAuto ? ' opacity-70' : ''),
       "data-fx-name": true
-    }), /*#__PURE__*/React.createElement("datalist", {
-      id: "fixed-store-list"
-    }, fixedSugg.map(x => /*#__PURE__*/React.createElement("option", {
-      key: x.store,
-      value: x.store
-    })))), /*#__PURE__*/React.createElement("div", {
+    }), f.fromAuto && /*#__PURE__*/React.createElement("p", {
+      className: "text-[0.625rem] text-slate-500 mt-0.5 leading-relaxed",
+      "data-fx-name-lock": true
+    }, "\uC790\uB3D9\uC73C\uB85C \uCC3E\uC740 \uAC00\uAC8C\uB77C \uC774\uB984\uC740 \uADF8\uB300\uB85C\uC608\uC694 (\uB0B4\uC5ED\uACFC \uB9DE\uCDB0 \uBCF4\uB294 \uC774\uB984). \uB2E4\uB978 \uAC00\uAC8C\uBA74 \uFF0B \uC9C1\uC811 \uB123\uAE30\uB85C \uB123\uC5B4 \uC8FC\uC138\uC694."), fxSugOpen && !f.fromAuto && (() => {
+      // [v2.10] 예전 내역의 가게 추천 (직접 입력과 같은 자모·초성 찾기 · 누르면 분류·금액·날짜·결제자·결제 수단을 채움)
+      const q = String(f.name || '');
+      const sugs = storeSuggestions(q, 'expense');
+      if (!sugs.length || sugs.length === 1 && sugs[0].g.name === q.trim()) return null;
+      return /*#__PURE__*/React.createElement("div", {
+        className: "mt-1 bg-slate-950 border border-slate-700 rounded-lg overflow-hidden",
+        "data-fx-sugs": true
+      }, !q.trim() && /*#__PURE__*/React.createElement("p", {
+        className: "px-2.5 pt-1.5 pb-0.5 text-[0.625rem] text-slate-500"
+      }, "\uD83D\uDD58 \uC790\uC8FC \uC4F4 \uACF3 (\uC608\uC804 \uB0B4\uC5ED)"), sugs.map(({
+        g
+      }) => /*#__PURE__*/React.createElement("button", {
+        key: g.key,
+        type: "button",
+        onPointerDown: () => clearTimeout(fxSugBlurRef.current),
+        onMouseDown: e => e.preventDefault(),
+        onClick: () => {
+          onName(g.name);
+          setFxSugOpen(false);
+        },
+        className: "w-full text-left px-2.5 py-1.5 border-t border-slate-800 first:border-t-0 active:bg-slate-800",
+        "data-fx-sug": g.name
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "block text-xs text-slate-100 font-bold truncate"
+      }, sugHl(g.name, q)), /*#__PURE__*/React.createElement("span", {
+        className: "block text-[0.625rem] text-slate-500 truncate"
+      }, storeSugMeta(g)))));
+    })()), /*#__PURE__*/React.createElement("div", {
       className: "grid grid-cols-2 gap-2"
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
       className: lab
@@ -16087,9 +17118,15 @@ function App() {
       className: lab
     }, "\uC5BC\uB9C8\uB9C8\uB2E4"), /*#__PURE__*/React.createElement("select", {
       value: ev,
-      onChange: e => set({
-        every: Number(e.target.value)
-      }),
+      onChange: e => {
+        const n = Number(e.target.value);
+        set({
+          every: n,
+          ...(n === 1 && String(f.start || '') > fixedYm ? {
+            start: fixedYm
+          } : {})
+        });
+      },
       className: inp,
       "data-fx-every": true
     }, FIXED_EVERY.map(k => /*#__PURE__*/React.createElement("option", {
@@ -16138,6 +17175,98 @@ function App() {
       className: "flex-1 py-2 rounded-lg font-bold bg-amber-600 text-white",
       "data-fx-save": true
     }, "\uD83D\uDCBE \uC800\uC7A5"))));
+  })(), fixedPick && (() => {
+    // [v2.10] 🔗 고정 지출의 거래 고르기: 그 달(앞뒤 7일) 지출 중 같은 가게 → 금액이 비슷한 것 → 최근 순 · 누르면 그 달 그 항목의 거래로
+    const x = fixedPick.x;
+    const q = String(fixedPick.q || '').trim().replace(/\s+/g, '').toLowerCase();
+    const won = n => `${Number(n || 0).toLocaleString()}원`;
+    const k0 = fxStoreKey({
+      store: x.name,
+      amount: x.amount
+    });
+    const lo = addDaysYmd(`${x.ym}-01`, -7),
+      hi = addDaysYmd(`${x.ym}-${String(fxLastDay(x.ym)).padStart(2, '0')}`, 7);
+    const owner = new Map(Object.entries(fixedCfg && fixedCfg.link || {}).filter(([, v]) => v).map(([kk, v]) => [v, kk]));
+    const list = expenses.filter(e => !e.deleted_at && !isIncome(e) && Number(e.amount) > 0).map(e => ({
+      e,
+      day: normalizeDateString(e.date).slice(0, 10)
+    })).filter(r => r.day >= lo && r.day <= hi && (!q || String(r.e.store || '').replace(/\s+/g, '').toLowerCase().includes(q))).map(r => ({
+      ...r,
+      same: fxStoreKey(r.e) === k0,
+      near: x.amount > 0 && fxNear(Number(r.e.amount), x.amount, FIXED_LOOSE.includes(x.sub))
+    })).sort((a, b) => Number(b.same) - Number(a.same) || Number(b.near) - Number(a.near) || b.day.localeCompare(a.day)).slice(0, 40);
+    const M = Number(x.ym.slice(5));
+    const pickIt = e => {
+      setFixedPick(null);
+      saveFixed(c => {
+        const l = Object.fromEntries(Object.entries(c.link || {}).filter(([kk, v]) => kk !== x.key && v !== e.id));
+        l[x.key] = e.id;
+        return {
+          ...c,
+          link: l
+        };
+      }, `🔗 ${x.name} ${M}월분: ${Number(String(e.date).slice(5, 7))}/${Number(String(e.date).slice(8, 10))} ${e.store} ${won(e.amount)}로 골랐어요`);
+    };
+    return /*#__PURE__*/React.createElement("div", {
+      className: "fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3",
+      "data-fixed-pick": true
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "bg-slate-900 border border-amber-700/60 rounded-2xl max-w-md w-full p-4 space-y-2 max-h-[92vh] overflow-y-auto text-xs"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "flex justify-between items-center border-b border-slate-800 pb-2 gap-2"
+    }, /*#__PURE__*/React.createElement("h3", {
+      className: "font-bold text-white text-sm min-w-0 truncate"
+    }, "\uD83D\uDD17 ", x.icon, " ", x.name, " \xB7 ", M, "\uC6D4\uBD84 \uAC70\uB798 \uACE0\uB974\uAE30"), /*#__PURE__*/React.createElement("button", {
+      onClick: () => setFixedPick(null),
+      className: "text-slate-400 shrink-0"
+    }, "\u2715")), /*#__PURE__*/React.createElement("input", {
+      value: fixedPick.q || '',
+      onChange: e => setFixedPick(p => p ? {
+        ...p,
+        q: e.target.value
+      } : p),
+      placeholder: "\uAC00\uAC8C \uC774\uB984\uC73C\uB85C \uCC3E\uAE30",
+      className: "w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100",
+      "data-fixed-pick-q": true
+    }), /*#__PURE__*/React.createElement("p", {
+      className: "text-[0.625rem] text-slate-500"
+    }, M, "\uC6D4 \uC55E\uB4A4 7\uC77C\uC758 \uC9C0\uCD9C \xB7 \uAC19\uC740 \uAC00\uAC8C \xB7 \uAE08\uC561\uC774 \uBE44\uC2B7\uD55C \uAC83 \uBA3C\uC800", x.amount ? ` (예상 약 ${won(x.amount)})` : ''), list.length === 0 && /*#__PURE__*/React.createElement("p", {
+      className: "text-slate-500 py-2"
+    }, "\uB9DE\uB294 \uC9C0\uCD9C\uC774 \uC5C6\uC5B4\uC694"), list.map(({
+      e,
+      day,
+      same,
+      near
+    }) => {
+      const other = owner.get(e.id);
+      return /*#__PURE__*/React.createElement("button", {
+        key: e.id,
+        onClick: () => pickIt(e),
+        className: "w-full text-left bg-slate-950 rounded-xl border border-slate-800 px-2.5 py-1.5 flex justify-between items-center gap-2",
+        "data-fixed-pick-row": e.id
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "min-w-0"
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "block text-slate-100 truncate"
+      }, e.store), /*#__PURE__*/React.createElement("span", {
+        className: "block text-[0.625rem] text-slate-500 truncate"
+      }, Number(day.slice(5, 7)), "/", Number(day.slice(8, 10)), " \xB7 ", mName(e.payer), " \xB7 ", payLabel(cards, e), same ? ' · 같은 가게' : '', near ? ' · 금액 비슷' : '', other && other !== x.key ? ' · 다른 항목에 고름' : '')), /*#__PURE__*/React.createElement("b", {
+        className: "shrink-0 text-slate-200"
+      }, won(e.amount)));
+    }), /*#__PURE__*/React.createElement("button", {
+      onClick: () => {
+        setFixedPick(null);
+        saveFixed(c => ({
+          ...c,
+          link: {
+            ...(c.link || {}),
+            [x.key]: ''
+          }
+        }), `✂️ ${x.name} ${M}월분: 결제 없음으로 했어요`);
+      },
+      className: "w-full py-2 rounded-lg font-bold bg-slate-800 text-slate-300",
+      "data-fixed-pick-none": true
+    }, "\uC774 \uB2EC\uC740 \uACB0\uC81C \uC5C6\uC74C (\uC5F0\uACB0 \uB04A\uAE30)")));
   })(), manual && (() => {
     const inc = manual.kind === 'income';
     const mlist = inc ? incomeCategories : categories;
@@ -18501,6 +19630,7 @@ function App() {
     }, field(valueLabel, numInp('value', '원', d.kind === '통장')), field('기준일', /*#__PURE__*/React.createElement("input", {
       type: "date",
       value: d.value_date || '',
+      max: getKSTDateTimeString().slice(0, 10),
       onChange: e => set({
         value_date: e.target.value
       }),
@@ -18565,14 +19695,22 @@ function App() {
       const diff = older ? Number(h.value) - Number(older.value) : null;
       return /*#__PURE__*/React.createElement("div", {
         key: h.date,
-        className: "flex justify-between text-[0.6875rem]"
+        className: "flex justify-between items-center gap-2 text-[0.6875rem]",
+        "data-asset-hist": h.date
       }, /*#__PURE__*/React.createElement("span", {
         className: "text-slate-400"
-      }, h.date), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("b", {
+      }, h.date), /*#__PURE__*/React.createElement("span", {
+        className: "flex items-center gap-1.5"
+      }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("b", {
         className: "text-slate-200"
       }, Number(h.value).toLocaleString(), "\uC6D0"), diff ? /*#__PURE__*/React.createElement("span", {
         className: diff > 0 ? 'text-emerald-400' : 'text-rose-400'
-      }, " (", diff > 0 ? '+' : '', diff.toLocaleString(), ")") : ''));
+      }, " (", diff > 0 ? '+' : '', diff.toLocaleString(), ")") : ''), !isNew && /*#__PURE__*/React.createElement("button", {
+        onClick: () => deleteAssetHist(h.date),
+        className: "text-rose-400/80 font-bold px-1",
+        title: "\uC774 \uAE30\uB85D \uC9C0\uC6B0\uAE30",
+        "data-asset-hist-del": h.date
+      }, "\u2715")));
     })), /*#__PURE__*/React.createElement("div", {
       className: "flex gap-2 pt-1"
     }, /*#__PURE__*/React.createElement("button", {
@@ -19512,7 +20650,7 @@ function App() {
     }[t] || '💐'} ${label}`, p.rows[t].length, p.now[t], p.add[t].length])].filter(l => l[2] || l[3]);
     const nAdd = BACKUP_TABLES.reduce((t, [k]) => t + p.add[k].length, 0) + (p.reviveOn ? p.revive.length : 0);
     const ca = p.cfgAdd;
-    const cfgTxt = [ca.cards && `카드 ${ca.cards}`, ca.members && `구성원 ${ca.members}`, ca.cats && `분류 ${ca.cats}`, ca.subs && `세부 분류 ${ca.subs}`, ca.rules && `가게 분류 기억 ${ca.rules}`, ca.senders && `발신번호 ${ca.senders}`, ca.budget && '예산', ca.fixed && `고정 지출 ${ca.fixed}`].filter(Boolean).join(' · ');
+    const cfgTxt = [ca.cards && `카드 ${ca.cards}`, ca.members && `구성원 ${ca.members}`, ca.cats && `분류 ${ca.cats}`, ca.subs && `세부 분류 ${ca.subs}`, ca.rules && `가게 분류 기억 ${ca.rules}`, ca.senders && `발신번호 ${ca.senders}`, ca.budget && '예산', ca.fixed && `고정 지출 ${ca.fixed}`, ca.fixedSet && `고정 지출 설정 ${ca.fixedSet}`].filter(Boolean).join(' · ');
     const nothing = !replace && !nAdd && !cfgTxt;
     // [v2.02] 완전히 되돌리기: SQL 33(스키마 20)이 있어야 · 백업 파일이 온전해야 · '되돌리기 전' 백업을 만드는 중이면 기다림
     const atomicOk = (dbSchemaVersion || 0) >= RESTORE_ATOMIC_SCHEMA;
@@ -19635,7 +20773,14 @@ function App() {
     }, "\uC9C0\uAE08 \uAC00\uACC4\uBD80\uB97C \uBAA8\uB450 \uC9C0\uC6B0\uACE0 \uBC31\uC5C5 \uB0B4\uC6A9\uC73C\uB85C \uBC14\uAFD4\uC694. \uBC31\uC5C5 \uB4A4\uC5D0 \uB4E4\uC5B4\uC628 \uBB38\uC790\xB7\uC785\uB825\uB3C4 \uC0AC\uB77C\uC838\uC694. \uC2DC\uC791\uD558\uBA74 \uBA3C\uC800 \uC9C0\uAE08 \uC0C1\uD0DC\uB97C '\u2026_\uB418\uB3CC\uB9AC\uAE30\uC804.json'\uC73C\uB85C \uB0B4\uB824\uBC1B\uC544\uC694. \uB2E4\uB978 \uC11C\uBC84(\uC0C8 Supabase)\uB85C \uC62E\uAE38 \uB54C\uB3C4 \uC774\uAC78\uB85C. \uAC19\uC740 \uC11C\uBC84\uC5D0\uC11C \uBCF4\uC548 \uCF54\uB4DC\uB9CC \uBC14\uAFC0 \uB54C\uB294 [\uD83D\uDD12\uCF54\uB4DC\uBCC0\uACBD]\uC774 \uB0B4\uC5ED\uC744 \uADF8\uB300\uB85C \uC62E\uACA8 \uC918\uC694."))), replaceBlock && /*#__PURE__*/React.createElement("p", {
       className: "text-[0.625rem] text-amber-200 leading-relaxed px-0.5",
       "data-restore-block": true
-    }, replaceBlock), replace && /*#__PURE__*/React.createElement("input", {
+    }, replaceBlock), replace && !replaceBlock && (() => {
+      // [v2.10] 백업에는 하나도 없는데 지금은 있는 것 → 완전히 되돌리면 모두 지워짐 (v2.09까지는 표를 잠깐 못 읽어도 빈 표로 백업됐음)
+      const gone = lines.filter(l => l[0] !== 'trash' && l[2] === 0 && l[3] > 0);
+      return gone.length > 0 && /*#__PURE__*/React.createElement("p", {
+        className: "text-[0.625rem] text-rose-200 bg-rose-950/40 border border-rose-800/60 rounded-lg p-2 leading-relaxed",
+        "data-restore-empty": true
+      }, "\u26A0\uFE0F \uBC31\uC5C5\uC5D0 \uD558\uB098\uB3C4 \uC5C6\uB294 \uAC83: ", gone.map(l => `${l[1]} (지금 ${l[3].toLocaleString()}건)`).join(' · '), " \u2192 \uC644\uC804\uD788 \uB418\uB3CC\uB9AC\uBA74 \uBAA8\uB450 \uC9C0\uC6CC\uC838\uC694. \uC77C\uBD80\uB7EC \uBE44\uC6B4 \uAC8C \uC544\uB2C8\uBA74 \uB2E4\uB978 \uBC31\uC5C5 \uD30C\uC77C\uC744 \uC4F0\uC138\uC694.");
+    })(), replace && /*#__PURE__*/React.createElement("input", {
       value: p.confirm,
       onChange: e => {
         set({
