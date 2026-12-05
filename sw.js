@@ -10,6 +10,7 @@
 //  v2.13: 📤 공유받기 — 다른 앱에서 [공유] → 밑빠진독으로 보낸 글자(카드 문자 등)·사진(캡처)을 받음 (안드로이드 홈 화면 앱)
 //         manifest.webmanifest의 share_target → POST ./share-target → 여기서 받아 'couple-share-inbox'에 두고 앱을 ./?share=1로 엶
 //         (앱이 열리면 꺼내 읽고 지움 · 10분이 지난 것은 앱이 버림)
+//  v2.15: 사진을 10장 넘게 공유하면 실제 장수(total)도 적어 둠 → 앱이 '한 번에 10장까지' 안내 (예전: 앞 10장만 조용히 읽음)
 // =====================================================================
 const CACHE = 'couple-budget-v7';   // v1.78: 아이콘을 v1.75 그림으로 → v6 · v2.13: 공유받기를 넣은 manifest를 새로 받으려고 v7
 const SHARE_INBOX = 'couple-share-inbox';   // 'couple-budget-'로 시작하지 않게 (새 버전을 켤 때 지우는 예전 저장본에 섞이지 않게)
@@ -62,14 +63,15 @@ async function receiveShare(req) {
     const fd = await req.formData();
     const pick = (k) => { const v = fd.get(k); return typeof v === 'string' ? v.replace(/\r\n?/g, '\n').trim() : ''; };   // multipart로 오면 줄바꿈이 \r\n
     const text = pick('text') || [pick('title'), pick('url')].filter(Boolean).join('\n');
-    const files = fd.getAll('images').filter((f) => f && typeof f === 'object' && f.size > 0).slice(0, 10);
+    const all = fd.getAll('images').filter((f) => f && typeof f === 'object' && f.size > 0);
+    const files = all.slice(0, 10);   // 저장은 10장까지 · 실제 장수는 total로 (v2.15)
     await caches.delete(SHARE_INBOX);
     const c = await caches.open(SHARE_INBOX);
     for (let i = 0; i < files.length; i++) {
       await c.put(`./share-inbox/file/${i}`, new Response(files[i], { headers: { 'content-type': files[i].type || 'image/jpeg' } }));
     }
     await c.put('./share-inbox/meta', new Response(JSON.stringify({
-      at: Date.now(), text, n: files.length, names: files.map((f) => f.name || ''), types: files.map((f) => f.type || '')
+      at: Date.now(), text, n: files.length, total: all.length, names: files.map((f) => f.name || ''), types: files.map((f) => f.type || '')
     }), { headers: { 'content-type': 'application/json' } }));
   } catch (e) { /* 못 읽어도 앱은 엶 */ }
   return Response.redirect(new URL('./?share=1', self.registration.scope).href, 303);
