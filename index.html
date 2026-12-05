@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>밑빠진독 v2.10</title>
+  <title>밑빠진독 v2.11</title>
   <!-- PWA: 홈 화면에 추가하면 앱처럼 실행 -->
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#0f172a" />
@@ -62,7 +62,7 @@ const START_TABS = [['list', '📋 내역'], ['stats', '📊 통계'], ['input',
 
 const SUPABASE_URL = 'https://lkmhimcvtevmpnzoccax.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dLOvYlQtvmUEzVpU89jxmw_RT62v5NL';
-const APP_VERSION = 'v2.10';
+const APP_VERSION = 'v2.11';
 // 🐸 앱 아이콘 (밑 빠진 독을 막는 두꺼비, v1.75 그림) — 내려받은 html 파일에서도 보이게 그림을 코드에 넣어 둠
 const APP_ICON_URI = `data:image/svg+xml;charset=utf-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"%3E%3Cdefs%3E%3ClinearGradient id="bg" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23312e81"/%3E%3Cstop offset="1" stop-color="%235b21b6"/%3E%3C/linearGradient%3E%3ClinearGradient id="jar" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="%23b8693a"/%3E%3Cstop offset="1" stop-color="%237a3b1c"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="512" height="512" rx="112" fill="url(%23bg)"/%3E%3Cg transform="translate(256 262) scale(0.86) translate(-256 -262)"%3E%3Cg%3E%3Ccircle cx="256" cy="74" r="38" fill="%23fbbf24"/%3E%3Ccircle cx="256" cy="74" r="30" fill="none" stroke="%23f59e0b" stroke-width="5"/%3E%3Ctext x="256" y="90" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="44" fill="%2392400e"%3E%E2%82%A9%3C/text%3E%3C/g%3E%3Cpath d="M 198 138 C 146 156, 110 196, 112 254 C 114 322, 156 378, 194 404 L 318 404 C 356 378, 398 322, 400 254 C 402 196, 366 156, 314 138 Z" fill="url(%23jar)"/%3E%3Cpath d="M 150 214 C 176 202, 196 226, 222 214 C 248 202, 264 226, 290 214 C 316 202, 336 226, 362 214" fill="none" stroke="%23e9c49a" stroke-width="7" stroke-linecap="round" opacity="0.85"/%3E%3Cpath d="M 150 196 C 140 240, 146 300, 178 352" fill="none" stroke="%23f3d3ad" stroke-width="12" stroke-linecap="round" opacity="0.35"/%3E%3Crect x="178" y="112" width="156" height="34" rx="16" fill="%236b3518"/%3E%3Cellipse cx="256" cy="118" rx="64" ry="9" fill="%232a1408"/%3E%3Cg%3E%3Cellipse cx="180" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="332" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="256" cy="414" rx="100" ry="56" fill="%2365a30d"/%3E%3Cellipse cx="256" cy="430" rx="64" ry="28" fill="%23d9f99d" opacity="0.6"/%3E%3Ccircle cx="208" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="304" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="208" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="304" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="212" cy="366" r="9" fill="%230f172a"/%3E%3Ccircle cx="300" cy="366" r="9" fill="%230f172a"/%3E%3Cpath d="M 214 410 Q 256 444 298 410" fill="none" stroke="%231a2e05" stroke-width="7" stroke-linecap="round"/%3E%3Ccircle cx="196" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="316" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="236" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="280" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="176" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="336" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="170" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="342" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="256" cy="376" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="190" cy="342" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="322" cy="342" r="5" fill="%234d7c0f"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E `;
 // ★ 이 앱이 필요로 하는 DB 스키마 버전 (Supabase의 schema_meta.schema_version과 비교)
@@ -357,11 +357,11 @@ const mergeBackupConfig = (cur, bk) => {
         changed = true;
         continue;
       }
-      for (const x of subs) if (!m.subs.includes(x)) {
+      for (const x of subs) if (!m.subs.includes(x) && !movedTo(list, m.name, x)) {
         m.subs.push(x);
         add.subs++;
         changed = true;
-      }
+      } // [v2.11] 옮긴 세부는 예전 자리에 다시 넣지 않음
     }
     if (changed) patch[key] = list;
   };
@@ -668,7 +668,7 @@ const DEFAULT_CATEGORIES = [{
 }, {
   id: 'c12',
   name: '저축/투자',
-  subs: ['적금', '예금', '청약', '연금', '투자']
+  subs: ['적금', '예금', '청약', '연금', '저축보험', '투자']
 }, {
   id: 'c6',
   name: '기타',
@@ -805,7 +805,7 @@ const loanPaidOff = l => !!(l && l.next_due && l.next_due.paid_off);
 //   같은 가게 이름으로 직접 넣은 것이 여럿이면(같은 보험사의 보험 두 개 등) 그 달 기록을 금액이 가까운 것끼리 짝지음
 const FIXED_WATCH = {
   '주거/고정비': ['관리비', '공과금', '통신비', '보험', '구독', '대출상환'],
-  '저축/투자': ['적금', '예금', '청약', '연금', '투자'],
+  '저축/투자': ['적금', '예금', '청약', '연금', '저축보험', '투자'],
   '육아/교육': ['어린이집/학원'],
   '경조사/선물': ['모임/회비', '기부/후원', '가족 용돈'],
   '여가/문화': ['운동/취미']
@@ -822,6 +822,7 @@ const FIXED_ICON = {
   예금: '💰',
   청약: '💰',
   연금: '💰',
+  저축보험: '💰',
   투자: '📈',
   '어린이집/학원': '🎒',
   '모임/회비': '👥',
@@ -832,6 +833,47 @@ const FIXED_ICON = {
 const FIXED_GRACE = 3,
   FIXED_CARRY = 7; // 보통 날짜 + 3일 · 지난달 마지막 7일 것은 이번 달 7일까지
 const FIXED_EVERY = [1, 2, 3, 6, 12]; // 직접 넣은 것: 몇 달마다
+// [v2.11] ↪ 세부 분류를 다른 대분류로 옮기면 옮긴 대분류에 moved = { 세부: 새 대분류 }를 남김
+//   movedTo: 그 대분류에 그 세부가 없고 옮긴 곳에 있으면 → 옮긴 대분류 이름 (아니면 null)
+function movedTo(cats, cat, sub) {
+  const list = Array.isArray(cats) ? cats : [];
+  const c = list.find(x => x && x.name === cat);
+  if (!c || !c.moved || typeof c.moved !== 'object' || (Array.isArray(c.subs) ? c.subs : []).includes(sub)) return null;
+  const to = c.moved[sub];
+  const t = to && to !== cat ? list.find(x => x && x.name === to) : null;
+  return t && Array.isArray(t.subs) && t.subs.includes(sub) ? t.name : null;
+}
+// 정해 둔 자리(대분류 › 세부) → 지금 분류 목록의 자리 (옮겼으면 옮긴 곳) · 없으면 null
+function catSubAt(cats, cat, sub) {
+  const c = (Array.isArray(cats) ? cats : []).find(x => x && x.name === cat);
+  if (c && Array.isArray(c.subs) && c.subs.includes(sub)) return {
+    category: c.name,
+    sub_category: sub
+  };
+  const t = movedTo(cats, cat, sub);
+  return t ? {
+    category: t,
+    sub_category: sub
+  } : null;
+}
+// 📌 자동 찾기가 보는 '옮겨 온 자리': { '새 대분류›세부': 예전 대분류 } (앱이 분류 목록을 읽을 때마다 바꿈)
+const CAT_MOVED = {
+  current: {}
+};
+function movedIndexOf(cats) {
+  const out = {};
+  for (const c of Array.isArray(cats) ? cats : []) {
+    if (!c || !c.moved || typeof c.moved !== 'object') continue;
+    for (const sub of Object.keys(c.moved)) {
+      const t = movedTo(cats, c.name, sub);
+      if (t) out[`${t}›${sub}`] = c.name;
+    }
+  }
+  return out;
+}
+function fxWatched(cat, sub) {
+  return (FIXED_WATCH[cat] || []).includes(sub) || (FIXED_WATCH[CAT_MOVED.current[`${cat}›${sub}`]] || []).includes(sub);
+}
 const FX_NONE = [];
 const fxYmAdd = (ym, k) => {
   const [y, m] = ym.split('-').map(Number);
@@ -1189,7 +1231,7 @@ function fixedScan({
   for (const [k, all] of netBy) {
     if (mine.has(k)) continue; // 직접 넣은 것이 대신함
     const pool = all.filter(r => r.net > 0);
-    const W = pool.filter(r => r.day <= ymCut && r.e.source !== '대출상환' && r.e.source !== '저축' && (FIXED_WATCH[r.e.category] || []).includes(r.e.sub_category)).map(r => ({
+    const W = pool.filter(r => r.day <= ymCut && r.e.source !== '대출상환' && r.e.source !== '저축' && fxWatched(r.e.category, r.e.sub_category)).map(r => ({
       ...r
     }));
     if (W.length < 3) continue;
@@ -1621,7 +1663,11 @@ const NEW_DEFAULT_SUBS = [{
   cat: '경조사/선물',
   sub: '정치후원금',
   after: '기부/후원'
-}]; // v1.34~: 대출 상환(원금+이자) · v1.95~: 복권, 정치후원금
+}, {
+  cat: '저축/투자',
+  sub: '저축보험',
+  after: '연금'
+}]; // v1.34~: 대출 상환(원금+이자) · v1.95~: 복권, 정치후원금 · v2.11~: 저축보험
 // 새 버전에서 기본 분류에 추가된 대분류: 기존 가계부에도 한 번만 넣어 줌 ('기타' 앞에. 표시는 '기타'의 seeded에 'cat:이름')
 const NEW_DEFAULT_CATS = ['저축/투자']; // v1.53~: 적금·예금 납입을 지출로
 function seedNewDefaultSubs(cats) {
@@ -1647,9 +1693,10 @@ function seedNewDefaultSubs(cats) {
     list = withMark;
     changed = true;
   }
+  const elsewhere = (c, sub) => list.some(o => o !== c && Array.isArray(o.subs) && o.subs.includes(sub)); // [v2.11]
   const next = list.map(c => {
-    const adds = NEW_DEFAULT_SUBS.filter(x => x.cat === c.name && !c.subs.includes(x.sub) && !(c.seeded || []).includes(x.sub));
-    const marks = NEW_DEFAULT_SUBS.filter(x => x.cat === c.name && c.subs.includes(x.sub) && !(c.seeded || []).includes(x.sub));
+    const adds = NEW_DEFAULT_SUBS.filter(x => x.cat === c.name && !c.subs.includes(x.sub) && !(c.seeded || []).includes(x.sub) && !elsewhere(c, x.sub));
+    const marks = NEW_DEFAULT_SUBS.filter(x => x.cat === c.name && (c.subs.includes(x.sub) || elsewhere(c, x.sub)) && !(c.seeded || []).includes(x.sub));
     if (adds.length === 0 && marks.length === 0) return c;
     changed = true;
     const subs = [...c.subs];
@@ -1738,19 +1785,19 @@ function classifyStoreAndText(store, categories) {
   const mem = STORE_RULES.current[storeRuleKey(store)];
   if (mem && mem.c) {
     const mc = categories.find(c => c.name === mem.c);
-    if (mc) return {
+    if (mc) return catSubAt(categories, mc.name, mem.s) || {
       category: mc.name,
-      sub_category: mc.subs.includes(mem.s) ? mem.s : mc.subs[0] || '미분류'
-    };
+      sub_category: mc.subs[0] || '미분류'
+    }; // [v2.11] 옮긴 세부는 새 자리로
   }
   const rule = CLASSIFY_RULES.find(r => r.test(String(store || '')));
   const fallback = categories.find(c => c.name === '기타') || categories.find(c => /미분류|기타/.test(c.name)) || categories[0];
   if (rule) {
     const cat = categories.find(c => c.name === rule.cat);
-    if (cat) return {
+    if (cat) return catSubAt(categories, cat.name, rule.sub) || {
       category: cat.name,
-      sub_category: cat.subs.includes(rule.sub) ? rule.sub : cat.subs[0] || '미분류'
-    };
+      sub_category: cat.subs[0] || '미분류'
+    }; // [v2.11]
   }
   return {
     category: fallback?.name || '기타',
@@ -2526,6 +2573,11 @@ const EMBEDDED_SQL_SCRIPT = "-- ================================================
 // ▼▼▼ [버전 히스토리 붙여넣는 공간 시작] (업데이트 시 이 블록을 교체하세요) ▼▼▼
 // =====================================================================
 const VERSION_HISTORY = [{
+  version: 'v2.11',
+  date: '2026-12-05',
+  title: '↪ 세부 분류 옮기기 + 🏦 저축보험',
+  changes: ["[분류] 저축/투자 › 저축보험을 기본 세부 분류로 (기존 가계부에도 연금 뒤에 한 번 넣음 · 지우면 다시 넣지 않음 · 다른 대분류에 이미 저축보험이 있으면 넣지 않음)", "[분류] ⚙️ 카테고리 편집: 세부 분류 옆 ↪ → 다른 대분류로 옮기기. 그 세부 분류의 내역(영수증 품목·휴지통 포함) · 가게 분류 기억 · 📌 고정 지출 · 💳 카드 실적에서 뺀 분류 · 이 폰의 합계 조건을 같이 옮김 — 옮기기 전에 몇 건인지 보여 주고 확인 (두 폰 같이). 옮길 대분류에 같은 이름이 있으면 하나로 합침", "[분류] 옮긴 뒤에도 단어 규칙(보험사 → 보험 등) · 문자 자동 분류 · 저축 납입 · 대출 상환 · 경조사가 예전 자리를 가리키면 새 자리로 (앱을 열 때 예전 자리로 들어온 내역도 옮김) · 📌 고정 지출 자동 찾기도 옮긴 자리에서 그대로", "[🏦 저축] 자유 입금(청약·연금·보험·투자) 분류에 저축보험 · 사진으로 새로 등록할 때 상품 이름에 '보험'이 있으면 저축보험으로 · 📌 고정 지출 자동 찾기에 저축/투자 › 저축보험", "[백업] '없는 것만 더하기'가 옮긴 세부 분류를 예전 대분류에 다시 넣지 않음"]
+}, {
   version: 'v2.10',
   date: '2026-12-04',
   title: '🔧 검토 반영 + 📊 고정·변동 · 🧾 월 마감 · 💳 카드 실적 · 📈 순자산 추이',
@@ -3806,6 +3858,7 @@ function App() {
   const [isMigrating, setIsMigrating] = useState(false);
   const [expenses, setExpenses] = useState([]);
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
+  CAT_MOVED.current = movedIndexOf(categories); // [v2.11] 📌 자동 찾기가 옮긴 세부도 보도록
   const [incomeCategories, setIncomeCategories] = useState(DEFAULT_INCOME_CATEGORIES);
   const [activeTab, setActiveTab] = useState('list');
   // 첫 화면 (이 폰에만 저장). 내역이 아니면 앱을 연 뒤 그 탭으로 옮김
@@ -3956,6 +4009,19 @@ function App() {
   });
   const [condOpen, setCondOpen] = useState(false);
   const [condSubs, setCondSubs] = useState(false);
+  // [v2.11] 다른 폰에서 세부 분류를 옮겼으면 이 폰의 합계 조건('대분류›세부')도 새 자리로
+  useEffect(() => {
+    if (!cond.cats.length) return;
+    const nx = cond.cats.map(k => {
+      const i = k.indexOf('›');
+      if (i < 0) return k;
+      const t = movedTo(categories, k.slice(0, i), k.slice(i + 1));
+      return t ? `${t}›${k.slice(i + 1)}` : k;
+    });
+    if (nx.some((k, i) => k !== cond.cats[i])) setCond({
+      cats: [...new Set(nx)]
+    });
+  }, [categories]); // eslint-disable-line
   const [selectedMonth, setSelectedMonth] = useState(() => getKSTDateTimeString().slice(0, 7));
   // 📅 기간: null이면 위 selectedMonth(한 달 또는 'ALL'), 아니면 { kind: 'year' | 'recent' | 'range', from, to, label }
   const [periodSel, setPeriodSel] = useState(null);
@@ -4116,7 +4182,7 @@ function App() {
     items: fixedItems,
     link: fixedLink,
     today: fixedToday
-  }), [expenses, loans, loanPays, savings, savPays, fixedItems, fixedLink, fixedToday]);
+  }), [expenses, loans, loanPays, savings, savPays, fixedItems, fixedLink, fixedToday, categories]);
   const fixedList = fixedAll.filter(x => !fixedOff.includes(x.base)); // 고정 지출 (뺀 것 빼고)
   const fixedMissing = fixedList.filter(x => x.status === 'missing' && !fixedSkip.includes(x.key));
   const fixedStateOf = x => x.status !== 'paid' && fixedSkip.includes(x.key) ? 'skip' : x.status; // 넘긴 것은 skip
@@ -4250,6 +4316,9 @@ function App() {
   const [catAdder, setCatAdder] = useState(null);
   const [selectedCatId, setSelectedCatId] = useState('c1');
   const [newSubName, setNewSubName] = useState('');
+  const [subMove, setSubMove] = useState(null); // [v2.11] ↪ 옮길 세부 분류 { catId, sub }
+  const [subMoveBusy, setSubMoveBusy] = useState(false);
+  const movedRepairRef = useRef(false); // [v2.11] 불러올 때 옮긴 자리 고치는 중
 
   // 문자 알림 ID(가족 코드 대신 쓰는 무작위 값)와 카드사 발신번호 목록
   const [signalId, setSignalId] = useState('');
@@ -5156,6 +5225,13 @@ function App() {
       try {
         localStorage.setItem(STORAGE_KEY_CATS, JSON.stringify(cats));
       } catch (e) {}
+      // [v2.11] ↪ 옮긴 세부 분류: 예전 자리로 들어온 내역(문자 자동 분류·다른 폰·백업 되돌리기)을 새 자리로
+      if (!movedRepairRef.current && cats.some(c => c && c.moved && typeof c.moved === 'object' && Object.keys(c.moved).length)) {
+        movedRepairRef.current = true;
+        repairMovedRows(allExpenses, cats).catch(() => {}).finally(() => {
+          movedRepairRef.current = false;
+        });
+      }
       setIncomeCategories(Array.isArray(cfgData.income_categories) && cfgData.income_categories.length > 0 ? cfgData.income_categories : DEFAULT_INCOME_CATEGORIES);
       setAllowedSenders(Array.isArray(cfgData.allowed_senders) ? cfgData.allowed_senders : []);
       setBudget(cfgData.budget && typeof cfgData.budget === 'object' && !Array.isArray(cfgData.budget) ? cfgData.budget : {});
@@ -6769,6 +6845,8 @@ function App() {
     ...over
   });
   const loanInterestCat = () => {
+    const at = catSubAt(categories, '주거/고정비', '대출상환') || catSubAt(categories, '주거/고정비', '대출이자'); // [v2.11]
+    if (at) return at;
     const cat = categories.find(c => c.name === '주거/고정비') || categories.find(c => c.name === '기타') || categories[0];
     return {
       category: cat?.name || '기타',
@@ -7273,8 +7351,10 @@ function App() {
     '예금': '예금'
   };
   const savingsCat = a => {
-    const cat = categories.find(c => c.name === '저축/투자') || categories.find(c => c.name === '기타') || categories[0];
     const want = a.kind === '자유' ? a.sub_category || '투자' : SAV_SUB[a.kind];
+    const at = catSubAt(categories, '저축/투자', want); // [v2.11] 세부 분류를 옮겼으면 옮긴 곳
+    if (at) return at;
+    const cat = categories.find(c => c.name === '저축/투자') || categories.find(c => c.name === '기타') || categories[0];
     return {
       category: cat?.name || '기타',
       sub_category: cat?.subs?.includes(want) ? want : cat?.subs?.[0] || '기타'
@@ -8095,7 +8175,7 @@ function App() {
     const draft = {
       ...base
     };
-    if (!target && kind === '자유') draft.sub_category = ['청약', '연금', '투자'].includes(info.kind) ? info.kind : '투자';
+    if (!target && kind === '자유') draft.sub_category = ['청약', '연금'].includes(info.kind) ? info.kind : /보험/.test(String(info.name || '')) ? '저축보험' : '투자'; // [v2.11] 이름에 '보험'(저축보험·변액보험)
     const fill = (k, v) => {
       if (v !== null && v !== undefined && v !== '' && v !== 0) draft[k] = v;
     };
@@ -8544,6 +8624,8 @@ function App() {
   const giftExpCat = type => {
     const cat = categories.find(c => c.name === '경조사/선물') || categories.find(c => c.name === '기타') || categories[0];
     const want = /상$/.test(type) ? '조의금' : /병문안/.test(type) ? '선물' : '축의금';
+    const at = catSubAt(categories, '경조사/선물', want); // [v2.11]
+    if (at) return at;
     return {
       category: cat?.name || '기타',
       sub_category: cat?.subs?.includes(want) ? want : cat?.subs?.[0] || '기타'
@@ -10481,15 +10563,283 @@ function App() {
     if (!newSubName.trim()) return;
     const updated = categories.map(c => {
       if (c.id === selectedCatId && !c.subs.includes(newSubName.trim())) {
+        // [v2.11] 옮겼던 세부를 다시 만들면 예전 '옮김' 표시는 지움 (새로 만든 이 자리가 그대로 쓰임)
+        const moved = c.moved && typeof c.moved === 'object' ? {
+          ...c.moved
+        } : null;
+        if (moved) delete moved[newSubName.trim()];
         return {
           ...c,
-          subs: [...c.subs, newSubName.trim()]
+          subs: [...c.subs, newSubName.trim()],
+          ...(moved ? {
+            moved
+          } : {})
         };
       }
       return c;
     });
     const ok = await saveCategories(updated);
     if (ok) setNewSubName('');
+  };
+
+  // [v2.11] ↪ 세부 분류 옮기기: 미리 셀 것 (이 폰이 아는 것 기준)
+  const subMoveInfo = (A, sub) => {
+    const hit = e => !isIncome(e) && (e.category === A && e.sub_category === sub || Array.isArray(e.items) && e.items.some(it => it && it.category === A && it.sub_category === sub));
+    const hitItem = e => Array.isArray(e.items) && e.items.some(it => it && it.category === A && it.sub_category === sub);
+    const act = expenses.filter(hit);
+    const kA = `${A}›${sub}`;
+    return {
+      n: act.length,
+      items: act.filter(hitItem).length,
+      trash: trash.filter(hit).length,
+      rules: Object.values(storeRules || {}).filter(v => v && !v.skip && v.c === A && v.s === sub).length,
+      fixed: fixedServer ? fixedCfg.items.filter(i => i.cat === A && i.sub === sub).length : 0,
+      goals: cards.filter(c => Array.isArray(c.goal_ex) && (c.goal_ex.includes(kA) || c.goal_ex.includes(A))).length
+    };
+  };
+  // 예전 자리(대분류에 이제 없는 세부)로 적힌 내역·영수증 품목 → 옮긴 자리 (바뀔 것만 { category?, items? })
+  const movedPatchOf = (e, cats) => {
+    if (!e || isIncome(e)) return null;
+    const patch = {};
+    const top = movedTo(cats, e.category, e.sub_category);
+    if (top) patch.category = top;
+    if (Array.isArray(e.items) && e.items.some(it => it && movedTo(cats, it.category, it.sub_category))) {
+      patch.items = e.items.map(it => {
+        const t = it && movedTo(cats, it.category, it.sub_category);
+        return t ? {
+          ...it,
+          category: t
+        } : it;
+      });
+    }
+    return patch.category || patch.items ? patch : null;
+  };
+  // 옮기기 · 불러올 때 같이 씀: 대표 분류만 바뀌는 것은 대분류마다 한꺼번에, 품목이 바뀌는 영수증은 한 건씩
+  const repairMovedRows = async (rows, cats) => {
+    const todo = [];
+    for (const e of rows || []) {
+      const p = movedPatchOf(e, cats);
+      if (p) todo.push({
+        e,
+        p
+      });
+    }
+    if (!todo.length || !supabaseClient || !familyCode) return {
+      n: 0,
+      fail: 0
+    };
+    const done = new Map();
+    let fail = 0;
+    const bulk = new Map();
+    for (const x of todo) if (!x.p.items) {
+      if (!bulk.has(x.p.category)) bulk.set(x.p.category, []);
+      bulk.get(x.p.category).push(x);
+    }
+    for (const [cat, list] of bulk) {
+      for (let i = 0; i < list.length; i += 200) {
+        const part = list.slice(i, i + 200);
+        const {
+          error
+        } = await supabaseClient.from('expenses').update({
+          category: cat,
+          updated_by: MY_DEVICE_ID
+        }).in('id', part.map(x => x.e.id)).eq('family_code', familyCode);
+        if (error) {
+          fail += part.length;
+          appLog('E', 'cat', '옮긴 세부 분류로 내역 고치기 실패', {
+            n: part.length,
+            err: error.message
+          });
+        } else for (const x of part) done.set(x.e.id, x.p);
+      }
+    }
+    for (const x of todo) {
+      if (!x.p.items) continue;
+      const {
+        error
+      } = await supabaseClient.from('expenses').update({
+        ...x.p,
+        updated_by: MY_DEVICE_ID
+      }).eq('id', x.e.id).eq('family_code', familyCode);
+      if (error) {
+        fail++;
+        appLog('E', 'cat', '옮긴 세부 분류로 영수증 품목 고치기 실패', {
+          id: x.e.id,
+          err: error.message
+        });
+      } else done.set(x.e.id, x.p);
+    }
+    if (done.size) {
+      const upd = list => list.map(e => done.has(e.id) ? {
+        ...e,
+        ...done.get(e.id)
+      } : e);
+      setExpenses(upd);
+      setTrash(upd);
+      appLog('I', 'cat', '옮긴 세부 분류 자리로 내역 고침', {
+        n: done.size,
+        fail
+      });
+    }
+    return {
+      n: done.size,
+      fail
+    };
+  };
+  const josaRo = w => {
+    const t = String(w || ''),
+      c = t.charCodeAt(t.length - 1);
+    if (!(c >= 0xAC00 && c <= 0xD7A3)) return '(으)로';
+    const j = (c - 0xAC00) % 28;
+    return j && j !== 8 ? '으로' : '로';
+  };
+  // [v2.11] ↪ 세부 분류를 다른 대분류로: ① 분류 목록(옮긴 대분류에 moved 표시) ② 내역(영수증 품목·휴지통 포함) ③ 가게 분류 기억
+  //   ④ 📌 고정 지출(직접 넣은 것) ⑤ 💳 카드 실적에서 뺀 분류 ⑥ 이 폰의 합계 조건 — 두 폰 같이
+  const moveSubCategory = async (fromId, sub, toName) => {
+    if (subMoveBusy || !ensureConnected()) return;
+    const from = categories.find(c => c.id === fromId),
+      to = categories.find(c => c.name === toName);
+    if (!from || !to || from.id === to.id || !(from.subs || []).includes(sub)) return;
+    if (from.name === '기타' && sub === '미분류') return showToast('⚠️ 기타 › 미분류는 분류를 못 한 내역이 모이는 곳이라 옮길 수 없어요.');
+    if ((from.subs || []).length <= 1) return showToast('⚠️ 대분류에 세부 분류가 하나는 남아야 해요. 다른 세부 분류를 먼저 더해 주세요.');
+    const A = from.name,
+      B = to.name,
+      info = subMoveInfo(A, sub),
+      merge = (to.subs || []).includes(sub);
+    const lines = [info.n && `· 내역 ${info.n}건${info.items ? ` (영수증 품목 분류 ${info.items}건 포함)` : ''}`, info.trash && `· 휴지통 ${info.trash}건`, info.rules && `· 가게 분류 기억 ${info.rules}곳`, info.fixed && `· 📌 고정 지출 ${info.fixed}개`, info.goals && `· 💳 카드 실적에서 뺀 분류 (카드 ${info.goals}장)`].filter(Boolean);
+    const msg = `↪ [${sub}]${josaEul(sub)} [${A}] → [${B}]${josaRo(B)} 옮길까요?` + (merge ? `\n[${B}]에도 [${sub}] 세부 분류가 있어서 하나로 합쳐요.` : '') + (lines.length ? `\n\n같이 옮기는 것\n${lines.join('\n')}` : '\n\n이 세부 분류로 적힌 내역은 아직 없어요.') + `\n\n두 폰 모두 바로 바뀌고, 나중에 예전 자리로 들어오는 것(문자 자동 분류 등)도 [${B}]${josaRo(B)} 옮겨 넣어요.`;
+    if (!window.confirm(msg)) return;
+    setSubMoveBusy(true);
+    try {
+      // ① 분류 목록: 서버의 최신 목록 위에 (다른 폰이 그 사이 더한 세부도 지킴)
+      const r = await casConfig('categories', raw => {
+        const cur = Array.isArray(raw) && raw.length ? raw : categories;
+        const f = cur.find(c => c.name === A),
+          t = cur.find(c => c.name === B);
+        if (!f || !t || !Array.isArray(f.subs) || !f.subs.includes(sub) || f.subs.length <= 1) return null;
+        return cur.map(c => {
+          const moved = c.moved && typeof c.moved === 'object' && !Array.isArray(c.moved) ? {
+            ...c.moved
+          } : null;
+          if (moved && moved[sub] === A) moved[sub] = B; // 예전에 A로 옮겨 왔던 자리도 새 자리로
+          if (c.name === A) return {
+            ...c,
+            subs: c.subs.filter(x => x !== sub),
+            moved: {
+              ...(moved || {}),
+              [sub]: B
+            }
+          };
+          if (c.name === B) {
+            if (moved) delete moved[sub]; // B에서 A로 옮겼다가 되돌리는 것
+            return {
+              ...c,
+              subs: (c.subs || []).includes(sub) ? c.subs : [...(c.subs || []), sub],
+              ...(moved ? {
+                moved
+              } : {})
+            };
+          }
+          return moved ? {
+            ...c,
+            moved
+          } : c;
+        });
+      });
+      if (!r.ok) return showToast(r.stage === 'read' ? '⚠️ 분류 목록을 읽지 못했어요: ' + r.err : '⚠️ 분류 저장 실패: ' + r.err, 6000);
+      const nextCats = Array.isArray(r.value) && r.value.length ? r.value : categories;
+      setCategories(nextCats);
+      try {
+        localStorage.setItem(STORAGE_KEY_CATS, JSON.stringify(nextCats));
+      } catch (e) {}
+      if (movedTo(nextCats, A, sub) !== B) {
+        notifyPartner();
+        return showToast('⚠️ 그 사이 다른 폰에서 분류가 바뀌었어요. 확인한 뒤 다시 해 주세요.', 6000);
+      }
+      // ② 내역 (영수증 품목 · 휴지통 포함)
+      const rec = await repairMovedRows([...expenses, ...trash], nextCats);
+      // ③ 가게 분류 기억 (서버의 최신 값 위에)
+      let rules = 0;
+      const sr = await casConfig('store_rules', raw => {
+        const cur = rekeyStoreRules(raw),
+          next = {};
+        let n = 0;
+        for (const [k, v] of Object.entries(cur)) {
+          if (v && !v.skip && v.c === A && v.s === sub) {
+            next[k] = {
+              ...v,
+              c: B
+            };
+            n++;
+          } else next[k] = v;
+        }
+        rules = n;
+        return n ? next : null;
+      });
+      if (sr.ok) setStoreRules(sr.value);
+      // ④ 📌 고정 지출 (직접 넣은 것)
+      let fixedN = 0;
+      if (fixedServer && fixedCfg.items.some(i => i.cat === A && i.sub === sub)) {
+        fixedN = fixedCfg.items.filter(i => i.cat === A && i.sub === sub).length;
+        await saveFixed(c => ({
+          ...c,
+          items: c.items.map(i => i.cat === A && i.sub === sub ? {
+            ...i,
+            cat: B
+          } : i)
+        }));
+      }
+      // ⑤ 💳 카드 실적에서 뺀 분류: 'A›세부' → 'B›세부' · A를 통째로 뺐던 카드는 옮긴 세부도 계속 뺌
+      const kA = `${A}›${sub}`,
+        kB = `${B}›${sub}`;
+      let goalN = 0;
+      if (cards.some(c => Array.isArray(c.goal_ex) && (c.goal_ex.includes(kA) || c.goal_ex.includes(A)))) {
+        await saveCards(cur => {
+          let ch = 0;
+          const out = cur.map(c => {
+            const ex = Array.isArray(c.goal_ex) ? c.goal_ex : null;
+            if (!ex || !(ex.includes(kA) || ex.includes(A))) return c;
+            let nx = ex.map(k => k === kA ? kB : k);
+            if (ex.includes(A) && !nx.includes(B)) nx.push(kB);
+            nx = [...new Set(nx)];
+            if (nx.length === ex.length && nx.every((k, i) => k === ex[i])) return c;
+            ch++;
+            return {
+              ...c,
+              goal_ex: nx
+            };
+          });
+          goalN = ch;
+          return ch ? out : null;
+        }, {
+          silent: true
+        });
+      }
+      // ⑥ 이 폰의 🧮 합계 조건 (다른 폰은 분류 목록을 받을 때 'A›세부'를 바꿈)
+      if (cond.cats.includes(kA) || cond.cats.includes(A)) {
+        const nx = cond.cats.map(k => k === kA ? kB : k);
+        if (cond.cats.includes(A) && !nx.includes(B)) nx.push(kB);
+        setCond({
+          cats: [...new Set(nx)]
+        });
+      }
+      notifyPartner();
+      setSubMove(null);
+      appLog('I', 'cat', '세부 분류 옮김', {
+        sub,
+        from: A,
+        to: B,
+        merge,
+        n: rec.n,
+        fail: rec.fail,
+        rules,
+        fixed: fixedN,
+        goals: goalN
+      });
+      showToast(`↪ [${sub}] → [${B}] 옮김` + (rec.n ? ` · 내역 ${rec.n}건` : '') + (rules ? ` · 가게 분류 기억 ${rules}곳` : '') + (fixedN ? ` · 📌 ${fixedN}개` : '') + (rec.fail ? `\n⚠️ 내역 ${rec.fail}건은 못 옮겼어요 (앱을 다시 열면 또 옮겨요)` : '') + (!sr.ok ? '\n⚠️ 가게 분류 기억은 못 고쳤어요 (예전 자리로 들어오는 것은 앱이 새 자리로 옮겨요)' : ''), rec.fail || !sr.ok ? 7000 : 4000);
+    } finally {
+      setSubMoveBusy(false);
+    }
   };
   const handleDeleteSubCategory = async (catId, subName) => {
     if (!window.confirm(`[${subName}] 세부 카테고리를 삭제하시겠습니까?`)) return;
@@ -15409,13 +15759,61 @@ function App() {
       className: "bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap"
     }, "+ \uC138\uBD80 \uCD94\uAC00")), /*#__PURE__*/React.createElement("div", {
       className: "flex gap-1.5 flex-wrap pt-2"
-    }, (targetCat?.subs || []).map(sub => /*#__PURE__*/React.createElement("span", {
-      key: sub,
-      className: "flex items-center gap-1.5 bg-slate-800 text-slate-200 text-xs px-2.5 py-1 rounded-md border border-slate-700"
-    }, "\uD83C\uDFF7\uFE0F ", sub, /*#__PURE__*/React.createElement("button", {
-      onClick: () => handleDeleteSubCategory(targetCat.id, sub),
-      className: "text-rose-400 font-bold ml-1"
-    }, "\u2715")))));
+    }, (targetCat?.subs || []).map(sub => {
+      const on = !!subMove && subMove.catId === targetCat.id && subMove.sub === sub;
+      const fixedSub = targetCat.name === '기타' && sub === '미분류';
+      return /*#__PURE__*/React.createElement("span", {
+        key: sub,
+        className: `flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-md border ${on ? 'bg-sky-900/60 border-sky-600 text-sky-100' : 'bg-slate-800 border-slate-700 text-slate-200'}`,
+        "data-sub-chip": sub
+      }, "\uD83C\uDFF7\uFE0F ", sub, !fixedSub && /*#__PURE__*/React.createElement("button", {
+        onClick: () => setSubMove(on ? null : {
+          catId: targetCat.id,
+          sub
+        }),
+        className: "text-sky-300 font-bold ml-1 px-0.5",
+        "aria-label": `${sub} 다른 대분류로 옮기기`,
+        "data-sub-move": sub
+      }, "\u21AA"), /*#__PURE__*/React.createElement("button", {
+        onClick: () => handleDeleteSubCategory(targetCat.id, sub),
+        className: `text-rose-400 font-bold ${fixedSub ? 'ml-1' : ''}`
+      }, "\u2715"));
+    })), subMove && subMove.catId === targetCat?.id && (targetCat.subs || []).includes(subMove.sub) && (() => {
+      // [v2.11] ↪ 옮길 대분류 고르기 (누르면 몇 건인지 확인한 뒤 옮김)
+      const sub = subMove.sub,
+        info = subMoveInfo(targetCat.name, sub);
+      const parts = [info.n && `내역 ${info.n}건${info.items ? ` (영수증 품목 ${info.items}건 포함)` : ''}`, info.trash && `휴지통 ${info.trash}건`, info.rules && `가게 분류 기억 ${info.rules}곳`, info.fixed && `📌 고정 지출 ${info.fixed}개`, info.goals && `💳 카드 실적 제외 ${info.goals}장`].filter(Boolean);
+      const last = (targetCat.subs || []).length <= 1;
+      return /*#__PURE__*/React.createElement("div", {
+        className: "bg-slate-900 border border-sky-800/70 rounded-lg p-2.5 space-y-2",
+        "data-sub-move-panel": true
+      }, /*#__PURE__*/React.createElement("p", {
+        className: "text-xs font-bold text-sky-200"
+      }, "\u21AA [", sub, "] \uC62E\uAE38 \uB300\uBD84\uB958"), /*#__PURE__*/React.createElement("p", {
+        className: "text-[0.625rem] text-slate-400 leading-relaxed",
+        "data-sub-move-info": true
+      }, parts.length ? `${parts.join(' · ')}도 같이 옮겨요.` : '이 세부 분류로 적힌 내역은 아직 없어요.'), last ? /*#__PURE__*/React.createElement("p", {
+        className: "text-[0.625rem] text-amber-200"
+      }, "\uB300\uBD84\uB958\uC5D0 \uC138\uBD80 \uBD84\uB958\uAC00 \uD558\uB098\uB294 \uB0A8\uC544\uC57C \uD574\uC694. \uB2E4\uB978 \uC138\uBD80 \uBD84\uB958\uB97C \uBA3C\uC800 \uB354\uD574 \uC8FC\uC138\uC694.") : /*#__PURE__*/React.createElement("div", {
+        className: "flex gap-1.5 flex-wrap"
+      }, categories.filter(c => c.id !== targetCat.id).map(c => /*#__PURE__*/React.createElement("button", {
+        key: c.id,
+        disabled: subMoveBusy,
+        onClick: () => moveSubCategory(targetCat.id, sub, c.name),
+        className: "px-2.5 py-1 rounded-md text-xs bg-slate-800 border border-slate-600 text-slate-100 disabled:opacity-50",
+        "data-sub-move-to": c.name
+      }, c.name, (c.subs || []).includes(sub) ? ' · 합치기' : ''))), /*#__PURE__*/React.createElement("div", {
+        className: "flex items-center justify-between gap-2"
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "text-[0.625rem] text-sky-200"
+      }, subMoveBusy ? '⏳ 옮기는 중…' : ''), /*#__PURE__*/React.createElement("button", {
+        onClick: () => setSubMove(null),
+        disabled: subMoveBusy,
+        className: "text-[0.625rem] text-slate-400 underline"
+      }, "\uB2EB\uAE30")));
+    })(), /*#__PURE__*/React.createElement("p", {
+      className: "text-[0.625rem] text-slate-500"
+    }, "\u21AA \uB204\uB974\uBA74 \uADF8 \uC138\uBD80 \uBD84\uB958\uB97C \uB0B4\uC5ED\uACFC \uD568\uAED8 \uB2E4\uB978 \uB300\uBD84\uB958\uB85C \uC62E\uACA8\uC694."));
   })()), activeTab === 'cats' && (() => {
     // 💾 백업 · 복원 [v1.93]
     const lastAt = lastBackup ? Date.parse(String(lastBackup.at).replace(' ', 'T') + ':00+09:00') : NaN;
@@ -19850,7 +20248,11 @@ function App() {
         className: inp
       })), !R.targetId && /*#__PURE__*/React.createElement("div", {
         className: "flex gap-1"
-      }, [['적금', '적금'], ['예금', '예금'], ['자유', '청약·연금·투자']].map(([k, label]) => /*#__PURE__*/React.createElement("button", {
+      }, [['적금', '적금'], ['예금', '예금'], ['자유', /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+        className: "whitespace-nowrap"
+      }, "\uCCAD\uC57D\xB7\uC5F0\uAE08\xB7"), /*#__PURE__*/React.createElement("span", {
+        className: "whitespace-nowrap"
+      }, "\uBCF4\uD5D8\xB7\uD22C\uC790"))]].map(([k, label]) => /*#__PURE__*/React.createElement("button", {
         key: k,
         onClick: () => set({
           kind: k,
@@ -20112,7 +20514,11 @@ function App() {
         className: "text-[0.6875rem] text-sky-200"
       }, "\uC9C4\uD589 \uC911\uC778 \uC800\uCD95\uC774 \uC5C6\uC5B4 \uBA3C\uC800 \uB4F1\uB85D\uD569\uB2C8\uB2E4."), /*#__PURE__*/React.createElement("div", {
         className: "flex gap-1"
-      }, [['적금', '적금 (매달)'], ['예금', '예금 (목돈)'], ['자유', '청약·연금·투자']].map(([k, label]) => /*#__PURE__*/React.createElement("button", {
+      }, [['적금', '적금 (매달)'], ['예금', '예금 (목돈)'], ['자유', /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+        className: "whitespace-nowrap"
+      }, "\uCCAD\uC57D\xB7\uC5F0\uAE08\xB7"), /*#__PURE__*/React.createElement("span", {
+        className: "whitespace-nowrap"
+      }, "\uBCF4\uD5D8\xB7\uD22C\uC790"))]].map(([k, label]) => /*#__PURE__*/React.createElement("button", {
         key: k,
         disabled: !!d.id,
         onClick: () => setSavEdit({
@@ -20161,7 +20567,7 @@ function App() {
           sub_category: e.target.value
         }),
         className: inp
-      }, ['청약', '연금', '투자', '적금', '예금'].map(x => /*#__PURE__*/React.createElement("option", {
+      }, ['청약', '연금', '저축보험', '투자', '적금', '예금'].map(x => /*#__PURE__*/React.createElement("option", {
         key: x,
         value: x
       }, x)))), field(d.kind === '자유' ? '시작일 (선택)' : '가입일', /*#__PURE__*/React.createElement("input", {
