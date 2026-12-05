@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>밑빠진독 v2.11</title>
+  <title>밑빠진독 v2.12</title>
   <!-- PWA: 홈 화면에 추가하면 앱처럼 실행 -->
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#0f172a" />
@@ -36,10 +36,59 @@
     /* [v2.07] 팝업(.fixed) 안의 목록만 끝에 닿은 스크롤을 막음. 화면 안의 목록(가게 분류·동작 기록)은 끝에 닿으면 화면이 이어서 스크롤
        (예전에는 모든 목록에서 막아, 목록 위에서 손가락으로 밀면 화면이 움직이지 않는 곳이 생겼음) */
     .fixed .overflow-y-auto { overscroll-behavior: contain; }
+    /* [v2.12] 👓 큰 글씨 (⚙️ 설정 › 🔠 화면 크기, 폰마다) — 노안용: 글자만 크게(작은 글자일수록 더) · 흐린 글자 밝게 · 긴 설명은 첫 줄만
+       여백·칸 크기는 그대로 (🔠 앱 전체 크기와 같이 쓰면 둘 다 적용) */
+    html.big body { font-weight: 500; word-break: keep-all; overflow-wrap: anywhere; }
+    html.big .text-\[0\.5rem\], html.big .text-\[0\.5625rem\] { font-size: 0.8125rem; }
+    html.big .text-\[0\.625rem\] { font-size: 0.875rem; }
+    html.big .text-\[0\.6875rem\] { font-size: 0.9375rem; }
+    html.big .text-xs { font-size: 1rem; }
+    html.big .text-sm { font-size: 1.0625rem; }
+    html.big .text-base { font-size: 1.125rem; }
+    html.big .text-lg { font-size: 1.25rem; }
+    html.big .text-xl { font-size: 1.375rem; }
+    html.big :is(.text-\[0\.5rem\], .text-\[0\.5625rem\], .text-\[0\.625rem\], .text-\[0\.6875rem\], .text-xs, .text-sm, .text-base, .text-lg, .text-xl):not([class*="leading-"]) { line-height: 1.45; }
+    html.big .text-slate-500 { color: #94a3b8; }
+    html.big .text-slate-400 { color: #cbd5e1; }
+    html.big .text-slate-300 { color: #e2e8f0; }
+    html.big ::placeholder { color: #94a3b8; opacity: 1; }
+    html.big .border-slate-800 { border-color: #334155; }
+    html.big .border-slate-700 { border-color: #475569; }
+    html.big .bg-emerald-600 { background-color: #047857; }
+    html.big .bg-sky-600 { background-color: #0369a1; }
+    html.big .bg-teal-600 { background-color: #0f766e; }
+    html.big .bg-amber-600 { background-color: #b45309; }
+    html.big .bg-orange-600 { background-color: #c2410c; }
+    html.big .bg-green-600 { background-color: #15803d; }
+    html.big .bg-cyan-600 { background-color: #0e7490; }
+    /* …로 잘리던 한 줄은 두 줄까지 */
+    html.big .truncate:not(.flex):not(.inline-flex):not(.grid) { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    /* 긴 회색 설명(.hint)은 첫 줄만 — 누르면 펼치고 다시 누르면 접음 (버튼·체크 칸 안의 설명은 그대로) */
+    html.big .hint:not([data-open]) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+    html.big .hint { cursor: pointer; }
+    html.big :is(button, label, a, summary) .hint { display: block; -webkit-line-clamp: none; overflow: visible; cursor: inherit; }
+    html:not(.big) .big-only { display: none !important; }
+    html.big .big-hide { display: none !important; }
+    html.big .big-block { display: block; margin-left: 0 !important; }
+    /* 두 칸짜리 줄(왼쪽 이름 · 오른쪽 값·안내): 넘치면 오른쪽 것을 다음 줄 오른쪽으로 (제목·이름이 두 줄로 쪼개지지 않게) */
+    html.big .flex.justify-between:has(> :nth-child(2):last-child) { flex-wrap: wrap; }
+    html.big .flex.justify-between > :nth-child(2):last-child { margin-left: auto; }
+    /* 숫자 칸 세 개(자산·대출·순자산 등)는 한 줄씩: 이름 왼쪽 · 숫자 오른쪽 (숫자가 두 줄로 끊기지 않게) */
+    html.big .big-rows { grid-template-columns: 1fr !important; gap: 0.375rem !important; }
+    html.big .big-rows > * { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; text-align: left; }
   </style>
   <!-- 화면 크기 설정(⚙️ 설정 탭)을 화면이 그려지기 전에 적용 (폰마다 따로 저장) -->
   <script id="ui-size">
-    try { const v = JSON.parse(localStorage.getItem('UI_SIZE') || '{}'); if (Number(v.app) > 0) document.documentElement.style.fontSize = (Number(v.app) * 100) + '%'; } catch (e) {}
+    try {
+      const v = JSON.parse(localStorage.getItem('UI_SIZE') || '{}');
+      if (Number(v.app) > 0) document.documentElement.style.fontSize = (Number(v.app) * 100) + '%';
+      // [v2.12] 👓 큰 글씨: 글자·색 + 두 손가락 확대
+      if (v.big === true) {
+        document.documentElement.classList.add('big');
+        const vm = document.querySelector('meta[name="viewport"]');
+        if (vm) vm.setAttribute('content', 'width=device-width, initial-scale=1.0, viewport-fit=cover');
+      }
+    } catch (e) {}
   </script>
 </head>
 <body class="bg-slate-950 text-slate-100 select-none">
@@ -62,7 +111,7 @@ const START_TABS = [['list', '📋 내역'], ['stats', '📊 통계'], ['input',
 
 const SUPABASE_URL = 'https://lkmhimcvtevmpnzoccax.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dLOvYlQtvmUEzVpU89jxmw_RT62v5NL';
-const APP_VERSION = 'v2.11';
+const APP_VERSION = 'v2.12';
 // 🐸 앱 아이콘 (밑 빠진 독을 막는 두꺼비, v1.75 그림) — 내려받은 html 파일에서도 보이게 그림을 코드에 넣어 둠
 const APP_ICON_URI = `data:image/svg+xml;charset=utf-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"%3E%3Cdefs%3E%3ClinearGradient id="bg" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23312e81"/%3E%3Cstop offset="1" stop-color="%235b21b6"/%3E%3C/linearGradient%3E%3ClinearGradient id="jar" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="%23b8693a"/%3E%3Cstop offset="1" stop-color="%237a3b1c"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="512" height="512" rx="112" fill="url(%23bg)"/%3E%3Cg transform="translate(256 262) scale(0.86) translate(-256 -262)"%3E%3Cg%3E%3Ccircle cx="256" cy="74" r="38" fill="%23fbbf24"/%3E%3Ccircle cx="256" cy="74" r="30" fill="none" stroke="%23f59e0b" stroke-width="5"/%3E%3Ctext x="256" y="90" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="44" fill="%2392400e"%3E%E2%82%A9%3C/text%3E%3C/g%3E%3Cpath d="M 198 138 C 146 156, 110 196, 112 254 C 114 322, 156 378, 194 404 L 318 404 C 356 378, 398 322, 400 254 C 402 196, 366 156, 314 138 Z" fill="url(%23jar)"/%3E%3Cpath d="M 150 214 C 176 202, 196 226, 222 214 C 248 202, 264 226, 290 214 C 316 202, 336 226, 362 214" fill="none" stroke="%23e9c49a" stroke-width="7" stroke-linecap="round" opacity="0.85"/%3E%3Cpath d="M 150 196 C 140 240, 146 300, 178 352" fill="none" stroke="%23f3d3ad" stroke-width="12" stroke-linecap="round" opacity="0.35"/%3E%3Crect x="178" y="112" width="156" height="34" rx="16" fill="%236b3518"/%3E%3Cellipse cx="256" cy="118" rx="64" ry="9" fill="%232a1408"/%3E%3Cg%3E%3Cellipse cx="180" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="332" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="256" cy="414" rx="100" ry="56" fill="%2365a30d"/%3E%3Cellipse cx="256" cy="430" rx="64" ry="28" fill="%23d9f99d" opacity="0.6"/%3E%3Ccircle cx="208" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="304" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="208" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="304" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="212" cy="366" r="9" fill="%230f172a"/%3E%3Ccircle cx="300" cy="366" r="9" fill="%230f172a"/%3E%3Cpath d="M 214 410 Q 256 444 298 410" fill="none" stroke="%231a2e05" stroke-width="7" stroke-linecap="round"/%3E%3Ccircle cx="196" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="316" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="236" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="280" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="176" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="336" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="170" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="342" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="256" cy="376" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="190" cy="342" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="322" cy="342" r="5" fill="%234d7c0f"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E `;
 // ★ 이 앱이 필요로 하는 DB 스키마 버전 (Supabase의 schema_meta.schema_version과 비교)
@@ -2573,6 +2622,11 @@ const EMBEDDED_SQL_SCRIPT = "-- ================================================
 // ▼▼▼ [버전 히스토리 붙여넣는 공간 시작] (업데이트 시 이 블록을 교체하세요) ▼▼▼
 // =====================================================================
 const VERSION_HISTORY = [{
+  version: 'v2.12',
+  date: '2026-12-05',
+  title: '👓 큰 글씨 (노안용)',
+  changes: ["[화면] ⚙️ 설정 › 🔠 화면 크기에 👓 큰 글씨 (폰마다): 글자만 크게 — 작은 글자일수록 더 (10→14 · 11→15 · 12→16 · 14→17 · 16→18px), 여백·칸 크기는 그대로라 화면이 덜 길어짐 · 줄 간격 넓게 · 한 단계 굵게 · 어절 단위로 줄바꿈", "[화면] 큰 글씨: 흐린 회색 글자를 한 단계 밝게 (대비 3.8:1 → 7:1) · 입력칸·카드 테두리 밝게 · 흰 글씨 버튼 색 진하게 · 아래 탭 글자도 크게 · 📈 순자산 그래프 글자도 크게", "[화면] 큰 글씨: 긴 회색 설명은 첫 줄만 (누르면 펼치고 다시 누르면 접음) · …로 잘리던 줄은 두 줄까지 · 두 손가락으로 확대 가능", "[내역] 큰 글씨: 덜 중요한 줄 숨김 — ＋ 메모(✏️ 수정에서 넣기) · 세액 0원 · 개인 지출(경비전환) 버튼(✏️ 수정의 💼 업무 경비로) · 요약의 '전체 n건' · 맨 위 연결 시각", "[내역] ✏️ 수정에 💼 업무 경비 칸 (큰 글씨가 아니어도)", "[화면] 좁은 폰(360px)에서 큰 글씨일 때 잘리거나 넘치는 곳 손봄"]
+}, {
   version: 'v2.11',
   date: '2026-12-05',
   title: '↪ 세부 분류 옮기기 + 🏦 저축보험',
@@ -3512,7 +3566,7 @@ function PhotoEditor({
   }, it.err ? '⚠️' : '…'), it.rot || isCut(it.crop) ? /*#__PURE__*/React.createElement("span", {
     className: "absolute bottom-0 right-0 bg-indigo-600 text-white text-[0.5rem] px-0.5 rounded-tl"
   }, "\u2702\uFE0F") : null))), /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.625rem] text-slate-500"
+    className: "text-[0.625rem] text-slate-500 hint"
   }, "\uD770 \uD14C\uB450\uB9AC\uC758 \uBAA8\uC11C\uB9AC\xB7\uAC00\uC7A5\uC790\uB9AC\uB97C \uB04C\uC5B4 \uB0A8\uAE38 \uBD80\uBD84\uC744 \uC815\uD558\uC138\uC694 (\uAC00\uC6B4\uB370\uB97C \uB04C\uBA74 \uC62E\uACA8\uC9D0). \uC6D0\uBCF8 \uC0AC\uC9C4\uC740 \uADF8\uB300\uB85C\uC774\uACE0, \uC77D\uC744 \uB54C\uB9CC \uB3CC\uB9AC\uACE0 \uC798\uB77C\uC11C \uBCF4\uB0B4\uC694."), err && /*#__PURE__*/React.createElement("p", {
     className: "text-rose-300"
   }, "\u26A0\uFE0F ", err), /*#__PURE__*/React.createElement("div", {
@@ -3738,7 +3792,7 @@ class AppErrorBoundary extends React.Component {
     }, "\uD83D\uDE35"), /*#__PURE__*/React.createElement("h2", {
       className: "font-bold text-white"
     }, "\uD654\uBA74\uC744 \uADF8\uB9AC\uB2E4 \uC624\uB958\uAC00 \uB0AC\uC5B4\uC694"), /*#__PURE__*/React.createElement("p", {
-      className: "text-xs text-slate-400 leading-relaxed"
+      className: "text-xs text-slate-400 leading-relaxed hint"
     }, "\uAC00\uACC4\uBD80 \uB0B4\uC5ED\uC740 \uC11C\uBC84\uC5D0 \uADF8\uB300\uB85C \uC788\uC5B4\uC694. [\uD83D\uDD04 \uB2E4\uC2DC \uC5F4\uAE30]\uB97C \uB20C\uB7EC \uBCF4\uACE0, \uACC4\uC18D \uC774\uB7EC\uBA74 [\uD83D\uDCCB \uAE30\uB85D \uBCF5\uC0AC]\uD574\uC11C \uBCF4\uB0B4 \uC8FC\uC138\uC694."), /*#__PURE__*/React.createElement("p", {
       className: "text-[0.6875rem] text-rose-300 break-all"
     }, logMask(String(this.state.err && this.state.err.message || this.state.err)).slice(0, 160)), /*#__PURE__*/React.createElement("div", {
@@ -3802,7 +3856,7 @@ function AppLogPanel({
   }, all.length, "\uC904", nWarn ? ` · 경고·오류 ${nWarn}` : '')), /*#__PURE__*/React.createElement("span", {
     className: "text-slate-400 whitespace-nowrap"
   }, open ? '접기 ▲' : '펼치기 ▼')), /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.6875rem] text-slate-400 leading-relaxed"
+    className: "text-[0.6875rem] text-slate-400 leading-relaxed hint"
   }, "\uC774 \uD3F0\uC5D0\uB9CC \uC800\uC7A5\uB3FC\uC694 (\uC11C\uBC84\uB85C \uBCF4\uB0B4\uC9C0 \uC54A\uC74C, \uCD5C\uADFC ", APP_LOG_MAX, "\uC904). \uC774\uC0C1\uD55C \uC77C\uC774 \uC0DD\uAE30\uBA74 [\uD83D\uDCCB \uBCF5\uC0AC]\uD574\uC11C \uBCF4\uB0B4 \uC8FC\uC138\uC694 (\uACBD\uACE0\xB7\uC624\uB958\uB97C \uACE0\uB974\uACE0 \uBCF5\uC0AC\uD558\uBA74 \uADF8\uAC83\uB9CC). \uAE34 \uC22B\uC790(\uCE74\uB4DC\xB7\uACC4\uC88C\uBC88\uD638)\uB294 \uB05D 4\uC790\uB9AC\uB9CC \uB0A8\uAE30\uACE0, \uBCF4\uC548 \uCF54\uB4DC\xB7\uC0AC\uC9C4\xB7\uBB38\uC790 \uC6D0\uBB38\uC740 \uB0A8\uAE30\uC9C0 \uC54A\uC544\uC694."), open && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     className: "flex gap-1.5 items-center flex-wrap"
   }, /*#__PURE__*/React.createElement("button", {
@@ -3916,18 +3970,26 @@ function App() {
       const v = JSON.parse(localStorage.getItem('UI_SIZE') || '{}');
       return {
         app: Number(v.app) || 1,
-        nav: Number(v.nav) || 1
+        nav: Number(v.nav) || 1,
+        big: v.big === true
       };
     } catch (e) {
       return {
         app: 1,
-        nav: 1
+        nav: 1,
+        big: false
       };
     }
   });
   const uiSizeLoadedRef = useRef(false);
   useEffect(() => {
     document.documentElement.style.fontSize = `${uiSize.app * 100}%`;
+    // [v2.12] 👓 큰 글씨: html.big (글자·색·접기) + 두 손가락 확대 (끄면 다시 막음)
+    document.documentElement.classList.toggle('big', !!uiSize.big);
+    try {
+      const vm = document.querySelector('meta[name="viewport"]');
+      if (vm) vm.setAttribute('content', uiSize.big ? 'width=device-width, initial-scale=1.0, viewport-fit=cover' : 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover');
+    } catch (e) {}
     // 켤 때 읽은 값은 다시 쓰지 않음 (사용자가 바꿀 때만 저장 → 읽기가 잠깐 실패해도 저장된 값을 덮지 않음)
     if (!uiSizeLoadedRef.current) {
       uiSizeLoadedRef.current = true;
@@ -3937,6 +3999,24 @@ function App() {
       localStorage.setItem('UI_SIZE', JSON.stringify(uiSize));
     } catch (e) {}
   }, [uiSize]);
+  // [v2.12] 👓 큰 글씨: 첫 줄만 보이는 설명(.hint)을 누르면 펼치고, 다시 누르면 접음 (설명 안의 버튼·링크는 그대로 눌림)
+  useEffect(() => {
+    const onTap = e => {
+      if (!document.documentElement.classList.contains('big')) return;
+      const t = e.target,
+        h = t && t.closest ? t.closest('.hint') : null;
+      if (!h || h.closest('button, a, label, summary')) return;
+      const inner = t.closest('button, a, input, select, textarea, label');
+      if (inner && h.contains(inner)) return;
+      const open = h.hasAttribute('data-open');
+      if (!open && h.scrollHeight <= h.clientHeight + 2) return; // 한 줄에 다 들어가면 그대로
+      if (open) h.removeAttribute('data-open');else h.setAttribute('data-open', '');
+      e.stopPropagation();
+      e.preventDefault();
+    };
+    document.addEventListener('click', onTap, true);
+    return () => document.removeEventListener('click', onTap, true);
+  }, []);
   // 👪 구성원 (가족 설정에 저장, 두 폰이 같이 씀)
   const [members, setMembers] = useState(DEFAULT_MEMBERS);
   const memberKeys = members.map(m => m.key);
@@ -4766,7 +4846,7 @@ function App() {
   // MacroDroid 헤더 x-payer 값: 남편 m1 · 아내 m2 · 새 구성원 m3 … (husband·wife도 계속 됨)
   const payerHeader = k => k === '남편' ? 'm1' : k === '아내' ? 'm2' : k;
   // 🐞 동작 기록을 복사할 때 맨 위에 붙이는 요약 (보안 코드는 넣지 않음)
-  const logHeader = () => [`[밑빠진독 ${APP_VERSION} 동작 기록] ${getKSTDateTimeString()} 복사`, `기기 ${MY_DEVICE_ID} · ${uaSummary()} · 화면 ${window.innerWidth}x${window.innerHeight}@${window.devicePixelRatio || 1} · 글자 ${uiSize.app}배`, `사용자 ${mName(currentUser)}(${currentUser}) · 연결 ${syncStatus}${lastSyncTime ? ` (${lastSyncTime})` : ''} · 인터넷 ${navigator.onLine ? '켜짐' : '꺼짐'} · DB 스키마 ${dbSchemaVersion ?? '?'}`, `내역 ${expenses.length} · 휴지통 ${trash.length} · 카드 ${cards.length} · 분류 ${categories.length} · 기억한 가게 ${Object.keys(storeRules).length} · 구성원 ${members.length}`].join('\n');
+  const logHeader = () => [`[밑빠진독 ${APP_VERSION} 동작 기록] ${getKSTDateTimeString()} 복사`, `기기 ${MY_DEVICE_ID} · ${uaSummary()} · 화면 ${window.innerWidth}x${window.innerHeight}@${window.devicePixelRatio || 1} · 글자 ${uiSize.app}배${uiSize.big ? ' · 큰 글씨' : ''}`, `사용자 ${mName(currentUser)}(${currentUser}) · 연결 ${syncStatus}${lastSyncTime ? ` (${lastSyncTime})` : ''} · 인터넷 ${navigator.onLine ? '켜짐' : '꺼짐'} · DB 스키마 ${dbSchemaVersion ?? '?'}`, `내역 ${expenses.length} · 휴지통 ${trash.length} · 카드 ${cards.length} · 분류 ${categories.length} · 기억한 가게 ${Object.keys(storeRules).length} · 구성원 ${members.length}`].join('\n');
   const copyToClipboard = (text, label) => {
     const fallbackCopy = str => {
       try {
@@ -9752,6 +9832,10 @@ function App() {
       memo: editForm.memo.trim(),
       payer: editForm.payer,
       ...payFieldsOf(editForm.pay),
+      ...(orig && !isIncome(orig) && typeof editForm.is_business === 'boolean' && editForm.is_business !== !!orig.is_business ? {
+        is_business: editForm.is_business
+      } : {}),
+      // [v2.12]
       ...itemsPatch
     });
     if (ok) {
@@ -10534,7 +10618,7 @@ function App() {
       onClick: () => setCatAdder(null),
       className: "px-3 py-1.5 bg-slate-800 text-slate-300 rounded-lg"
     }, "\uCDE8\uC18C")), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500"
+      className: "text-[0.625rem] text-slate-500 hint"
     }, "\uCD94\uAC00\uD55C \uBD84\uB958\uB294 \uB450 \uC0AC\uB78C \uBAA8\uB450\uC5D0\uAC8C \uBC14\uB85C \uBCF4\uC774\uACE0, \uB2E4\uC74C \uC601\uC218\uC99D\uBD80\uD130 AI\uB3C4 \uC774 \uBD84\uB958\uB97C \uACE0\uB97C \uC218 \uC788\uC5B4\uC694."));
   };
   const handleAddCategory = async () => {
@@ -13901,7 +13985,11 @@ function App() {
   const budgetJsx = budgetView && (budgetView.none ? /*#__PURE__*/React.createElement("button", {
     onClick: () => setBudgetEdit(budgetDraft()),
     className: "w-full text-left text-[0.6875rem] text-slate-400 bg-slate-950/60 border border-dashed border-slate-700 rounded-lg px-2.5 py-1.5"
-  }, "\uD83C\uDFAF \uC6D4 \uC608\uC0B0\uC744 \uC815\uD558\uBA74 \uC774\uBC88 \uB2EC \uC5BC\uB9C8\uB098 \uC37C\uB294\uC9C0 \uB9C9\uB300\uB85C \uBCF4\uC5EC\uB4DC\uB824\uC694 \u203A") : budgetView.share ? /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "big-hide"
+  }, "\uD83C\uDFAF \uC6D4 \uC608\uC0B0\uC744 \uC815\uD558\uBA74 \uC774\uBC88 \uB2EC \uC5BC\uB9C8\uB098 \uC37C\uB294\uC9C0 \uB9C9\uB300\uB85C \uBCF4\uC5EC\uB4DC\uB824\uC694 \u203A"), /*#__PURE__*/React.createElement("span", {
+    className: "big-only"
+  }, "\uD83C\uDFAF \uC6D4 \uC608\uC0B0 \uC815\uD558\uAE30 \u203A")) : budgetView.share ? /*#__PURE__*/React.createElement("button", {
     onClick: () => setBudgetEdit(budgetDraft()),
     className: "w-full text-left text-[0.6875rem] text-slate-300 bg-slate-950/60 border border-slate-700 rounded-lg px-2.5 py-1.5"
   }, "\uD83C\uDFAF ", mName(filterUser), " \uC9C0\uCD9C\uC740 \uD569\uC0B0 \uC608\uC0B0 ", budgetView.total.toLocaleString(), "\uC6D0\uC758 ", /*#__PURE__*/React.createElement("b", {
@@ -13980,7 +14068,7 @@ function App() {
   }, "\uBC11\uBE60\uC9C4\uB3C5 \uBCF4\uC548 \uC7A0\uAE08 (", APP_VERSION, ")"), /*#__PURE__*/React.createElement("p", {
     className: "text-[0.6875rem] text-emerald-300 -mt-2"
   }, "\uC5B4\uB514\uB85C \uC0C8\uB294\uC9C0 \uB9C9\uC544\uBCF4\uC790 \xB7 \uD568\uAED8 \uC4F0\uB294 \uAC00\uACC4\uBD80"), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs text-slate-400 leading-relaxed"
+    className: "text-xs text-slate-400 leading-relaxed hint"
   }, "\uD568\uAED8 \uC4F0\uB294 ", /*#__PURE__*/React.createElement("b", null, "\uBCF4\uC548 \uCF54\uB4DC(", MIN_CODE_LENGTH, "\uC790 \uC774\uC0C1)"), "\uB97C \uC785\uB825\uD558\uC138\uC694. \uCC98\uC74C\uC774\uBA74 \uC544\uB798 \uBC84\uD2BC\uC73C\uB85C \uCF54\uB4DC\uB97C \uB9CC\uB4E4\uACE0, \uD568\uAED8 \uC4F8 \uC0AC\uB78C\uC758 \uD3F0\uC5D0\uB3C4 \uAC19\uC740 \uCF54\uB4DC\uB97C \uC785\uB825\uD558\uBA74 \uB429\uB2C8\uB2E4."), /*#__PURE__*/React.createElement("div", {
     className: "space-y-2"
   }, /*#__PURE__*/React.createElement("input", {
@@ -14067,7 +14155,9 @@ function App() {
     className: "truncate"
   }, syncStatus === 'connected' && /*#__PURE__*/React.createElement("span", {
     className: "text-emerald-400 font-bold whitespace-nowrap"
-  }, "\uD83D\uDEE1\uFE0F \uC5F0\uACB0\uB428 ", lastSyncTime && `(${lastSyncTime})`), syncStatus === 'connecting' && /*#__PURE__*/React.createElement("span", {
+  }, "\uD83D\uDEE1\uFE0F \uC5F0\uACB0\uB428 ", lastSyncTime && /*#__PURE__*/React.createElement("span", {
+    className: "big-hide"
+  }, "(", lastSyncTime, ")")), syncStatus === 'connecting' && /*#__PURE__*/React.createElement("span", {
     className: "text-amber-400 font-bold"
   }, "\u23F3 \uB3D9\uAE30\uD654 \uD655\uC778 \uC911..."), syncStatus === 'table_missing' && /*#__PURE__*/React.createElement("span", {
     className: "text-rose-400 font-bold"
@@ -14141,10 +14231,12 @@ function App() {
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-emerald-300 font-bold"
   }, "\uD83D\uDCB0 \uC218\uC785 +", incomeTotal.toLocaleString(), "\uC6D0"), /*#__PURE__*/React.createElement("span", {
-    className: `ml-2 font-bold ${incomeTotal - totalAmount >= 0 ? 'text-sky-300' : 'text-rose-300'}`
+    className: `ml-2 big-block font-bold ${incomeTotal - totalAmount >= 0 ? 'text-sky-300' : 'text-rose-300'}`
   }, "\uB0A8\uC740 \uB3C8 ", (incomeTotal - totalAmount).toLocaleString(), "\uC6D0"))), /*#__PURE__*/React.createElement("span", {
     className: "text-[0.6875rem] text-indigo-300 bg-indigo-950/80 px-2.5 py-1 rounded-lg border border-indigo-700/50"
-  }, "\uCD1D ", monthFiltered.length, "\uAC74 (\uC804\uCCB4 ", expenses.length, "\uAC74)")), /*#__PURE__*/React.createElement("div", {
+  }, "\uCD1D ", monthFiltered.length, "\uAC74", /*#__PURE__*/React.createElement("span", {
+    className: "big-hide"
+  }, " (\uC804\uCCB4 ", expenses.length, "\uAC74)"))), /*#__PURE__*/React.createElement("div", {
     className: "-mt-1"
   }, avgJsx), budgetJsx), /*#__PURE__*/React.createElement("div", {
     className: `grid ${members.length <= 2 ? 'grid-cols-4' : members.length <= 4 ? 'grid-cols-3' : 'grid-cols-4'} gap-1.5 ${activeTab === 'stats' ? '' : 'pt-2 border-t border-slate-700/60'} text-xs`
@@ -14193,7 +14285,7 @@ function App() {
     }, /*#__PURE__*/React.createElement("div", {
       className: "space-y-1.5"
     }, /*#__PURE__*/React.createElement("div", {
-      className: "flex items-center gap-2"
+      className: "flex items-center gap-2 flex-wrap"
     }, /*#__PURE__*/React.createElement("b", {
       className: "text-slate-200"
     }, "\uBD84\uB958"), /*#__PURE__*/React.createElement("button", {
@@ -14207,7 +14299,7 @@ function App() {
     }, chip(cond.cats.includes(c.name), c.name, () => toggle('cats', cond.cats, c.name), c.name), !cond.cats.includes(c.name) && (c.subs || []).map(sb => chip(cond.cats.includes(`${c.name}›${sb}`), sb, () => toggle('cats', cond.cats, `${c.name}›${sb}`), sb, true))))), /*#__PURE__*/React.createElement("div", {
       className: "space-y-1.5"
     }, /*#__PURE__*/React.createElement("div", {
-      className: "flex items-center gap-2"
+      className: "flex items-center gap-2 flex-wrap"
     }, /*#__PURE__*/React.createElement("b", {
       className: "text-slate-200"
     }, "\uACB0\uC81C\uC218\uB2E8"), modeBtns('payMode')), /*#__PURE__*/React.createElement("div", {
@@ -14215,7 +14307,7 @@ function App() {
     }, payList.map(([k, l]) => chip(cond.pays.includes(k), l, () => toggle('pays', cond.pays, k), k)))), /*#__PURE__*/React.createElement("div", {
       className: "flex justify-between items-center gap-2"
     }, /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500 leading-snug"
+      className: "text-[0.625rem] text-slate-500 leading-snug hint"
     }, "\uC9C0\uCD9C \uD569\uACC4\xB7\uBAA9\uB85D\xB7\uD1B5\uACC4\uC5D0 \uC801\uC6A9 (\uC218\uC785\uC740 \uADF8\uB300\uB85C). \uBD84\uB958\uAC00 \uC11E\uC778 \uC601\uC218\uC99D\uC740 \uB9DE\uB294 \uD488\uBAA9 \uAE08\uC561\uB9CC \uD569\uACC4\uC5D0. \uCF1C\uC838 \uC788\uB294 \uB3D9\uC548 \uC608\uC0B0 \uB9C9\uB300\uB294 \uC228\uAE40."), has && /*#__PURE__*/React.createElement("button", {
       onClick: () => setCond({
         cats: [],
@@ -14273,7 +14365,7 @@ function App() {
   }, " \xB7 ", mName(x.payer)) : null), /*#__PURE__*/React.createElement("span", {
     className: "text-amber-300 shrink-0"
   }, x.prev ? '지난달' : '보통', " ", x.day, "\uC77C", x.amount ? ` · ${Number(x.amount).toLocaleString()}원` : '', " \u203A"))), /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.625rem] text-slate-400"
+    className: "text-[0.625rem] text-slate-400 hint"
   }, "\uB9E4\uB2EC \uB098\uAC00\uB358 \uAC83\uC778\uB370 \uC544\uC9C1 \uAE30\uB85D\uC774 \uC5C6\uC5B4\uC694 \xB7 \uB20C\uB7EC\uC11C \uB123\uAE30\xB7\uB118\uAE30\uAE30\xB7\uBE7C\uAE30")), activeTab === 'list' && /*#__PURE__*/React.createElement("div", {
     className: "space-y-2.5"
   }, (trash.length > 0 || expenses.some(isUncategorized)) && /*#__PURE__*/React.createElement("div", {
@@ -14413,7 +14505,20 @@ function App() {
       value: o.value
     }, o.label)), /*#__PURE__*/React.createElement("option", {
       value: PAY_ADD
-    }, "\uFF0B \uCE74\uB4DC \uC9C1\uC811 \uCD94\uAC00\u2026")), cardAdd && cardAdd.at === 'edit:' + item.id && cardAddFormEl()), !isIncome(item) && (() => {
+    }, "\uFF0B \uCE74\uB4DC \uC9C1\uC811 \uCD94\uAC00\u2026")), cardAdd && cardAdd.at === 'edit:' + item.id && cardAddFormEl()), !isIncome(item) && /*#__PURE__*/React.createElement("label", {
+      className: "flex items-center gap-2 text-xs text-slate-300",
+      "data-edit-business": true
+    }, /*#__PURE__*/React.createElement("input", {
+      type: "checkbox",
+      checked: !!editForm.is_business,
+      onChange: e => setEditForm({
+        ...editForm,
+        is_business: e.target.checked
+      }),
+      className: "w-4 h-4 accent-amber-500"
+    }), "\uD83D\uDCBC \uC5C5\uBB34 \uACBD\uBE44 ", /*#__PURE__*/React.createElement("span", {
+      className: "text-[0.625rem] text-slate-500"
+    }, "(\uC5C5\uBB34\uC6A9\uC73C\uB85C \uB530\uB85C \uBAA8\uC544 \uBCF4\uAE30)")), !isIncome(item) && (() => {
       const its = editForm.items || [];
       const setIts = next => setEditForm({
         ...editForm,
@@ -14549,13 +14654,13 @@ function App() {
         id: item.id,
         text: ''
       }),
-      className: "text-[0.6875rem] text-slate-500 pt-0.5"
+      className: "text-[0.6875rem] text-slate-500 pt-0.5 big-hide"
     }, "\uFF0B \uBA54\uBAA8")), /*#__PURE__*/React.createElement("div", {
       className: "text-right shrink-0"
     }, /*#__PURE__*/React.createElement("p", {
       className: `font-extrabold text-base whitespace-nowrap ${isIncome(item) ? 'text-emerald-300' : item.amount < 0 ? 'text-emerald-400' : 'text-white'}`
     }, isIncome(item) && item.amount > 0 ? '+' : '', item.amount.toLocaleString(), "\uC6D0"), !isIncome(item) && /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.6875rem] text-slate-500 whitespace-nowrap"
+      className: `text-[0.6875rem] text-slate-500 whitespace-nowrap ${item.tax ? '' : 'big-hide'}`
     }, "\uC138\uC561 ", (item.tax || 0).toLocaleString(), "\uC6D0"), condActive && !isIncome(item) && condAmt(item) !== item.amount && /*#__PURE__*/React.createElement("p", {
       className: "text-[0.625rem] text-indigo-300 whitespace-nowrap"
     }, "\uD83E\uDDEE \uD569\uACC4\uC5D0\uB294 ", condAmt(item).toLocaleString(), "\uC6D0"))), item.items && item.items.length > 0 && (() => {
@@ -14629,9 +14734,9 @@ function App() {
       onClick: () => updateExpenseRow(item.id, {
         is_business: !item.is_business
       }),
-      className: `px-2.5 py-1 rounded border whitespace-nowrap ${item.is_business ? 'bg-amber-500/20 border-amber-500/40 text-amber-300 font-bold' : 'bg-slate-800 border-slate-700 text-slate-400'}`
+      className: `px-2.5 py-1 rounded border whitespace-nowrap ${item.is_business ? 'bg-amber-500/20 border-amber-500/40 text-amber-300 font-bold' : 'bg-slate-800 border-slate-700 text-slate-400 big-hide'}`
     }, item.is_business ? '💼 업무경비 ON' : '개인 지출 (경비전환)'), /*#__PURE__*/React.createElement("div", {
-      className: "flex items-center gap-2"
+      className: "flex items-center gap-2 ml-auto"
     }, /*#__PURE__*/React.createElement("button", {
       onClick: () => {
         setEditingId(item.id);
@@ -14642,6 +14747,7 @@ function App() {
           memo: userMemo(item.memo),
           payer: item.payer,
           pay: payValueOf(item),
+          is_business: !!item.is_business,
           items: (item.items || []).map(x => ({
             ...x,
             price: String(x.price ?? '')
@@ -14829,7 +14935,7 @@ function App() {
     return /*#__PURE__*/React.createElement(React.Fragment, null, card('border-violet-800/60', /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h3", {
       className: "font-bold text-white text-base"
     }, "\uD83C\uDFE6 \uC21C\uC790\uC0B0"), /*#__PURE__*/React.createElement("div", {
-      className: "grid grid-cols-3 gap-2 text-center"
+      className: "grid grid-cols-3 gap-2 text-center big-rows"
     }, /*#__PURE__*/React.createElement("div", {
       className: "bg-slate-950 rounded-xl p-2 border border-slate-800"
     }, /*#__PURE__*/React.createElement("p", {
@@ -14871,12 +14977,13 @@ function App() {
       className: r.plus - r.minus >= 0 ? 'text-emerald-300' : 'text-rose-300'
     }, (r.plus - r.minus).toLocaleString()))))), nwSeries.length >= 2 ? (() => {
       // [v2.10] 📈 순자산 추이 — 선 하나(초록) · 누르면 그 달 (값이 먼저) · 표로 보기
+      const FS = uiSize.big ? 13 : 9; // [v2.12] 큰 글씨: 그래프 글자도 크게
       const W = 320,
-        H = 112,
+        H = uiSize.big ? 124 : 112,
         PL = 6,
         PR = 6,
-        PT = 10,
-        PB = 18;
+        PT = uiSize.big ? 15 : 10,
+        PB = uiSize.big ? 24 : 18;
       const vals = nwSeries.map(p => p.net);
       let lo = Math.min(0, ...vals),
         hi = Math.max(0, ...vals);
@@ -14972,19 +15079,19 @@ function App() {
       }), /*#__PURE__*/React.createElement("text", {
         x: PL,
         y: H - 4,
-        fontSize: "9",
-        fill: "#94a3b8"
+        fontSize: FS,
+        fill: uiSize.big ? '#cbd5e1' : '#94a3b8'
       }, lab(nwSeries[0])), /*#__PURE__*/React.createElement("text", {
         x: W - PR,
         y: H - 4,
-        fontSize: "9",
-        fill: "#94a3b8",
+        fontSize: FS,
+        fill: uiSize.big ? '#cbd5e1' : '#94a3b8',
         textAnchor: "end"
       }, lab(nwSeries[nwSeries.length - 1])), /*#__PURE__*/React.createElement("text", {
         x: PL + 1,
         y: PT - 1,
-        fontSize: "9",
-        fill: "#64748b"
+        fontSize: FS,
+        fill: uiSize.big ? '#94a3b8' : '#64748b'
       }, fmt(hi))), /*#__PURE__*/React.createElement("p", {
         className: "text-[0.625rem] text-slate-500"
       }, "\uC790\uC0B0 ", p.asset.toLocaleString(), " \xB7 \uB300\uCD9C \u2212", p.loan.toLocaleString(), " \xB7 \uC120\uC744 \uB204\uB974\uBA74 \uADF8 \uB2EC"), /*#__PURE__*/React.createElement("details", {
@@ -15015,10 +15122,10 @@ function App() {
         className: "text-right text-slate-100 font-bold"
       }, fmt(q.net))]))));
     })() : /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500 pt-1.5 border-t border-slate-800",
+      className: "text-[0.625rem] text-slate-500 pt-1.5 border-t border-slate-800 hint",
       "data-networth-none": true
     }, "\uD83D\uDCC8 \uC790\uC0B0 \uD3C9\uAC00 \uAE30\uB85D\xB7\uC800\uCD95 \uB0A9\uC785\xB7\uB300\uCD9C \uC0C1\uD658\uC774 \uB450 \uB2EC \uB118\uAC8C \uC313\uC774\uBA74 \uB2EC\uB9C8\uB2E4 \uC21C\uC790\uC0B0 \uCD94\uC774\uB97C \uBCF4\uC5EC \uB4DC\uB824\uC694."), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500"
+      className: "text-[0.625rem] text-slate-500 hint"
     }, "\uBD80\uB3D9\uC0B0\xB7\uC790\uB3D9\uCC28\xB7\uD1B5\uC7A5\uC740 \uC9C1\uC811 \uB123\uC740 \uAC12, \uC800\uCD95\uC740 \uB123\uC740 \uB3C8(\uC774\uC790\uB294 \uB9CC\uAE30 \uB54C), \uB300\uCD9C\uC740 \uC9C0\uAE08 \uB0A8\uC740 \uC6D0\uAE08\uC785\uB2C8\uB2E4. \uC9D1\uC5D0 \uC5F0\uACB0\uD55C \uB300\uCD9C\uC740 \uBA85\uC758\uBCC4\uC5D0\uC11C \uADF8 \uC9D1 \uBA85\uC758\uB85C \uC149\uB2C8\uB2E4. \uCD94\uC774\uC758 \uC9C0\uB09C\uB2EC\uB4E4\uC740 \uADF8\uB54C\uAE4C\uC9C0\uC758 \uD3C9\uAC00 \uAE30\uB85D\xB7\uB0A9\uC785\xB7\uC0C1\uD658\uC73C\uB85C \uC149\uB2C8\uB2E4."))), card('border-teal-800/60', /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
       className: "flex justify-between items-center"
     }, /*#__PURE__*/React.createElement("h3", {
@@ -15026,20 +15133,20 @@ function App() {
     }, "\uD83D\uDCB5 \uD1B5\uC7A5\xB7\uD604\uAE08", cashList.length ? ` · ${won(cashSum)}` : '')), assetState === 'missing' && /*#__PURE__*/React.createElement("p", {
       className: "text-xs text-amber-300"
     }, "\uC11C\uBC84\uC5D0 \uC790\uC0B0 \uD45C\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4. Supabase SQL Editor\uC5D0\uC11C ", /*#__PURE__*/React.createElement("b", null, "v1.66 \uC5C5\uB370\uC774\uD2B8 SQL"), "\uC744 \uC2E4\uD589\uD574\uC8FC\uC138\uC694."), !assetState && cashList.length === 0 && /*#__PURE__*/React.createElement("p", {
-      className: "text-xs text-slate-500"
+      className: "text-xs text-slate-500 hint"
     }, "\uC0DD\uD65C\uBE44\xB7\uBE44\uC0C1\uAE08 \uD1B5\uC7A5 \uC794\uC561\uC744 \uB123\uC73C\uBA74 \uC21C\uC790\uC0B0\uC5D0 \uB4E4\uC5B4\uAC00\uC694. \uAC00\uB054 \uC740\uD589 \uC571\uC744 \uBCF4\uACE0 \uACE0\uCCD0 \uC8FC\uC138\uC694."), cashList.map(assetRow), /*#__PURE__*/React.createElement("div", {
       className: "flex gap-2"
     }, capLabel(assetBusy === 'reading', '📷 잔액 캡처', readBalancePhotos, 'bg-teal-700 text-white'), /*#__PURE__*/React.createElement("button", {
       onClick: () => setAssetEdit(newAssetDraft('통장')),
       className: "flex-1 py-2 rounded-lg text-xs font-bold bg-slate-800 text-teal-200"
     }, "\uFF0B \uD1B5\uC7A5\xB7\uD604\uAE08 \uCD94\uAC00")), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500"
+      className: "text-[0.625rem] text-slate-500 hint"
     }, "\uC740\uD589 \uC571\uC758 \uACC4\uC88C \uBAA9\uB85D\uC774\uB098 \uD1B5\uC7A5 \uC794\uC561 \uD654\uBA74\uC744 \uCEA1\uCC98\uD574 \uC62C\uB9AC\uBA74(\uC5EC\uB7EC \uC7A5 \uAC00\uB2A5) \uACC4\uC88C\uBC88\uD638\xB7\uC774\uB984\uC774 \uAC19\uC740 \uD1B5\uC7A5\uC758 \uC794\uC561\uC744 \uBC14\uAFB8\uACE0, \uC5C6\uC73C\uBA74 \uC0C8 \uD1B5\uC7A5\uC73C\uB85C \uB4F1\uB85D\uD574\uC694."))), card('border-violet-800/60', /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
       className: "flex justify-between items-center"
     }, /*#__PURE__*/React.createElement("h3", {
       className: "font-bold text-base text-violet-200"
     }, "\uD83C\uDFE1 \uBD80\uB3D9\uC0B0 \xB7 \uC790\uB3D9\uCC28 \xB7 \uB3D9\uC0B0", propList.length ? ` · ${won(propSum)}` : '')), !assetState && propList.length === 0 && /*#__PURE__*/React.createElement("p", {
-      className: "text-xs text-slate-500"
+      className: "text-xs text-slate-500 hint"
     }, "\uC9D1(\uC2DC\uC138\xB7\uC804\uC138\uBCF4\uC99D\uAE08), \uC790\uB3D9\uCC28, \uAE08\xB7\uADC0\uAE08\uC18D \uAC19\uC740 \uC790\uC0B0\uC744 \uB123\uC73C\uBA74 \uC21C\uC790\uC0B0\uC5D0 \uB4E4\uC5B4\uAC00\uC694. \uAC12\uC740 \uC9C1\uC811 \uB123\uACE0, \uC2DC\uC138\uAC00 \uBC14\uB00C\uBA74 \uACE0\uCCD0 \uC8FC\uC138\uC694."), propList.map(assetRow), /*#__PURE__*/React.createElement("div", {
       className: "grid grid-cols-3 gap-1.5"
     }, /*#__PURE__*/React.createElement("button", {
@@ -15156,7 +15263,7 @@ function App() {
         className: "space-y-2",
         "data-fixed-card": true
       }, head(`📌 고정 지출${curF.length ? ` · ${Number(today.slice(5, 7))}월 약 ${won(fsum)}` : ''}`, () => setShowFixed(true), 'text-amber-200'), curF.length === 0 && !todo.length ? /*#__PURE__*/React.createElement("p", {
-        className: "text-xs text-slate-500"
+        className: "text-xs text-slate-500 hint"
       }, "\uC544\uC9C1 \uACE0\uC815 \uC9C0\uCD9C\uC774 \uC5C6\uC5B4\uC694. 3\uB2EC \uB9E4\uB2EC \uB098\uAC04 \uAD00\uB9AC\uBE44\xB7\uD1B5\uC2E0\uBE44\xB7\uBCF4\uD5D8\xB7\uAD6C\uB3C5\xB7\uB300\uCD9C\xB7\uC801\uAE08 \uB4F1\uC740 \uC571\uC774 \uCC3E\uC544 \uC8FC\uACE0, \uC9C1\uC811 \uB123\uC744 \uC218\uB3C4 \uC788\uC5B4\uC694.") : /*#__PURE__*/React.createElement("p", {
         className: "text-[0.6875rem] text-slate-300"
       }, "\u2705 \uB098\uAC10 ", fcnt('paid'), " \xB7 \u23F3 \uC608\uC815 ", fcnt('wait'), " \xB7 \uD83D\uDCCC \uBE60\uC9D0 ", fcnt('missing') + fixedMissing.filter(x => x.prev).length, fcnt('skip') ? ` · ⏭️ 넘김 ${fcnt('skip')}` : ''), todo.map(x => /*#__PURE__*/React.createElement("button", {
@@ -15253,7 +15360,7 @@ function App() {
       }, r.rec_date)), /*#__PURE__*/React.createElement("b", {
         className: r.direction === '보냄' ? 'text-pink-200' : 'text-emerald-300'
       }, won(r.amount)))), !giftState && giftRecs.length === 0 && /*#__PURE__*/React.createElement("p", {
-        className: "text-xs text-slate-500"
+        className: "text-xs text-slate-500 hint"
       }, "\uB204\uAC00 \uC6B0\uB9AC \uB54C \uC5BC\uB9C8 \uD588\uB294\uC9C0, \uC6B0\uB9AC\uAC00 \uC5BC\uB9C8 \uBCF4\uB0C8\uB294\uC9C0 \uC0AC\uB78C\uBCC4\uB85C \uBAA8\uC544 \uBD10\uC694. \uBCF4\uB0B8 \uBD80\uC870\uB294 \uC9C0\uCD9C \uB0B4\uC5ED\uC5D0\uB3C4 \uC790\uB3D9\uC73C\uB85C \uB4E4\uC5B4\uAC00\uC694."), /*#__PURE__*/React.createElement("div", {
         className: "grid grid-cols-2 gap-2"
       }, /*#__PURE__*/React.createElement("button", {
@@ -15289,7 +15396,7 @@ function App() {
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
       className: "font-bold text-white text-base"
     }, "\uD83D\uDC6A \uAD6C\uC131\uC6D0"), /*#__PURE__*/React.createElement("p", {
-      className: "text-xs text-slate-400 mt-0.5 leading-relaxed"
+      className: "text-xs text-slate-400 mt-0.5 leading-relaxed hint"
     }, "\uACB0\uC81C\uC790\xB7\uBC1B\uB294 \uC0AC\uB78C\xB7\uCE74\uB4DC \uC8FC\uC778\xB7\uAC01\uC790 \uC608\uC0B0\uC5D0 \uC4F0\uB294 \uC0AC\uB78C\uB4E4\uC774\uC5D0\uC694 (\uCD5C\uB300 ", MEMBER_MAX, "\uBA85, \uB450 \uD3F0\uC774 \uAC19\uC774 \uC500). \uC774\uB984\uC744 \uBC14\uAFB8\uBA74 \uC9C0\uB09C \uB0B4\uC5ED\uB3C4 \uC0C8 \uC774\uB984\uC73C\uB85C \uBCF4\uC5EC\uC694.")), /*#__PURE__*/React.createElement("div", {
       className: "space-y-1.5"
     }, list.map((m, idx) => /*#__PURE__*/React.createElement("div", {
@@ -15339,7 +15446,7 @@ function App() {
       onClick: () => setMemDraft(null),
       className: "px-3 py-2 bg-slate-800 text-slate-300 rounded-lg text-xs"
     }, "\uCDE8\uC18C")), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500 leading-relaxed"
+      className: "text-[0.625rem] text-slate-500 leading-relaxed hint"
     }, "\uCC98\uC74C \uB450 \uBA85\uC740 \uC9C0\uC6B8 \uC218 \uC5C6\uACE0 \uC774\uB984\uB9CC \uBC14\uAFC0 \uC218 \uC788\uC5B4\uC694. \uC0C8 \uAD6C\uC131\uC6D0 \uD3F0\uC5D0\uC11C \uCE74\uB4DC \uBB38\uC790\uB97C \uC790\uB3D9\uC73C\uB85C \uBC1B\uC73C\uB824\uBA74 \u26A1\uC790\uB3D9\uC5F0\uB3D9\uC758 '\uC774\uB984\uC6A9 \uD5E4\uB354 \uBCF5\uC0AC'\uB97C \uC4F0\uC138\uC694 (x-payer: m3 \uAC19\uC740 \uAC12). \uC774 \uD3F0\uC744 \uC4F0\uB294 \uC0AC\uB78C\uC740 \uB9E8 \uC704\uC5D0\uC11C \uACE0\uB985\uB2C8\uB2E4."));
   })(), activeTab === 'cats' && (() => {
     const APP_SIZES = [['작게', 0.9], ['보통', 1], ['크게', 1.12], ['아주 크게', 1.25]];
@@ -15361,6 +15468,25 @@ function App() {
     }, "\uD83D\uDD20 \uD654\uBA74 \uD06C\uAE30 \xB7 \uCCAB \uD654\uBA74"), /*#__PURE__*/React.createElement("p", {
       className: "text-xs text-slate-400 mt-0.5"
     }, "\uC774 \uD3F0\uC5D0\uB9CC \uC800\uC7A5\uB429\uB2C8\uB2E4 (\uD3F0\uB9C8\uB2E4 \uB530\uB85C).")), /*#__PURE__*/React.createElement("div", {
+      className: "space-y-1.5",
+      "data-big-setting": true
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "text-xs text-slate-300 font-bold"
+    }, "\uD83D\uDC53 \uD070 \uAE00\uC528 ", /*#__PURE__*/React.createElement("span", {
+      className: "font-normal text-slate-500"
+    }, "\xB7 \uB178\uC548\uC6A9: \uAE00\uC790\uB9CC \uD06C\uAC8C \xB7 \uD750\uB9B0 \uAE00\uC790 \uBC1D\uAC8C \xB7 \uAE34 \uC124\uBA85 \uC811\uAE30 \xB7 \uB450 \uC190\uAC00\uB77D \uD655\uB300")), /*#__PURE__*/React.createElement("div", {
+      className: "grid grid-cols-2 gap-1.5"
+    }, [['끄기', false], ['켜기', true]].map(([label, v]) => /*#__PURE__*/React.createElement("button", {
+      key: label,
+      onClick: () => setUiSize(u => ({
+        ...u,
+        big: v
+      })),
+      "data-big": v ? 'on' : 'off',
+      className: `py-2 rounded-lg font-bold text-xs ${!!uiSize.big === v ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300'}`
+    }, label))), uiSize.big && /*#__PURE__*/React.createElement("p", {
+      className: "text-[0.625rem] text-slate-400 leading-relaxed"
+    }, "\uD68C\uC0C9 \uC124\uBA85\uC740 \uCCAB \uC904\uB9CC \uBCF4\uC5EC\uC694. \uB204\uB974\uBA74 \uD3BC\uCE58\uACE0, \uB2E4\uC2DC \uB204\uB974\uBA74 \uC811\uC5B4\uC694. \uB354 \uD06C\uAC8C \uBCF4\uB824\uBA74 \uC544\uB798 '\uC571 \uC804\uCCB4'\uB97C \uD06C\uAC8C\uB85C (\uAC19\uC774 \uCEE4\uC838\uC694).")), /*#__PURE__*/React.createElement("div", {
       className: "space-y-1.5"
     }, /*#__PURE__*/React.createElement("p", {
       className: "text-xs text-slate-300 font-bold"
@@ -15372,10 +15498,11 @@ function App() {
       className: "text-xs text-slate-300 font-bold"
     }, "\uC544\uB798 \uD0ED ", /*#__PURE__*/React.createElement("span", {
       className: "font-normal text-slate-500"
-    }, "\xB7 \uC571 \uC804\uCCB4 \uD06C\uAE30\uC5D0\uC11C \uD0ED\uB9CC \uD55C \uBC88 \uB354")), pick(NAV_SIZES, 'nav')), (uiSize.app !== 1 || uiSize.nav !== 1) && /*#__PURE__*/React.createElement("button", {
+    }, "\xB7 \uC571 \uC804\uCCB4 \uD06C\uAE30\uC5D0\uC11C \uD0ED\uB9CC \uD55C \uBC88 \uB354")), pick(NAV_SIZES, 'nav')), (uiSize.app !== 1 || uiSize.nav !== 1 || uiSize.big) && /*#__PURE__*/React.createElement("button", {
       onClick: () => setUiSize({
         app: 1,
-        nav: 1
+        nav: 1,
+        big: false
       }),
       className: "text-[0.6875rem] text-sky-300 underline"
     }, "\uCC98\uC74C \uD06C\uAE30\uB85C \uB418\uB3CC\uB9AC\uAE30"), /*#__PURE__*/React.createElement("div", {
@@ -15391,7 +15518,7 @@ function App() {
       onClick: () => pickStartTab(k),
       className: `py-2 rounded-lg font-bold text-xs ${startTab === k ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300'}`
     }, label))), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500"
+      className: "text-[0.625rem] text-slate-500 hint"
     }, "\uC5B4\uB290 \uD0ED\uC5D0\uC11C\uB4E0 \uB4A4\uB85C\uAC00\uAE30\uB97C \uB204\uB974\uBA74 \uD83D\uDCCB \uB0B4\uC5ED\uC73C\uB85C \uAC11\uB2C8\uB2E4. \uC544\uB798 \uD0ED\uC744 \uD55C \uBC88 \uB354 \uB204\uB974\uBA74 \uB9E8 \uC704\uB85C \uC62C\uB77C\uAC11\uB2C8\uB2E4.")));
   })(), activeTab === 'cats' && (() => {
     // 🏷️ 기억한 가게 분류: 지우기 · 기억 안 함
@@ -15412,7 +15539,7 @@ function App() {
       },
       className: "px-2.5 py-1 rounded-lg bg-amber-950/50 border border-amber-700/60 text-amber-200 font-bold whitespace-nowrap"
     }, "\uBBF8\uBD84\uB958 ", nUncat, "\uAC74 \uC815\uB9AC")), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.6875rem] text-slate-400 leading-relaxed"
+      className: "text-[0.6875rem] text-slate-400 leading-relaxed hint"
     }, "\uB0B4\uC5ED\uC774\uB098 \uBBF8\uBD84\uB958 \uC815\uB9AC\uC5D0\uC11C \uBD84\uB958\uB97C \uC815\uD55C \uAC00\uAC8C\uB294 \uB2E4\uC74C\uBD80\uD130 \uADF8 \uBD84\uB958\uB85C \uC790\uB3D9 \uB4F1\uB85D\uB429\uB2C8\uB2E4. \uCFE0\uD321\uCC98\uB7FC \uC0B4 \uB54C\uB9C8\uB2E4 \uBD84\uB958\uAC00 \uB2E4\uB978 \uAC00\uAC8C\uB294 ", /*#__PURE__*/React.createElement("b", {
       className: "text-slate-200"
     }, "\uAE30\uC5B5 \uC548 \uD568"), "\uC73C\uB85C \uB450\uC138\uC694."), list.length === 0 ? /*#__PURE__*/React.createElement("p", {
@@ -15448,7 +15575,7 @@ function App() {
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
     className: "font-bold text-white text-base"
   }, "\uD83D\uDCB3 \uCE74\uB4DC \uAD00\uB9AC"), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs text-slate-400 mt-0.5 leading-relaxed"
+    className: "text-xs text-slate-400 mt-0.5 leading-relaxed hint"
   }, "\uCE74\uB4DC \uBB38\uC790\xB7\uC601\uC218\uC99D\xB7\uCE74\uB4DC\uC0AC \uD30C\uC77C\uC5D0\uC11C \uCC98\uC74C \uBCF4\uB294 \uCE74\uB4DC\uBC88\uD638(\uB4A4 4\uC790\uB9AC)\uB294 \uC790\uB3D9\uC73C\uB85C \uB4F1\uB85D\uB429\uB2C8\uB2E4. ", /*#__PURE__*/React.createElement("b", null, "*"), "\uB294 \uCE74\uB4DC\uC0AC\uAC00 \uAC00\uB9B0 \uC22B\uC790\uC608\uC694. \uC601\uC218\uC99D\uC5D0 \uCE74\uB4DC\uBC88\uD638 \uC55E\uC790\uB9AC\uB9CC \uCC0D\uD788\uBA74(9440-9580-****-****) \uD655\uC778 \uD654\uBA74\uC5D0\uC11C \uCE74\uB4DC\uB97C \uD55C \uBC88 \uACE0\uB97C \uB54C \uADF8 \uC55E\uC790\uB9AC\uB97C \uAE30\uC5B5\uD574\uC11C \uB2E4\uC74C\uBD80\uD130 \uADF8 \uCE74\uB4DC\uB85C \uACE8\uB77C\uC694. \uAC19\uC740 \uCE74\uB4DC\uB294 \uD569\uCE58\uACE0 \uC8FC\uC778\uC744 \uC815\uD558\uBA74, \uADF8 \uCE74\uB4DC\uB85C \uACB0\uC81C\uD55C \uB0B4\uC5ED\uC758 \uACB0\uC81C\uC790\uAC00 \uC790\uB3D9\uC73C\uB85C \uC815\uD574\uC9D1\uB2C8\uB2E4.")), cardAdd === null || cardAdd.at ? /*#__PURE__*/React.createElement("button", {
     onClick: () => setCardAdd({
       issuer: '',
@@ -15812,7 +15939,7 @@ function App() {
         className: "text-[0.625rem] text-slate-400 underline"
       }, "\uB2EB\uAE30")));
     })(), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500"
+      className: "text-[0.625rem] text-slate-500 hint"
     }, "\u21AA \uB204\uB974\uBA74 \uADF8 \uC138\uBD80 \uBD84\uB958\uB97C \uB0B4\uC5ED\uACFC \uD568\uAED8 \uB2E4\uB978 \uB300\uBD84\uB958\uB85C \uC62E\uACA8\uC694."));
   })()), activeTab === 'cats' && (() => {
     // 💾 백업 · 복원 [v1.93]
@@ -15824,7 +15951,7 @@ function App() {
     }, /*#__PURE__*/React.createElement("h3", {
       className: "font-bold text-white text-base"
     }, "\uD83D\uDCBE \uBC31\uC5C5 \xB7 \uBCF5\uC6D0"), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.6875rem] text-slate-400 leading-relaxed"
+      className: "text-[0.6875rem] text-slate-400 leading-relaxed hint"
     }, "\uAC00\uACC4\uBD80 \uC804\uCCB4(\uB0B4\uC5ED\xB7\uD734\uC9C0\uD1B5\xB7\uAE09\uC5EC\uBA85\uC138\uC11C\xB7\uB300\uCD9C\xB7\uC800\uCD95\xB7\uC790\uC0B0\xB7\uACBD\uC870\uC0AC + \uBD84\uB958\xB7\uCE74\uB4DC\xB7\uAD6C\uC131\uC6D0\xB7\uC608\uC0B0\xB7\uAC00\uAC8C \uBD84\uB958 \uAE30\uC5B5)\uB97C \uD30C\uC77C \uD558\uB098\uB85C \uB0B4\uB824\uBC1B\uC544 \uB450\uACE0, \uC798\uBABB \uC9C0\uC6E0\uAC70\uB098 \uB2E4\uB978 \uC11C\uBC84\uB85C \uC62E\uAE38 \uB54C \uB418\uB3CC\uB824\uC694 (\uAC19\uC740 \uC11C\uBC84\uC5D0\uC11C \uBCF4\uC548 \uCF54\uB4DC\uB9CC \uBC14\uAFC0 \uB54C\uB294 [\uD83D\uDD12\uCF54\uB4DC\uBCC0\uACBD]). \uBCF4\uC548 \uCF54\uB4DC\xB7\uD83D\uDCE8 \uBB38\uC790 \uC218\uC2E0 \uAE30\uB85D\xB7\uC774 \uD3F0\uC758 \uD654\uBA74 \uC124\uC815\uC740 \uB123\uC9C0 \uC54A\uC544\uC694."), /*#__PURE__*/React.createElement("button", {
       onClick: downloadBackup,
       disabled: !!backupBusy,
@@ -15847,7 +15974,7 @@ function App() {
       disabled: !!backupBusy,
       "data-restore-file": true
     })), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500 leading-relaxed"
+      className: "text-[0.625rem] text-slate-500 leading-relaxed hint"
     }, "\uD30C\uC77C\uC744 \uACE0\uB974\uBA74 \uBC14\uB85C \uBC14\uAFB8\uC9C0 \uC54A\uACE0, \uC9C0\uAE08 \uAC00\uACC4\uBD80\uC640 \uBE44\uAD50\uD55C \uAC74\uC218\uB97C \uBCF4\uC5EC \uC900 \uB4A4 \uD655\uC778\uD558\uBA74 \uBC14\uAFD4\uC694. \uBC31\uC5C5 \uD30C\uC77C\uC5D0\uB294 \uCE74\uB4DC \uB4A4 4\uC790\uB9AC\xB7\uACC4\uC88C\uBC88\uD638\xB7\uAE09\uC5EC \uB0B4\uC6A9\uC774 \uB4E4\uC5B4 \uC788\uC73C\uB2C8 \uC544\uBB34 \uB370\uB098 \uC62C\uB9AC\uC9C0 \uB9C8\uC138\uC694."));
   })(), activeTab === 'cats' && /*#__PURE__*/React.createElement(AppLogPanel, {
     header: logHeader,
@@ -16358,7 +16485,7 @@ function App() {
   }, showFileImport ? '▾' : '›')), showFileImport && /*#__PURE__*/React.createElement("div", {
     className: "px-3 pb-3 space-y-2"
   }, /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.6875rem] text-slate-400"
+    className: "text-[0.6875rem] text-slate-400 hint"
   }, "\uCE74\uB4DC\uC0AC \uC571\xB7\uD648\uD398\uC774\uC9C0\uC5D0\uC11C \uBC1B\uC740 \uC774\uC6A9\uB0B4\uC5ED\xB7\uBA85\uC138\uC11C \uD30C\uC77C(.xls, .xlsx, .csv)\uC744 \uC62C\uB9AC\uBA74 \uD83E\uDDFE ", /*#__PURE__*/React.createElement("b", null, "\uBA85\uC138\uC11C \uB300\uC870"), " \uD654\uBA74\uC5D0\uC11C \uC774\uBBF8 \uC788\uB294 \uAC83 \xB7 \uC0C8\uB85C \uB123\uC744 \uAC83 \xB7 \uD655\uC778\uD560 \uAC83 \xB7 \uAC00\uACC4\uBD80\uC5D0\uB9CC \uC788\uB294 \uAC83\uC744 \uB098\uB220 \uBCF4\uC5EC \uC8FC\uACE0, \uCCB4\uD06C\uD55C \uAC83\uB9CC \uB4F1\uB85D\uD569\uB2C8\uB2E4. \uD30C\uC77C\uC5D0 \uCE74\uB4DC\uBC88\uD638 \uCE78\uC774 \uC5C6\uC73C\uBA74 \uC544\uB798\uC5D0\uC11C \uC774 \uD30C\uC77C\uC758 \uCE74\uB4DC\uB97C \uACE0\uB974\uC138\uC694 \u2014 \uADF8 \uCE74\uB4DC\uC758 \uAC00\uACC4\uBD80 \uB0B4\uC5ED\uACFC \uD569\uACC4\uB97C \uB9DE\uCDB0 \uBD05\uB2C8\uB2E4."), /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-2"
   }, /*#__PURE__*/React.createElement("span", {
@@ -16380,7 +16507,7 @@ function App() {
     className: "hidden",
     onChange: handleFileUpload
   })))), !isScanning && !scanResult && !scanError && /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.6875rem] text-slate-500 px-1 leading-relaxed"
+    className: "text-[0.6875rem] text-slate-500 px-1 leading-relaxed hint"
   }, "\uD301: \uC601\uC218\uC99D\uC740 \uC804\uCCB4\uAC00 \uD654\uBA74\uC5D0 \uB4E4\uC5B4\uC624\uAC8C, \uBC1D\uC740 \uACF3\uC5D0\uC11C \uBC18\uB4EF\uD558\uAC8C \uCC0D\uC73C\uC138\uC694. \uAE34 \uC601\uC218\uC99D\uC740 \uC704\uC5D0\uC11C\uBD80\uD130 \uBA87 \uC904\uC529 \uACB9\uCE58\uAC8C \uB098\uB220 \uCC0D\uC5B4 \uD568\uAED8 \uACE0\uB974\uBA74 \uB429\uB2C8\uB2E4. \uC0AC\uC9C4\uC740 AI(Gemini)\uAC00 \uC77D\uC2B5\uB2C8\uB2E4 (\uBB34\uB8CC \uC0AC\uC6A9\uB7C9: \uC815\uD655 \uBAA8\uB378 \uD558\uB8E8 \uC57D 20\uC7A5, \uB118\uC73C\uBA74 \uBCF4\uC870 \uBAA8\uB378\uB85C \uC57D 500\uC7A5).")), activeTab === 'stats' && /*#__PURE__*/React.createElement("div", {
     className: "bg-slate-900 p-4 rounded-2xl border border-emerald-800/60 space-y-2.5 mb-3"
   }, /*#__PURE__*/React.createElement("div", {
@@ -16392,7 +16519,7 @@ function App() {
   }, " \xB7 ", memberKeys.includes(filterUser) ? mName(filterUser) : filterUser) : ''), /*#__PURE__*/React.createElement("span", {
     className: "text-[0.6875rem] text-slate-500 shrink-0"
   }, monthFiltered.length, "\uAC74")), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-3 gap-2 text-center"
+    className: "grid grid-cols-3 gap-2 text-center big-rows"
   }, /*#__PURE__*/React.createElement("div", {
     className: "bg-slate-950 rounded-xl p-2 border border-slate-800"
   }, /*#__PURE__*/React.createElement("p", {
@@ -16424,7 +16551,7 @@ function App() {
     })).filter(r => r.sum !== 0).sort((x, y) => y.sum - x.sum);
     const other = monthIncome.filter(e => !incomeCategories.some(c => c.name === e.category)).reduce((t, e) => t + e.amount, 0);
     if (rows.length === 0 && !other) return /*#__PURE__*/React.createElement("p", {
-      className: "text-xs text-slate-500"
+      className: "text-xs text-slate-500 hint"
     }, "\uC774 \uAE30\uAC04\uC5D0\uB294 \uC218\uC785\uC774 \uC5C6\uC2B5\uB2C8\uB2E4. \uC6D4\uAE09\xB7\uC6A9\uB3C8 \uAC19\uC740 \uC218\uC785\uC740 \u2795 \uC785\uB825 \u2192 \uC9C1\uC811 \uC785\uB825 [\uD83D\uDCB0 \uC218\uC785], \uB610\uB294 \uC785\uAE08 \uD654\uBA74\xB7\uAE09\uC5EC\uBA85\uC138\uC11C \uC0AC\uC9C4\uC73C\uB85C \uB123\uC5B4\uC694.");
     return [...rows.map(({
       c,
@@ -16486,7 +16613,7 @@ function App() {
   }, "\uAE30\uB85D ", r.want.toLocaleString(), "\uC6D0 / \uAC00\uACC4\uBD80 ", r.got === null ? r.bin ? '휴지통에 있음' : '없음' : `${r.got.toLocaleString()}원`, r.got !== null ? /*#__PURE__*/React.createElement("b", {
     className: "text-rose-300"
   }, " \xB7 \uCC28\uC774 ", (r.want - r.got).toLocaleString(), "\uC6D0") : null))), monthCheck.rows.length > 0 && /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.625rem] text-slate-500 leading-relaxed"
+    className: "text-[0.625rem] text-slate-500 leading-relaxed hint"
   }, "\uB204\uB974\uBA74 \uADF8 \uAE30\uB85D\uC744 \uC5F4\uC5B4\uC694. \uAE30\uB85D\uC744 \uB2E4\uC2DC \uC800\uC7A5\uD558\uBA74 \uAC00\uACC4\uBD80 \uB0B4\uC5ED\uB3C4 \uB9DE\uCDB0\uC838\uC694.")), activeTab === 'stats' && /*#__PURE__*/React.createElement("button", {
     onClick: () => goTab('assets'),
     className: "w-full mb-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-[0.6875rem] text-slate-400"
@@ -16611,7 +16738,7 @@ function App() {
     }, 100 - pct, "%")), /*#__PURE__*/React.createElement("b", {
       className: "text-right text-slate-100"
     }, cur.vari.toLocaleString(), "\uC6D0"), dlt(cur.vari, prev.vari)), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500 leading-relaxed"
+      className: "text-[0.625rem] text-slate-500 leading-relaxed hint"
     }, "\uACE0\uC815 \uC9C0\uCD9C = \uD83D\uDCCC \uACE0\uC815 \uC9C0\uCD9C \uBAA9\uB85D\uC5D0\uC11C \uADF8 \uB2EC \uB098\uAC04 \uAC83 (\uB300\uCD9C\xB7\uC800\uCD95\uC740 \uAC00\uACC4\uBD80\uC5D0 \uB123\uC740 \uC0C1\uD658\xB7\uB0A9\uC785). \uC9C0\uB09C\uB2EC\uBCF4\uB2E4 \uB298\uBA74 +, \uC904\uBA74 \u2212"));
   })(), activeTab === 'stats' && /*#__PURE__*/React.createElement("div", {
     className: "bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-3"
@@ -16620,7 +16747,7 @@ function App() {
   }, /*#__PURE__*/React.createElement("h3", {
     className: "font-bold text-white text-base"
   }, "\uD83D\uDCCA \uCE74\uD14C\uACE0\uB9AC\uBCC4 \uD1B5\uACC4 (", periodShort, ")")), /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.6875rem] text-slate-500 -mt-2"
+    className: "text-[0.6875rem] text-slate-500 -mt-2 hint"
   }, "\uC601\uC218\uC99D \uD488\uBAA9\uC5D0 \uBD84\uB958\uAC00 \uC788\uC73C\uBA74 \uD488\uBAA9\uBCC4\uB85C \uB098\uB220\uC11C \uB354\uD569\uB2C8\uB2E4.", singleMonth && prevSpendTotal > 0 ? ` 끝의 +/−는 ${prevLabel}보다.` : ''), (() => {
     // 지출이 있는 분류만, 금액이 큰 순서로 (분류가 많아도 한눈에)
     const rows = categories.map(c => ({
@@ -16764,7 +16891,7 @@ function App() {
         }
       })));
     }), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500"
+      className: "text-[0.625rem] text-slate-500 hint"
     }, "\uCDE8\uC18C\uB294 \uBE7C\uACE0 \uC148 \xB7 \uBAA9\uD45C\uC640 \uC2E4\uC801\uC5D0\uC11C \uBE84 \uBD84\uB958\uB294 \u2699\uFE0F \uC124\uC815 \u203A \uD83D\uDCB3 \uCE74\uB4DC \uAD00\uB9AC"));
   })(), /*#__PURE__*/React.createElement("div", {
     className: "pt-3 border-t border-slate-800 space-y-2"
@@ -16787,7 +16914,7 @@ function App() {
     onClick: () => exportExcel(false),
     className: "py-2.5 bg-slate-800 text-white font-bold rounded-xl text-xs border border-slate-700"
   }, "\uD83D\uDCE5 \uD654\uBA74\uC758 \uB0B4\uC5ED \uC800\uC7A5")), /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.625rem] text-slate-500"
+    className: "text-[0.625rem] text-slate-500 hint"
   }, "\uC704\uC758 \uAE30\uAC04\xB7\uACB0\uC81C\uC790 \uC120\uD0DD(\uC804\uCCB4/\uAD6C\uC131\uC6D0/\uC5C5\uBB34\uC6A9)\uC774 \uADF8\uB300\uB85C \uC801\uC6A9\uB429\uB2C8\uB2E4.")))), showCodeMigrateModal && /*#__PURE__*/React.createElement("div", {
     className: "fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
   }, /*#__PURE__*/React.createElement("div", {
@@ -16867,13 +16994,13 @@ function App() {
     className: "text-[0.6875rem] text-amber-200 leading-relaxed",
     "data-sql-old": true
   }, "\u26A0\uFE0F \uC9C0\uAE08 DB\uB294 \uC2A4\uD0A4\uB9C8 ", dbSchemaVersion, "\uC608\uC694 \u2192 \uC774 \uC124\uC815 SQL\uC744 \uC2E4\uD589\uD558\uC138\uC694 (\uD3F0\uC5D0\uC11C\uB294 \uD3F0\uC6A9 SQL ", dbSchemaVersion < 20 ? '33부터 번호 순서대로' : '36', "). \uC548 \uD558\uBA74 \uC571\uC740 \uC5F4\uB9AC\uC9C0\uB9CC ", dbSchemaVersion < 20 ? '💾 완전히 되돌리기와 ' : '', "\uD83D\uDCCC \uACE0\uC815 \uC9C0\uCD9C \uC9C1\uC811 \uB123\uAE30\xB7\uB450 \uD3F0 \uAC19\uC774 \uC4F0\uAE30\uB97C \uD560 \uC218 \uC5C6\uC5B4\uC694.") : null, /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.6875rem] text-slate-400 leading-relaxed"
+    className: "text-[0.6875rem] text-slate-400 leading-relaxed hint"
   }, "Supabase SQL Editor\uC5D0 \uBD99\uC5EC\uB123\uACE0 Run. \uC5EC\uB7EC \uBC88 \uC2E4\uD589\uD574\uB3C4 \uC548\uC804\uD569\uB2C8\uB2E4. \uD604\uC7AC DB \uC2A4\uD0A4\uB9C8: ", dbSchemaVersion ?? '확인 전', ". \uCC98\uC74C \uC124\uCE58\uD560 \uB54C\uB294 \uD568\uAED8 \uBC1B\uC740 ", /*#__PURE__*/React.createElement("b", null, "\uCD08\uAE30\uD654 SQL"), "\uC744 \uBA3C\uC800 \uD55C \uBC88 \uC2E4\uD589\uD558\uC138\uC694.")), /*#__PURE__*/React.createElement("div", {
     className: "bg-slate-950 p-3 rounded-xl border border-emerald-500/40 space-y-2"
   }, /*#__PURE__*/React.createElement("span", {
     className: "font-bold text-emerald-300"
   }, "\uD83D\uDCDE \uBC1B\uC744 \uCE74\uB4DC\uC0AC \uBC1C\uC2E0\uBC88\uD638"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.6875rem] text-slate-400 leading-relaxed"
+    className: "text-[0.6875rem] text-slate-400 leading-relaxed hint"
   }, "\uB4F1\uB85D\uD558\uBA74 \uC774 \uBC88\uD638\uC5D0\uC11C \uC628 \uBB38\uC790\uB9CC \uC790\uB3D9 \uB4F1\uB85D\uD569\uB2C8\uB2E4. \uBE44\uC6CC \uB450\uBA74 \uBC88\uD638\uB294 \uAC80\uC0AC\uD558\uC9C0 \uC54A\uACE0 \uBB38\uC790 \uB0B4\uC6A9\uB9CC \uAC80\uC0AC\uD569\uB2C8\uB2E4. \uD3EC\uC6CC\uB354\uAC00 \uBB38\uC790 \uC55E\uC5D0 ", /*#__PURE__*/React.createElement("code", null, "\uBCF4\uB0B8\uC0AC\uB78C : \uBC88\uD638"), " \uC904\uC744 \uBD99\uC5EC \uBCF4\uB0B4\uC57C \uBC88\uD638 \uAC80\uC0AC\uAC00 \uB429\uB2C8\uB2E4."), /*#__PURE__*/React.createElement("div", {
     className: "flex gap-2"
   }, /*#__PURE__*/React.createElement("input", {
@@ -16916,7 +17043,7 @@ function App() {
     onClick: () => copyToClipboard(SUPABASE_KEY, 'apikey 값'),
     className: "bg-emerald-600 text-white px-2.5 py-1 rounded font-bold"
   }, "\uBCF5\uC0AC")), /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.6875rem] text-slate-400"
+    className: "text-[0.6875rem] text-slate-400 hint"
   }, "\uD5E4\uB354 ", /*#__PURE__*/React.createElement("code", null, "Content-Type: application/json"), "\uB3C4 \uD568\uAED8 \uB123\uC5B4\uC8FC\uC138\uC694.")), /*#__PURE__*/React.createElement("div", {
     className: "bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2"
   }, /*#__PURE__*/React.createElement("span", {
@@ -16932,7 +17059,7 @@ function App() {
     }, null, 2), `${m.name}용 JSON`),
     className: `${mOn(m.key)} px-2.5 py-1.5 rounded font-bold`
   }, m.name, "\uC6A9 \uBCF5\uC0AC"))), /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.6875rem] text-slate-400 leading-relaxed"
+    className: "text-[0.6875rem] text-slate-400 leading-relaxed hint"
   }, /*#__PURE__*/React.createElement("code", null, '{발신번호}'), ", ", /*#__PURE__*/React.createElement("code", null, '{문자내용}'), "\uC740 \uD3EC\uC6CC\uB354 \uC571\uC774\uB098 \uB2E8\uCD95\uC5B4\uC5D0\uC11C \uC4F0\uB294 \uC790\uB9AC\uD45C\uC2DC\uC790\uB85C \uBC14\uAFD4 \uB123\uC73C\uC138\uC694(\uC571\uB9C8\uB2E4 \uC774\uB984\uC774 \uB2E4\uB985\uB2C8\uB2E4). \uCF54\uB4DC\uB97C \uBC14\uAFB8\uBA74 ", /*#__PURE__*/React.createElement("code", null, "fam_code"), "\uB3C4 \uAF2D \uC0C8 \uAC12\uC73C\uB85C \uBC14\uAFD4\uC57C \uD569\uB2C8\uB2E4. \uC544\uC774\uD3F0\uC740 \uC544\uB798 ", /*#__PURE__*/React.createElement("b", null, "\uD83C\uDF4E \uC544\uC774\uD3F0 \uB2E8\uCD95\uC5B4 \uC124\uBA85\uC11C"), "\uB97C \uBCF4\uC138\uC694.")), /*#__PURE__*/React.createElement("details", {
     className: "bg-slate-950 rounded-xl border border-sky-600/50",
     "data-ios-guide": true
@@ -17028,7 +17155,7 @@ function App() {
   }, /*#__PURE__*/React.createElement("span", {
     className: "font-bold text-violet-300"
   }, "\uD83E\uDD16 MacroDroid \uB4F1 \uC790\uB3D9\uD654 \uC571 (\uC6D0\uBB38 \uBC29\uC2DD)"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.6875rem] text-slate-400 leading-relaxed"
+    className: "text-[0.6875rem] text-slate-400 leading-relaxed hint"
   }, "\uBCF8\uBB38\uC5D0 \uBB38\uC790 \uC6D0\uBB38\uC744 \uADF8\uB300\uB85C \uB123\uACE0, \uAC00\uC871 \uCF54\uB4DC\xB7\uACB0\uC81C\uC790\uB294 \uD5E4\uB354\uB85C \uBCF4\uB0C5\uB2C8\uB2E4. JSON\uC744 \uB9CC\uB4E4 \uD544\uC694\uAC00 \uC5C6\uC5B4 \uC904\uBC14\uAFC8\xB7\uB530\uC634\uD45C\uAC00 \uC788\uC5B4\uB3C4 \uAE68\uC9C0\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uBA54\uC2DC\uC9C0 \uC571\uC758 ", /*#__PURE__*/React.createElement("b", null, "\uC54C\uB9BC"), "\uC744 \uC77D\uC73C\uBA74 RCS \uCE74\uB4DC \uBB38\uC790(\uD655\uC778\uB41C \uBC1C\uC2E0\uBC88\uD638)\uB3C4 \uC7A1\uD799\uB2C8\uB2E4."), /*#__PURE__*/React.createElement("div", {
     className: "flex justify-between items-center gap-2"
   }, /*#__PURE__*/React.createElement("p", {
@@ -17045,7 +17172,7 @@ function App() {
   }, m.name, "\uC6A9 \uD5E4\uB354 \uBCF5\uC0AC"))), /*#__PURE__*/React.createElement("p", {
     className: "text-[0.6875rem] text-slate-400 leading-relaxed"
   }, "\uD5E4\uB354 4\uC904: ", /*#__PURE__*/React.createElement("code", null, "apikey"), " \xB7 ", /*#__PURE__*/React.createElement("code", null, "Content-Type: text/plain"), " \xB7 ", /*#__PURE__*/React.createElement("code", null, "x-family-code"), " \xB7 ", /*#__PURE__*/React.createElement("code", null, "x-payer"), " (\uAD6C\uC131\uC6D0\uB9C8\uB2E4 ", members.map(m => `${m.name} ${payerHeader(m.key)}`).join(' · '), ", \uC704 \uBC84\uD2BC\uC73C\uB85C \uBCF5\uC0AC. \uC608\uC804 husband\xB7wife\uB3C4 \uADF8\uB300\uB85C \uB429\uB2C8\uB2E4). \uACB0\uC81C\uC790 \uAC12\uC744 \uC54C\uC544\uBCF4\uC9C0 \uBABB\uD558\uBA74 \uB0A8\uD3B8\uC73C\uB85C \uB4F1\uB85D\uD558\uACE0 \uD83D\uDCE8 \uC218\uC2E0 \uAE30\uB85D\uC5D0 \u26A0\uFE0F \uACBD\uACE0\uB97C \uB0A8\uAE41\uB2C8\uB2E4. \uBCF8\uBB38 \uC608(MacroDroid \uC54C\uB9BC \uD2B8\uB9AC\uAC70): ", /*#__PURE__*/React.createElement("code", null, '보낸사람 : [notification_title]'), " \uB2E4\uC74C \uC904\uC5D0 ", /*#__PURE__*/React.createElement("code", null, '[notification]'), ". Content-Type\uC774 \uBE60\uC9C0\uBA74 \uB4F1\uB85D\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."), /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.6875rem] text-slate-400 leading-relaxed"
+    className: "text-[0.6875rem] text-slate-400 leading-relaxed hint"
   }, "\uB300\uD654\uCC3D\uC744 \uC5F4\uC5B4 \uB454 \uCC44 \uBB38\uC790\uAC00 \uC624\uBA74 \uC54C\uB9BC\uC774 \uB728\uC9C0 \uC54A\uC544 \uB193\uCE60 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uC77C\uBC18 \uBB38\uC790\uB294 ", /*#__PURE__*/React.createElement("b", null, "SMS \uC218\uC2E0"), " \uD2B8\uB9AC\uAC70 \uB9E4\uD06C\uB85C\uB97C \uD558\uB098 \uB354 \uB9CC\uB4E4\uC5B4 \uD568\uAED8 \uC4F0\uC138\uC694 (\uBCF8\uBB38: ", /*#__PURE__*/React.createElement("code", null, "\uBCF4\uB0B8\uC0AC\uB78C : "), "+SMS \uBC1C\uC2E0\uBC88\uD638, \uB2E4\uC74C \uC904\uC5D0 SMS \uB0B4\uC6A9). \uAC19\uC740 \uBB38\uC790\uAC00 \uB450 \uBC88 \uC640\uB3C4 \uD55C \uBC88\uB9CC \uB4F1\uB85D\uB429\uB2C8\uB2E4."), /*#__PURE__*/React.createElement("details", {
     className: "bg-slate-900 rounded-lg border border-violet-800/50"
   }, /*#__PURE__*/React.createElement("summary", {
@@ -17144,7 +17271,7 @@ function App() {
     onClick: () => setShowInbox(false),
     className: "text-slate-400"
   }, "\u2715"))), /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.6875rem] text-slate-400 leading-relaxed"
+    className: "text-[0.6875rem] text-slate-400 leading-relaxed hint"
   }, "\uC11C\uBC84\uAC00 \uBC1B\uC740 \uBB38\uC790 \uC911 \uAE08\uC561(\u2026\uC6D0)\uC774 \uC788\uB294 \uAC83\uB9CC 60\uC77C\uAC04 \uBCF4\uAD00\uD569\uB2C8\uB2E4. \uAC1C\uC778 \uBB38\uC790\uB294 \uC800\uC7A5\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."), /*#__PURE__*/React.createElement("div", {
     className: "flex gap-1.5"
   }, [['all', '전체'], ['problem', '무시·경고만']].map(([k, label]) => /*#__PURE__*/React.createElement("button", {
@@ -17212,7 +17339,7 @@ function App() {
       }, "\uC0AD\uC81C")));
     });
   })()), /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.625rem] text-slate-500 leading-relaxed"
+    className: "text-[0.625rem] text-slate-500 leading-relaxed hint"
   }, "\uBB34\uC2DC\uB41C \uBB38\uC790\uB294 \uBC1C\uC2E0\uBC88\uD638\uB97C \uCD94\uAC00\uD558\uAC70\uB098 \uD574\uC11D \uADDC\uCE59\uC774 \uBC14\uB010 \uB4A4 [\uB2E4\uC2DC \uCC98\uB9AC]\uB85C \uB4F1\uB85D\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uC11C\uBC84\uC5D0 \uB2FF\uC9C0 \uBABB\uD55C \uBB38\uC790(\uC778\uD130\uB137 \uB04A\uAE40 \uB4F1)\uB294 \uC5EC\uAE30\uC5D0 \uC5C6\uC73C\uB2C8, \uBA54\uC2DC\uC9C0 \uC571\uC5D0\uC11C \uBCF5\uC0AC\uD574 [\uBB38\uC790 \uBD99\uC5EC\uB123\uAE30]\uB85C \uB123\uC5B4\uC8FC\uC138\uC694."))), showFixed && (() => {
     // [v2.09] 📋 고정 지출 목록: 이번 달 것(날짜 순) · 지난달 말 것 · 이번 달은 안 나가는 것 · ＋ 직접 넣기 · 뺀 것 되돌리기
     const won = n => `${Number(n || 0).toLocaleString()}원`;
@@ -17322,7 +17449,7 @@ function App() {
       className: "shrink-0 px-2 py-1 rounded bg-slate-800 text-slate-200",
       "data-fixed-unoff": b
     }, "\uB418\uB3CC\uB9AC\uAE30"))))), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500 leading-relaxed"
+      className: "text-[0.625rem] text-slate-500 leading-relaxed hint"
     }, "\uD83D\uDD0E \uC790\uB3D9: 3\uB2EC \uB9E4\uB2EC \uAC19\uC740 \uB0A0\uCBE4 \uB098\uAC04 \uAD00\uB9AC\uBE44\xB7\uACF5\uACFC\uAE08\xB7\uD1B5\uC2E0\uBE44\xB7\uBCF4\uD5D8\xB7\uAD6C\uB3C5\xB7\uB300\uCD9C \uC0C1\uD658\xB7\uC801\uAE08 \uB0A9\uC785 \uB4F1 \xB7 \u270D\uFE0F \uC9C1\uC811: \uB0B4\uAC00 \uB123\uC740 \uAC83 (3\uB2EC\uC744 \uC548 \uCC44\uC6CC\uB3C4, \uBA87 \uB2EC\uB9C8\uB2E4\uC5EC\uB3C4)", fixedServer ? ' · 넣은 것·넘긴 것·뺀 것은 두 폰이 같이 봐요' : '', ". \uC904\uC744 \uB204\uB974\uBA74 \uB123\uAE30\xB7\uB118\uAE30\uAE30\xB7\uACE0\uCE58\uAE30\xB7\uBE7C\uAE30.")));
   })(), fixedForm && (() => {
     // [v2.09] ✏️ 고정 지출 직접 넣기·고치기
@@ -17419,7 +17546,7 @@ function App() {
       className: inp + (f.fromAuto ? ' opacity-70' : ''),
       "data-fx-name": true
     }), f.fromAuto && /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500 mt-0.5 leading-relaxed",
+      className: "text-[0.625rem] text-slate-500 mt-0.5 leading-relaxed hint",
       "data-fx-name-lock": true
     }, "\uC790\uB3D9\uC73C\uB85C \uCC3E\uC740 \uAC00\uAC8C\uB77C \uC774\uB984\uC740 \uADF8\uB300\uB85C\uC608\uC694 (\uB0B4\uC5ED\uACFC \uB9DE\uCDB0 \uBCF4\uB294 \uC774\uB984). \uB2E4\uB978 \uAC00\uAC8C\uBA74 \uFF0B \uC9C1\uC811 \uB123\uAE30\uB85C \uB123\uC5B4 \uC8FC\uC138\uC694."), fxSugOpen && !f.fromAuto && (() => {
       // [v2.10] 예전 내역의 가게 추천 (직접 입력과 같은 자모·초성 찾기 · 누르면 분류·금액·날짜·결제자·결제 수단을 채움)
@@ -17562,7 +17689,7 @@ function App() {
       key: o.value,
       value: o.value
     }, o.label)))), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500 leading-relaxed"
+      className: "text-[0.625rem] text-slate-500 leading-relaxed hint"
     }, "\uC774 \uAC00\uAC8C \uC774\uB984\uC758 \uB0B4\uC5ED\uC774 \uADF8 \uB2EC\uC5D0 \uC788\uC73C\uBA74 '\uB098\uAC10'\uC73C\uB85C \uBD10\uC694 (\uBD84\uB958\uAC00 \uB2EC\uB77C\uB3C4). \uC9C1\uC811 \uB123\uC740 \uAC83\uC740 3\uB2EC\uC744 \uCC44\uC6B0\uC9C0 \uC54A\uC544\uB3C4 \uBC14\uB85C \uACE0\uC815 \uC9C0\uCD9C\uB85C \uBD10\uC694", ev > 1 ? ` (${fxEveryLabel(ev)} 나가는 달에만)` : '', ". \uB450 \uD3F0\uC774 \uAC19\uC774 \uC368\uC694."), /*#__PURE__*/React.createElement("div", {
       className: "flex gap-2"
     }, /*#__PURE__*/React.createElement("button", {
@@ -17627,7 +17754,7 @@ function App() {
       className: "w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100",
       "data-fixed-pick-q": true
     }), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500"
+      className: "text-[0.625rem] text-slate-500 hint"
     }, M, "\uC6D4 \uC55E\uB4A4 7\uC77C\uC758 \uC9C0\uCD9C \xB7 \uAC19\uC740 \uAC00\uAC8C \xB7 \uAE08\uC561\uC774 \uBE44\uC2B7\uD55C \uAC83 \uBA3C\uC800", x.amount ? ` (예상 약 ${won(x.amount)})` : ''), list.length === 0 && /*#__PURE__*/React.createElement("p", {
       className: "text-slate-500 py-2"
     }, "\uB9DE\uB294 \uC9C0\uCD9C\uC774 \uC5C6\uC5B4\uC694"), list.map(({
@@ -17921,7 +18048,7 @@ function App() {
     }, o.label)), /*#__PURE__*/React.createElement("option", {
       value: PAY_ADD
     }, "\uFF0B \uCE74\uB4DC \uC9C1\uC811 \uCD94\uAC00\u2026")), cardAdd && cardAdd.at === 'manual' && cardAddFormEl(), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500 mt-0.5"
+      className: "text-[0.625rem] text-slate-500 mt-0.5 hint"
     }, "\uC790\uB3D9\uC774\uCCB4\xB7\uBB34\uD1B5\uC7A5\uC785\uAE08\xB7\uACC4\uC88C\uC774\uCCB4\uB294 \uD83C\uDFE6 \uACC4\uC88C\uC774\uCCB4\uB97C \uACE0\uB974\uC138\uC694."))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
       className: "text-[0.6875rem] text-slate-400"
     }, "\uD83D\uDCDD \uBA54\uBAA8 (\uC120\uD0DD)"), /*#__PURE__*/React.createElement("input", {
@@ -17986,7 +18113,7 @@ function App() {
         },
         className: "text-slate-400"
       }, "\u2715")), inputReturn === 'payslip' && !d.id && !d.read && renderInputKinds('payslip'), inputReturn === 'payslip' && !d.id && !d.read && /*#__PURE__*/React.createElement("p", {
-        className: "text-[0.6875rem] text-slate-400"
+        className: "text-[0.6875rem] text-slate-400 hint"
       }, "\uBA85\uC138\uC11C \uC0AC\uC9C4\uC740 \uD83D\uDCF7 \uC0AC\uC9C4\uC73C\uB85C \uB4F1\uB85D\uC5D0 \uC62C\uB9AC\uBA74 AI\uAC00 \uD56D\uBAA9\uC744 \uC77D\uC5B4\uC694. \uC9C0\uB09C \uBA85\uC138\uC11C \uBAA9\uB85D\uC740 \uD83D\uDCCA \uD1B5\uACC4 \u203A \uD83D\uDCBC \uAE09\uC5EC\uBA85\uC138\uC11C\uC5D0\uC11C \uBD05\uB2C8\uB2E4."), d.read?.model && /*#__PURE__*/React.createElement("p", {
         className: "text-[0.6875rem] text-slate-500"
       }, "\uD83E\uDD16 ", d.read.model, "\uB85C \uC77D\uC74C", d.read.total > 1 ? ` · 같이 올린 명세서 ${d.read.total}개 중 ${d.read.pos}번째${d.read.photos?.length ? ` (사진 ${d.read.photos.join('·')}번)` : ''}` : '', " \xB7 \uD2C0\uB9B0 \uACF3\uC740 \uACE0\uCE5C \uB4A4 \uC800\uC7A5"), d.read?.monthMissing && /*#__PURE__*/React.createElement("p", {
@@ -18122,7 +18249,7 @@ function App() {
       }, "\uFF0B \uACF5\uC81C \uD56D\uBAA9 \uCD94\uAC00")), (d.refs || []).length > 0 && /*#__PURE__*/React.createElement("p", {
         className: "text-[0.6875rem] text-slate-500"
       }, "\uCC38\uC870: ", d.refs.map(r => `${r.name} ${r.value}`).join(' · ')), /*#__PURE__*/React.createElement("div", {
-        className: "grid grid-cols-3 gap-1.5 text-center"
+        className: "grid grid-cols-3 gap-1.5 text-center big-rows"
       }, /*#__PURE__*/React.createElement("div", {
         className: "bg-slate-950 rounded-lg p-1.5 border border-slate-800"
       }, /*#__PURE__*/React.createElement("p", {
@@ -18235,7 +18362,7 @@ function App() {
       onClick: () => setPsEdit(newPayslipDraft()),
       className: "py-2 rounded-lg font-bold bg-slate-800 text-slate-200"
     }, "\u270D\uFE0F \uC9C1\uC811 \uC785\uB825")), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500 leading-relaxed"
+      className: "text-[0.625rem] text-slate-500 leading-relaxed hint"
     }, "\uC0AC\uC9C4\uC740 AI(Gemini)\uAC00 \uC77D\uC2B5\uB2C8\uB2E4. \uACB0\uC81C\uB97C \uC5F0\uACB0\uD558\uC9C0 \uC54A\uC740 \uBB34\uB8CC \uB4F1\uAE09\uC774\uBA74 \uBCF4\uB0B8 \uB0B4\uC6A9\uC774 \uAD6C\uAE00 \uC11C\uBE44\uC2A4 \uAC1C\uC120\uC5D0 \uC4F0\uC77C \uC218 \uC788\uC73C\uB2C8, \uADF8\uB54C\uB294 \uC774\uB984\xB7\uACC4\uC88C\uBC88\uD638\uB97C \uAC00\uB9AC\uACE0 \uCC0D\uAC70\uB098 \uC9C1\uC811 \uC785\uB825\uC744 \uC4F0\uC138\uC694. \uC5EC\uB7EC \uC7A5(\uCD5C\uB300 10\uC7A5)\uC744 \uD568\uAED8 \uACE0\uB974\uBA74, \uD55C \uBA85\uC138\uC11C\uB97C \uB098\uB220 \uCC0D\uC740 \uC0AC\uC9C4\uC740 \uD569\uCE58\uACE0 \uB2E4\uB978 \uB2EC\xB7\uB2E4\uB978 \uC720\uD615 \uBA85\uC138\uC11C\uB294 \uB530\uB85C \uC77D\uC5B4 \uD558\uB098\uC529 \uD655\uC778\uD569\uB2C8\uB2E4."), psState === 'loading' && /*#__PURE__*/React.createElement("p", {
       className: "text-slate-400 text-center py-4"
     }, "\uBD88\uB7EC\uC624\uB294 \uC911\u2026"), psState === 'missing' && /*#__PURE__*/React.createElement("p", {
@@ -18425,7 +18552,7 @@ function App() {
       },
       className: "w-full py-2 bg-indigo-600 text-white font-bold rounded-lg disabled:opacity-40"
     }, "\uC774 \uAE30\uAC04\uC73C\uB85C \uBCF4\uAE30")), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500"
+      className: "text-[0.625rem] text-slate-500 hint"
     }, "\u25C0 \u25B6\uB294 \uD55C \uB2EC\uC529(\uC5F0\uB3C4\uB294 \uD55C \uD574\uC529, \uCD5C\uADFC\xB7\uC9C1\uC811 \uACE0\uB978 \uAE30\uAC04\uC740 \uAC19\uC740 \uAE38\uC774\uB9CC\uD07C) \uC6C0\uC9C1\uC785\uB2C8\uB2E4. \uAC80\uC0C9\uC740 \uAE30\uBCF8\uC73C\uB85C \uC804\uCCB4 \uAE30\uAC04\uC5D0\uC11C \uCC3E\uACE0, \uAC80\uC0C9\uCC3D \uC544\uB798\uC5D0\uC11C \uC774 \uAE30\uAC04\uC73C\uB85C \uC881\uD790 \uC218 \uC788\uC5B4\uC694.")));
   })(), budgetEdit && (() => {
     const d = budgetEdit;
@@ -18448,7 +18575,7 @@ function App() {
       onClick: () => setBudgetEdit(null),
       className: "text-slate-400"
     }, "\u2715")), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.6875rem] text-slate-400 leading-relaxed"
+      className: "text-[0.6875rem] text-slate-400 leading-relaxed hint"
     }, "\uB9E4\uB2EC \uAC19\uC740 \uAE08\uC561\uC744 \uC501\uB2C8\uB2E4. \uB300\uCD9C\uC0C1\uD658\xB7\uAD00\uB9AC\uBE44 \uAC19\uC740 \uACE0\uC815\uBE44\uB3C4 \uD3EC\uD568\uD55C ", /*#__PURE__*/React.createElement("b", {
       className: "text-slate-200"
     }, "\uC9C0\uCD9C \uC804\uCCB4"), " \uAE30\uC900\uC785\uB2C8\uB2E4. \uC704 \uC694\uC57D \uCE74\uB4DC\uC758 [\uC804\uCCB4]\uB294 \uD569\uC0B0, [", members.map(m => m.name).join(']·['), "]\uB294 \uAC01\uC790 \uC608\uC0B0\uC73C\uB85C \uBCF4\uC5EC\uC694."), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
@@ -18693,7 +18820,7 @@ function App() {
         key: l.id,
         value: l.id
       }, l.name, l.lender ? ` (${l.lender})` : '')))), fromInput && loans.length === 1 && /*#__PURE__*/React.createElement("p", {
-        className: "text-[0.6875rem] text-slate-400"
+        className: "text-[0.6875rem] text-slate-400 hint"
       }, "\uD83C\uDFE0 ", loans[0].name, " \uC0C1\uD658 \xB7 \uC740\uD589 \uC571 \uD654\uBA74\uC740 \uD83D\uDCF7 \uC0AC\uC9C4\uC73C\uB85C \uB4F1\uB85D\uC5D0 \uC62C\uB824\uB3C4 \uB3FC\uC694"), fromInput && /*#__PURE__*/React.createElement("button", {
         onClick: () => {
           setPayEdit(null);
@@ -18857,7 +18984,7 @@ function App() {
         placeholder: "\uD83D\uDCDD \uBA54\uBAA8 (\uC120\uD0DD)",
         className: inp
       }), /*#__PURE__*/React.createElement("p", {
-        className: "text-[0.625rem] text-slate-500"
+        className: "text-[0.625rem] text-slate-500 hint"
       }, "\uB300\uCD9C \uACC4\uC88C\uBC88\uD638\uB294 \uADF8 \uB300\uCD9C\uC758 \uBC88\uD638\uC785\uB2C8\uB2E4 (\uC790\uB3D9\uC774\uCCB4 \uCD9C\uAE08 \uACC4\uC88C \uC544\uB2D8). \uD83D\uDCF7 \uCEA1\uCC98\uB85C \uC77D\uC740 \uBC88\uD638\uAC00 \uAC19\uC73C\uBA74 \uC774 \uB300\uCD9C\uC5D0 \uBC18\uC601\uD569\uB2C8\uB2E4. \uB2F4\uBCF4\uC8FC\uD0DD \uC8FC\uC18C\uB294 \uB123\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."), /*#__PURE__*/React.createElement("div", {
         className: "flex gap-2 pt-1"
       }, /*#__PURE__*/React.createElement("button", {
@@ -18909,7 +19036,7 @@ function App() {
       }
       const info = [['최초 대출금액', d.principal && won(d.principal)], ['대출 잔액', d.balance && won(d.balance)], ['금리', d.rate && `${d.rate}% ${d.rate_type || ''}`], ['상환 방법', d.repay_method], ['기간', d.start_date && `${d.start_date} ~ ${d.maturity_date || ''}`], ['대출 기간', d.term_months && `${d.term_months}개월`], ['다음 납부', d.next_due?.date && `${d.next_due.date}${d.next_due.total ? ` · ${won(d.next_due.total)}` : ''}`]].filter(([, v]) => v);
       return shell('🏠 읽은 내용 확인', () => setLoanRead(null), /*#__PURE__*/React.createElement(React.Fragment, null, R.model && /*#__PURE__*/React.createElement("p", {
-        className: "text-[0.6875rem] text-slate-500"
+        className: "text-[0.6875rem] text-slate-500 hint"
       }, "\uD83E\uDD16 ", R.model, "\uB85C \uC0AC\uC9C4 ", R.photos, "\uC7A5 \uC77D\uC74C \xB7 \uD2C0\uB9B0 \uACF3\uC740 \uC800\uC7A5\uD55C \uB4A4 \uACE0\uCE60 \uC218 \uC788\uC5B4\uC694"), /*#__PURE__*/React.createElement("div", {
         className: "bg-slate-950 rounded-xl border border-slate-800 p-2 space-y-1.5"
       }, /*#__PURE__*/React.createElement("div", {
@@ -19150,7 +19277,7 @@ function App() {
       onClick: () => setLoanEdit(newLoanDraft()),
       className: "py-2 rounded-lg font-bold bg-slate-800 text-slate-200"
     }, "\u270D\uFE0F \uC9C1\uC811 \uB4F1\uB85D")), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500 leading-relaxed"
+      className: "text-[0.625rem] text-slate-500 leading-relaxed hint"
     }, "\uC740\uD589 \uC571\uC758 '\uB300\uCD9C\uC815\uBCF4 \uC870\uD68C'\uC640 '\uC0C1\uD658\uB0B4\uC5ED \uC870\uD68C' \uD654\uBA74\uC744 \uCEA1\uCC98\uD574 \uD568\uAED8(\uCD5C\uB300 10\uC7A5) \uC62C\uB9AC\uBA74 AI\uAC00 \uC794\uC561\xB7\uAE08\uB9AC\uC640 \uD68C\uCC28\uBCC4 \uC6D0\uAE08\xB7\uC774\uC790\uB97C \uC77D\uC2B5\uB2C8\uB2E4. \uC774\uBBF8 \uB123\uC740 \uD68C\uCC28\uB294 \uAC74\uB108\uB701\uB2C8\uB2E4. \uB300\uCD9C \uACC4\uC88C\uBC88\uD638\uB3C4 \uC77D\uC2B5\uB2C8\uB2E4(\uC790\uB3D9\uC774\uCCB4 \uACC4\uC88C\xB7\uC8FC\uC18C\xB7\uB2F4\uB2F9\uC790\uB294 \uC77D\uC9C0 \uC54A\uC74C). \uC0C1\uD658\uD560 \uB54C\uB9C8\uB2E4 \uC6D0\uAE08+\uC774\uC790 \uD569\uACC4\uB97C \uC9C0\uCD9C(\uC8FC\uAC70/\uACE0\uC815\uBE44 \u203A \uB300\uCD9C\uC0C1\uD658)\uB85C \uB123\uC2B5\uB2C8\uB2E4."), loanState === 'loading' && /*#__PURE__*/React.createElement("p", {
       className: "text-slate-400 text-center py-4"
     }, "\uBD88\uB7EC\uC624\uB294 \uC911\u2026"), loanState === 'missing' && /*#__PURE__*/React.createElement("p", {
@@ -19421,7 +19548,7 @@ function App() {
         onClick: () => setGiftPersonForm(null),
         className: "px-3 py-1.5 bg-slate-800 text-slate-300 rounded-lg"
       }, "\uCDE8\uC18C"))), /*#__PURE__*/React.createElement("div", {
-        className: "grid grid-cols-3 gap-2 text-center"
+        className: "grid grid-cols-3 gap-2 text-center big-rows"
       }, /*#__PURE__*/React.createElement("div", {
         className: "bg-slate-950 rounded-xl p-2 border border-slate-800"
       }, /*#__PURE__*/React.createElement("p", {
@@ -19715,7 +19842,7 @@ function App() {
       }, String(e.date).slice(5, 10), " ", e.store, " ", Number(e.amount).toLocaleString(), "\uC6D0"))) : /*#__PURE__*/React.createElement("p", {
         className: "text-[0.625rem] text-amber-300"
       }, "\uAC19\uC740 \uAE08\uC561(\xB110\uC77C)\uC774\uB098 \uCD5C\uADFC \uACBD\uC870\uC0AC \uC9C0\uCD9C\uC774 \uC5C6\uC5B4\uC694. \uC790\uB3D9 \uB4F1\uB85D\uC744 \uC4F0\uC138\uC694."))), !sent && /*#__PURE__*/React.createElement("p", {
-        className: "text-[0.625rem] text-slate-500"
+        className: "text-[0.625rem] text-slate-500 hint"
       }, "\uBC1B\uC740 \uBD80\uC870\uB294 \uADF8 \uC6B0\uB9AC \uACBD\uC870\uC0AC\uC758 \uC218\uC785(\uB2EC\uB9C8\uB2E4 1\uAC74)\uC5D0 \uB354\uD574\uC838\uC694."), /*#__PURE__*/React.createElement("input", {
         value: d.memo || '',
         onChange: e => set({
@@ -19840,7 +19967,7 @@ function App() {
       }, /*#__PURE__*/React.createElement("p", {
         className: "font-bold text-emerald-300"
       }, "\uBC1B\uC740 \uBD80\uC870 \uD55C\uAEBC\uBC88\uC5D0 \uB123\uAE30 ", filled.length ? `· ${filled.length}명 ${filled.reduce((t, r) => t + numOf(r.amount), 0).toLocaleString()}원` : ''), /*#__PURE__*/React.createElement("p", {
-        className: "text-[0.625rem] text-slate-500"
+        className: "text-[0.625rem] text-slate-500 hint"
       }, "\uCC98\uC74C \uBCF4\uB294 \uC774\uB984\uC740 \uC544\uB798 \uC18C\uC18D\xB7\uC778\uB9E5\uC73C\uB85C \uC0C8\uB85C \uB4F1\uB85D\uB3FC\uC694. \uC788\uB294 \uC774\uB984\uC740 \uADF8 \uC0AC\uB78C \uAE30\uB85D\uC5D0 \uB354\uD574\uC838\uC694."), chips(giftGroups().map(g => [g, g]), d.defGrp, g => set({
         defGrp: g
       })), chips(sideOpts, d.defSide, k => set({
@@ -19970,7 +20097,7 @@ function App() {
         "data-bal-numoff": true
       }, "\u26A0\uFE0F \uC77D\uC740 \uACC4\uC88C\uBC88\uD638(\u2026", rd.slice(-4), ")\uC640 \uC774 \uD1B5\uC7A5\uC758 \uBC88\uD638(\u2026", ad.slice(-4), ")\uAC00 \uB2EC\uB77C\uC694 \u2014 \uB2E4\uB978 \uD1B5\uC7A5\uC774\uBA74 '\uFF0B \uC0C8 \uD1B5\uC7A5\uC73C\uB85C \uB4F1\uB85D'\uC744 \uACE0\uB974\uC138\uC694.") : null;
     })(), !isNew && /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500"
+      className: "text-[0.625rem] text-slate-500 hint"
     }, "\uC800\uC7A5\uD558\uBA74 \uC794\uC561\xB7\uAE30\uC900\uC77C\uC774 \uBC14\uB00C\uACE0 \uD83D\uDCC8 \uD3C9\uAC00 \uAE30\uB85D\uC5D0 \uB0A8\uC544\uC694.")), isNew && !d.balItem && /*#__PURE__*/React.createElement("div", {
       className: "grid grid-cols-4 gap-1"
     }, ASSET_KINDS.map(([k, label]) => /*#__PURE__*/React.createElement("button", {
@@ -20034,7 +20161,7 @@ function App() {
       }),
       className: inp
     }))), d.kind === '자동차' && /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500"
+      className: "text-[0.625rem] text-slate-500 hint"
     }, "\uAC10\uAC00\uB294 \uC9C1\uC811: \uAC00\uB054 \uC911\uACE0\uCC28 \uC2DC\uC138\uB97C \uBCF4\uACE0 \uC9C0\uAE08 \uAC00\uCE58\uB97C \uACE0\uCCD0 \uC8FC\uC138\uC694. \uACE0\uCE60 \uB54C\uB9C8\uB2E4 \uD3C9\uAC00 \uAE30\uB85D\uC5D0 \uB0A8\uC544\uC694."), d.kind === '부동산' && d.sub_kind !== '전세보증금' && /*#__PURE__*/React.createElement("p", {
       className: "text-[0.625rem] text-slate-500"
     }, "KB\uC2DC\uC138\xB7\uC2E4\uAC70\uB798\uAC00\uB97C \uBCF4\uACE0 \uAC00\uB054 \uACE0\uCCD0 \uC8FC\uC138\uC694."), d.kind !== '통장' && /*#__PURE__*/React.createElement("div", {
@@ -20209,7 +20336,7 @@ function App() {
       const rows = [['은행', d.bank], ['월 납입액', d.kind === '적금' && Number(d.monthly) ? `${Number(d.monthly).toLocaleString()}원` : ''], ['원금', d.kind === '예금' && Number(d.principal) ? `${Number(d.principal).toLocaleString()}원` : ''], ['금리', Number(d.rate) ? `${Number(d.rate)}%` : ''], ['기간', d.start_date ? `${d.start_date} ~ ${d.maturity_date || ''}` : ''], ['납입일', d.kind === '적금' && d.pay_day ? `매달 ${d.pay_day}일` : ''], ['이자 세금', d.kind !== '자유' && !R.targetId ? d.tax_type : ''], ['우대 최고', Number(info.max_rate) > Number(info.rate || 0) ? `${Number(info.max_rate)}%${R.targetId ? '' : ' (메모에 남김)'}` : ''], ['납입 회차', info.paid_count ? `${info.paid_count}${info.total_count ? ` / ${info.total_count}` : ''}회` : ''], ['통장 잔액', info.balance ? `${Number(info.balance).toLocaleString()}원` : '']].filter(([, v]) => v);
       const skip = () => setSavRead(nextSavRead(R));
       return shell(`🏦 읽은 내용 확인${R.total > 1 ? ` (${R.pos}/${R.total})` : ''}`, skip, /*#__PURE__*/React.createElement(React.Fragment, null, R.model && /*#__PURE__*/React.createElement("p", {
-        className: "text-[0.6875rem] text-slate-500"
+        className: "text-[0.6875rem] text-slate-500 hint"
       }, "\uD83E\uDD16 ", R.model, "\uB85C \uC0AC\uC9C4 ", R.photos, "\uC7A5 \uC77D\uC74C \xB7 \uD2C0\uB9B0 \uACF3\uC740 \uC800\uC7A5\uD55C \uB4A4 \u270F\uFE0F \uC815\uBCF4\uC5D0\uC11C \uACE0\uCE60 \uC218 \uC788\uC5B4\uC694"), /*#__PURE__*/React.createElement("div", {
         className: "bg-slate-950 rounded-xl border border-slate-800 p-2 space-y-1.5"
       }, /*#__PURE__*/React.createElement("div", {
@@ -20308,7 +20435,7 @@ function App() {
       }, "\uB0A9\uC785 \uB0B4\uC5ED ", R.pays.length, "\uAC74 ", R.pays.length > fresh.length && /*#__PURE__*/React.createElement("span", {
         className: "text-[0.625rem] text-slate-500 font-normal"
       }, "\xB7 \uC774\uBBF8 \uC788\uB294 ", R.pays.length - fresh.length, "\uAC74\uC740 \uAC74\uB108\uB700")), R.pays.some(p => p.opening) && /*#__PURE__*/React.createElement("p", {
-        className: "text-[0.625rem] text-slate-500"
+        className: "text-[0.625rem] text-slate-500 hint"
       }, "\uAC70\uB798\uB0B4\uC5ED \uD654\uBA74\uC774 \uC5C6\uC5B4 \uD654\uBA74\uC758 \uC794\uC561\uC744 \uC2DC\uC791 \uC794\uC561\uC73C\uB85C \uB123\uC2B5\uB2C8\uB2E4. \uC55E\uC73C\uB85C \uB123\uB294 \uB3C8\uC740 \u270D\uFE0F \uB0A9\uC785\uC774\uB098 \uAC70\uB798\uB0B4\uC5ED \uCEA1\uCC98\uB85C \uB354\uD558\uC138\uC694."), R.pays.length === 0 && /*#__PURE__*/React.createElement("p", {
         className: "text-slate-500"
       }, "\uAC70\uB798(\uB0A9\uC785) \uB0B4\uC5ED \uD654\uBA74\uC740 \uC5C6\uC5C8\uC5B4\uC694.", autoRows.length === 0 ? ' 넣은 돈을 맞추려면 거래내역 화면도 캡처해 올리거나 저장한 뒤 ✍️ 납입으로 넣으세요.' : ''), R.pays.map((p, i) => /*#__PURE__*/React.createElement("label", {
@@ -20643,7 +20770,7 @@ function App() {
         placeholder: "\uD83D\uDCDD \uBA54\uBAA8 (\uC120\uD0DD)",
         className: inp
       }), /*#__PURE__*/React.createElement("p", {
-        className: "text-[0.625rem] text-slate-500"
+        className: "text-[0.625rem] text-slate-500 hint"
       }, "\uACC4\uC88C\uBC88\uD638\uB294 \uADF8 \uC800\uCD95 \uD1B5\uC7A5\uC758 \uBC88\uD638\uC785\uB2C8\uB2E4 (\uC790\uB3D9\uC774\uCCB4 \uCD9C\uAE08 \uACC4\uC88C \uC544\uB2D8). \uD83D\uDCF7 \uCEA1\uCC98\uB85C \uC77D\uC740 \uBC88\uD638\uAC00 \uAC19\uC73C\uBA74 \uC774 \uC800\uCD95\uC5D0 \uBC18\uC601\uD569\uB2C8\uB2E4."), /*#__PURE__*/React.createElement("div", {
         className: "flex gap-2 pt-1"
       }, /*#__PURE__*/React.createElement("button", {
@@ -20844,14 +20971,14 @@ function App() {
     }, "\uC21C\uC790\uC0B0 (\uC800\uCD95 \u2212 \uB300\uCD9C)"), /*#__PURE__*/React.createElement("b", {
       className: `text-right ${saveSum - loanSum >= 0 ? 'text-emerald-300' : 'text-rose-300'}`
     }, (saveSum - loanSum).toLocaleString(), "\uC6D0"))), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500"
+      className: "text-[0.625rem] text-slate-500 hint"
     }, "\uC774\uC790\uB294 \uB9CC\uAE30 \uB54C \uBC1B\uC740 \uB3C8\uC73C\uB85C \uBC18\uC601\uB429\uB2C8\uB2E4. \uD1B5\uC7A5 \uC794\uACE0\xB7\uC9D1\uAC12\uC740 \uB4E4\uC5B4\uAC00\uC9C0 \uC54A\uC544\uC694.")), /*#__PURE__*/React.createElement("div", {
       className: "grid grid-cols-2 gap-2"
     }, /*#__PURE__*/React.createElement("button", {
       onClick: () => setSavEdit(newSavDraft('적금')),
       className: "py-2 rounded-lg font-bold bg-sky-600 text-white"
     }, "\uFF0B \uC800\uCD95 \uB4F1\uB85D"), capBtn(null, '📷 캡처 올리기')), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500"
+      className: "text-[0.625rem] text-slate-500 hint"
     }, "\uC740\uD589 \uC571\uC758 \uC801\uAE08\xB7\uC608\uAE08 \uAC00\uC785 \uC815\uBCF4\uC640 \uAC70\uB798\uB0B4\uC5ED \uD654\uBA74\uC744 \uCEA1\uCC98\uD574 \uD568\uAED8(\uCD5C\uB300 10\uC7A5) \uC62C\uB9AC\uBA74 AI\uAC00 \uAE08\uB9AC\xB7\uB9CC\uAE30\xB7\uB0A9\uC785 \uB0B4\uC5ED\uC744 \uC77D\uC2B5\uB2C8\uB2E4. \uD83D\uDCF7 \uC0AC\uC9C4\uC73C\uB85C \uB4F1\uB85D(\u2795 \uC785\uB825)\uC5D0 \uC62C\uB824\uB3C4 \uC54C\uC544\uBD10\uC694."), savState === 'loading' && /*#__PURE__*/React.createElement("p", {
       className: "text-slate-400 text-center py-4"
     }, "\uBD88\uB7EC\uC624\uB294 \uC911\u2026"), savState === 'missing' && /*#__PURE__*/React.createElement("p", {
@@ -20863,7 +20990,7 @@ function App() {
     }, "\uB4F1\uB85D\uB41C \uC800\uCD95\uC774 \uC5C6\uC2B5\uB2C8\uB2E4."), !savState && act.map(row), !savState && done.length > 0 && /*#__PURE__*/React.createElement("p", {
       className: "text-slate-500 pt-1"
     }, "\uB05D\uB09C \uC800\uCD95"), !savState && done.map(row), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-500 leading-relaxed"
+      className: "text-[0.625rem] text-slate-500 leading-relaxed hint"
     }, "\uB0A9\uC785\uC561\uC740 \uC9C0\uCD9C(\uC800\uCD95/\uD22C\uC790)\uB85C \uB4E4\uC5B4\uAC00 \uC9C0\uCD9C \uD569\uACC4\xB7\uC608\uC0B0\uC5D0 \uD3EC\uD568\uB429\uB2C8\uB2E4. \uB9CC\uAE30\xB7\uD574\uC9C0 \uB54C \uBC1B\uC740 \uB3C8\uC740 \uC218\uC785(\uAE08\uC735 \u203A \uC801\uAE08\xB7\uC608\uAE08 \uB9CC\uAE30)\uC73C\uB85C \uB123\uC5B4\uC694.")));
   })(), photoEdit && /*#__PURE__*/React.createElement(PhotoEditor, {
     key: photoEdit.key,
@@ -20935,7 +21062,7 @@ function App() {
     }, cardNumsExtra(A), ownerTxt(A))), /*#__PURE__*/React.createElement("p", {
       className: "text-[0.625rem] text-slate-400"
     }, cardBrief(pa))), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.6875rem] text-slate-400 leading-relaxed"
+      className: "text-[0.6875rem] text-slate-400 leading-relaxed hint"
     }, "\uC774 \uCE74\uB4DC\uC640 \uAC19\uC740 \uCE74\uB4DC\uB97C \uACE0\uB974\uC138\uC694. \uACE0\uB974\uBA74 \uB450 \uCE74\uB4DC\uC758 \uC0AC\uC6A9 \uB0B4\uC5ED\uC744 \uB098\uB780\uD788 \uBCF4\uC5EC \uC8FC\uACE0, \uD655\uC778\uD55C \uB4A4\uC5D0 \uD569\uCCD0\uC694."), /*#__PURE__*/React.createElement("div", {
       className: "space-y-1.5"
     }, cardRootsList.filter(o => o.id !== A.id).map(o => {
@@ -21015,7 +21142,7 @@ function App() {
         b: x.more.b + 20
       }
     }))), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.625rem] text-slate-400 leading-relaxed bg-slate-950 border border-slate-800 rounded-lg p-2",
+      className: "text-[0.625rem] text-slate-400 leading-relaxed bg-slate-950 border border-slate-800 rounded-lg p-2 hint",
       "data-cardcmp-after": true
     }, "\uD569\uCE5C \uB4A4: \uD83D\uDCB3 ", /*#__PURE__*/React.createElement("b", {
       className: "text-slate-200"
@@ -21384,7 +21511,7 @@ function App() {
       className: `text-right font-bold ${g.diff === 0 ? 'text-emerald-300' : 'text-amber-300'}`,
       "data-stmt-diff": g.diff
     }, sgn(g.diff)))), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.5625rem] text-slate-500 leading-relaxed"
+      className: "text-[0.5625rem] text-slate-500 leading-relaxed hint"
     }, "* \uAC00\uACC4\uBD80 = \uC774 \uCE74\uB4DC\xB7\uAE30\uAC04\uC758 \uC9C0\uAE08 \uB0B4\uC5ED + \uCCB4\uD06C\uD55C \uAC83 \xB7 \uCC28\uC774 = \uBA85\uC138\uC11C \u2212 \uAC00\uACC4\uBD80 (+\uBA74 \uAC00\uACC4\uBD80\uC5D0 \uBE60\uC9C4 \uAC83, \u2212\uBA74 \uAC00\uACC4\uBD80\uC5D0 \uB354 \uC788\uB294 \uAC83). \uD655\uC778\uD560 \uCDE8\uC18C(\u26A0\uFE0F)\uB294 \uCCB4\uD06C\uD588\uC744 \uB54C\uB9CC \uBA85\uC138\uC11C \uD569\uACC4\uC5D0 \uB123\uC5B4\uC694."), !sR.scoped && /*#__PURE__*/React.createElement("p", {
       className: "text-[0.625rem] text-amber-200/90",
       "data-stmt-noscope": true
@@ -21420,7 +21547,7 @@ function App() {
       open: appOnlyNow.length > 0,
       tone: 'border-sky-800/70',
       extra: appOnlyNow.length > 0 && /*#__PURE__*/React.createElement("p", {
-        className: "text-[0.625rem] text-slate-400 leading-relaxed"
+        className: "text-[0.625rem] text-slate-400 leading-relaxed hint"
       }, "\uC774 \uCE74\uB4DC\xB7\uAE30\uAC04\uC5D0 \uAC00\uACC4\uBD80\uC5D0\uB294 \uC788\uB294\uB370 \uBA85\uC138\uC11C\uC5D0\uB294 \uC5C6\uC5B4\uC694. \uC544\uC9C1 \uBA85\uC138\uC11C\uC5D0 \uC548 \uC62C\uB77C\uC628 \uACB0\uC81C(\uB9C8\uC9C0\uB9C9 \uB0A0 \uB4F1)\uC77C \uC218\uB3C4 \uC788\uACE0, \uBB38\uC790\uAC00 \uB450 \uBC88 \uB4E4\uC5B4\uC654\uAC70\uB098 \uB2E4\uB978 \uCE74\uB4DC \uACB0\uC81C\uAC00 \uC774 \uCE74\uB4DC\uB85C \uB4E4\uC5B4\uAC14\uC744 \uC218\uB3C4 \uC788\uC5B4\uC694."),
       children: appOnlyNow.length === 0 ? /*#__PURE__*/React.createElement("p", {
         className: "text-slate-500 px-1"
@@ -21498,7 +21625,7 @@ function App() {
       onClick: () => setShowUncat(false),
       className: "text-slate-400"
     }, "\u2715")), /*#__PURE__*/React.createElement("p", {
-      className: "text-[0.6875rem] text-slate-400 leading-relaxed"
+      className: "text-[0.6875rem] text-slate-400 leading-relaxed hint"
     }, "\uAC00\uAC8C\uB9C8\uB2E4 \uBD84\uB958\uB97C \uD55C \uBC88 \uACE0\uB974\uBA74 \uADF8 \uAC00\uAC8C\uC758 \uBBF8\uBD84\uB958 \uB0B4\uC5ED\uC774 \uBAA8\uB450 \uBC14\uB00C\uACE0, ", /*#__PURE__*/React.createElement("b", {
       className: "text-slate-200"
     }, "\uB2E4\uC74C\uBD80\uD130 \uAC19\uC740 \uAC00\uAC8C\uB294 \uC790\uB3D9\uC73C\uB85C"), " \uADF8 \uBD84\uB958\uB85C \uB4F1\uB85D\uB429\uB2C8\uB2E4."), /*#__PURE__*/React.createElement("div", {
@@ -21572,7 +21699,7 @@ function App() {
     onClick: () => setShowTrash(false),
     className: "text-slate-400"
   }, "\u2715")), /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.6875rem] text-slate-400 leading-relaxed"
+    className: "text-[0.6875rem] text-slate-400 leading-relaxed hint"
   }, "\uC0AD\uC81C\uD55C \uB0B4\uC5ED\uC740 ", TRASH_KEEP_DAYS, "\uC77C \uB3D9\uC548 \uBCF4\uAD00\uB418\uACE0 \uADF8 \uB4A4 \uC790\uB3D9\uC73C\uB85C \uC601\uAD6C \uC0AD\uC81C\uB429\uB2C8\uB2E4. \uD734\uC9C0\uD1B5 \uB0B4\uC5ED\uC740 \uD1B5\uACC4\xB7\uC5D1\uC140\uC5D0 \uB4E4\uC5B4\uAC00\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."), /*#__PURE__*/React.createElement("div", {
     className: "overflow-y-auto space-y-2 flex-1 min-h-0"
   }, trash.length === 0 && /*#__PURE__*/React.createElement("p", {
@@ -21648,7 +21775,7 @@ function App() {
   }, "\u2192 ", r.todo)))) : /*#__PURE__*/React.createElement("p", {
     className: "text-slate-400"
   }, "\uC571 \xB7 GitHub\uC5D0 \uC62C\uB9B0 \uC571 \xB7 \uC11C\uBC84 SQL \xB7 \uC11C\uBC84 \uD568\uC218(scan-receipt) \xB7 sw.js\uAC00 \uC774 \uC571(", APP_VERSION, ")\uACFC \uB9DE\uB294\uC9C0 \uBD10\uC694."), updCheck?.at && !updCheck.busy && /*#__PURE__*/React.createElement("p", {
-    className: "text-[0.625rem] text-slate-500"
+    className: "text-[0.625rem] text-slate-500 hint"
   }, updCheck.at, " \uD655\uC778 \xB7 \uC11C\uBC84 SQL\uC740 \uD568\uC218 ", Object.keys(UPD_SQL.fn).length, "\uAC1C\uC758 \uB0B4\uC6A9(\uC9C0\uBB38)\uC744 \uBE44\uAD50\uD574\uC11C, \uD3F0\uC6A9 SQL\uC744 \uBE60\uB728\uB838\uC73C\uBA74 \uBA87 \uBC88\uBD80\uD130 \uD558\uBA74 \uB418\uB294\uC9C0 \uC54C\uB824 \uC918\uC694 \xB7 \uC11C\uBC84 \uD568\uC218\uB294 \uC0AC\uC9C4 \uC5C6\uC774 \uD310\uB9CC \uBB3C\uC5B4\uBD10\uC694")), VERSION_HISTORY.map(v => /*#__PURE__*/React.createElement("div", {
     key: v.version,
     className: "bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs space-y-1"
@@ -21663,7 +21790,7 @@ function App() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "max-w-xl mx-auto grid grid-cols-5 font-bold",
     style: {
-      fontSize: `${0.75 * uiSize.nav}rem`,
+      fontSize: `${0.75 * uiSize.nav * (uiSize.big ? 1.25 : 1)}rem`,
       paddingTop: `${0.5 * uiSize.nav}rem`,
       paddingBottom: `${0.5 * uiSize.nav}rem`
     }
