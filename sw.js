@@ -7,8 +7,12 @@
 //  index.html만 고쳐서 올릴 때는 이 파일을 바꿀 필요가 없습니다.
 //  v1.91: 새 버전을 켤 때 이 앱이 만든 예전 저장본(couple-budget-…)만 지움
 //         (같은 주소 delicacy5533.github.io에 올린 다른 웹앱의 저장 파일은 건드리지 않음)
+//  v2.13: 📤 공유받기 — 다른 앱에서 [공유] → 밑빠진독으로 보낸 글자(카드 문자 등)·사진(캡처)을 받음 (안드로이드 홈 화면 앱)
+//         manifest.webmanifest의 share_target → POST ./share-target → 여기서 받아 'couple-share-inbox'에 두고 앱을 ./?share=1로 엶
+//         (앱이 열리면 꺼내 읽고 지움 · 10분이 지난 것은 앱이 버림)
 // =====================================================================
-const CACHE = 'couple-budget-v6';   // v1.78: 아이콘을 v1.75 그림으로 → 새로 받으려고 v6
+const CACHE = 'couple-budget-v7';   // v1.78: 아이콘을 v1.75 그림으로 → v6 · v2.13: 공유받기를 넣은 manifest를 새로 받으려고 v7
+const SHARE_INBOX = 'couple-share-inbox';   // 'couple-budget-'로 시작하지 않게 (새 버전을 켤 때 지우는 예전 저장본에 섞이지 않게)
 const APP_SHELL = [
   './',
   './index.html',
@@ -52,10 +56,34 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// v2.13 📤 공유받기: 받은 글자·사진(최대 10장)을 저장해 두고 앱을 ?share=1로 엶 (못 읽어도 앱은 엶)
+async function receiveShare(req) {
+  try {
+    const fd = await req.formData();
+    const pick = (k) => { const v = fd.get(k); return typeof v === 'string' ? v.replace(/\r\n?/g, '\n').trim() : ''; };   // multipart로 오면 줄바꿈이 \r\n
+    const text = pick('text') || [pick('title'), pick('url')].filter(Boolean).join('\n');
+    const files = fd.getAll('images').filter((f) => f && typeof f === 'object' && f.size > 0).slice(0, 10);
+    await caches.delete(SHARE_INBOX);
+    const c = await caches.open(SHARE_INBOX);
+    for (let i = 0; i < files.length; i++) {
+      await c.put(`./share-inbox/file/${i}`, new Response(files[i], { headers: { 'content-type': files[i].type || 'image/jpeg' } }));
+    }
+    await c.put('./share-inbox/meta', new Response(JSON.stringify({
+      at: Date.now(), text, n: files.length, names: files.map((f) => f.name || ''), types: files.map((f) => f.type || '')
+    }), { headers: { 'content-type': 'application/json' } }));
+  } catch (e) { /* 못 읽어도 앱은 엶 */ }
+  return Response.redirect(new URL('./?share=1', self.registration.scope).href, 303);
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // v2.13 📤 공유받기 (manifest의 share_target이 보내는 POST)
+  if (req.method === 'POST' && url.origin === self.location.origin && url.pathname.endsWith('/share-target')) {
+    event.respondWith(receiveShare(req));
+    return;
+  }
+  if (req.method !== 'GET') return;
 
   // Supabase(데이터·실시간)는 건드리지 않음
   if (url.hostname.endsWith('supabase.co')) return;
