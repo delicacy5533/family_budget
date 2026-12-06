@@ -13,6 +13,8 @@
 //  v2.15: 사진을 10장 넘게 공유하면 실제 장수(total)도 적어 둠 → 앱이 '한 번에 10장까지' 안내 (예전: 앞 10장만 조용히 읽음)
 //  v2.16: 공유마다 따로 보관 ('share-inbox/<번호>/…') → 앱이 꺼내기 전에 또 공유해도 앞의 것이 남음 (예전: 공유할 때마다 보관함을 통째로 지움)
 //         10분이 지난 것 · 최근 5건 밖의 것만 정리 (앱은 꺼낸 것만 지움)
+//  v2.17: 정리를 새 공유를 넣은 뒤에 → 새 공유까지 최근 5건만 남음 (예전: 넣기 전에 정리해 6건까지 남았음)
+//         같은 시각(같은 1/1000초)에 들어온 공유는 나중에 넣은 것을 최근으로
 // =====================================================================
 const CACHE = 'couple-budget-v7';   // v1.78: 아이콘을 v1.75 그림으로 → v6 · v2.13: 공유받기를 넣은 manifest를 새로 받으려고 v7
 const SHARE_INBOX = 'couple-share-inbox';   // 'couple-budget-'로 시작하지 않게 (새 버전을 켤 때 지우는 예전 저장본에 섞이지 않게)
@@ -71,9 +73,9 @@ async function tidyShares(c) {
     if (!m) continue;
     let at = 0;
     try { const r = await c.match(req); at = Number((await r.json()).at) || 0; } catch (e) { at = 0; }
-    items.push({ id: m[1] || '', at });
+    items.push({ id: m[1] || '', at, k: items.length });   // k: 넣은 순서 (keys()는 넣은 순서대로)
   }
-  items.sort((a, b) => b.at - a.at);
+  items.sort((a, b) => (b.at - a.at) || (b.k - a.k));   // v2.17: 같은 시각이면 나중에 넣은 것이 최근
   const drop = items.filter((x, i) => i >= SHARE_KEEP_N || Date.now() - x.at >= SHARE_KEEP_MS);
   for (const x of drop) {
     for (const req of keys) {
@@ -90,7 +92,6 @@ async function receiveShare(req) {
     const all = fd.getAll('images').filter((f) => f && typeof f === 'object' && f.size > 0);
     const files = all.length > 10 ? [] : all;   // 저장은 10장까지 · 10장이 넘으면 앱이 '나눠서 다시 공유' 안내만 하므로 사진은 저장하지 않음 (실제 장수는 total로)
     const c = await caches.open(SHARE_INBOX);
-    await tidyShares(c).catch(() => {});
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     for (let i = 0; i < files.length; i++) {
       await c.put(`./share-inbox/${id}/file/${i}`, new Response(files[i], { headers: { 'content-type': files[i].type || 'image/jpeg' } }));
@@ -98,6 +99,7 @@ async function receiveShare(req) {
     await c.put(`./share-inbox/${id}/meta`, new Response(JSON.stringify({
       id, at: Date.now(), text, n: files.length, total: all.length, names: files.map((f) => f.name || ''), types: files.map((f) => f.type || '')
     }), { headers: { 'content-type': 'application/json' } }));
+    await tidyShares(c).catch(() => {});   // v2.17: 넣은 뒤에 정리 → 새 공유까지 최근 5건
   } catch (e) { /* 못 읽어도 앱은 엶 */ }
   return Response.redirect(new URL('./?share=1', self.registration.scope).href, 303);
 }
