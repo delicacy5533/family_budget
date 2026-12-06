@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>밑빠진독 v2.18</title>
+  <title>밑빠진독 v2.19</title>
   <!-- PWA: 홈 화면에 추가하면 앱처럼 실행 -->
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#0f172a" />
@@ -126,7 +126,7 @@ const SHARE_OPENED = (() => {
 const IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent || '');
 const SUPABASE_URL = 'https://lkmhimcvtevmpnzoccax.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dLOvYlQtvmUEzVpU89jxmw_RT62v5NL';
-const APP_VERSION = 'v2.18';
+const APP_VERSION = 'v2.19';
 // 🐸 앱 아이콘 (밑 빠진 독을 막는 두꺼비, v1.75 그림) — 내려받은 html 파일에서도 보이게 그림을 코드에 넣어 둠
 const APP_ICON_URI = `data:image/svg+xml;charset=utf-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"%3E%3Cdefs%3E%3ClinearGradient id="bg" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23312e81"/%3E%3Cstop offset="1" stop-color="%235b21b6"/%3E%3C/linearGradient%3E%3ClinearGradient id="jar" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="%23b8693a"/%3E%3Cstop offset="1" stop-color="%237a3b1c"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="512" height="512" rx="112" fill="url(%23bg)"/%3E%3Cg transform="translate(256 262) scale(0.86) translate(-256 -262)"%3E%3Cg%3E%3Ccircle cx="256" cy="74" r="38" fill="%23fbbf24"/%3E%3Ccircle cx="256" cy="74" r="30" fill="none" stroke="%23f59e0b" stroke-width="5"/%3E%3Ctext x="256" y="90" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="44" fill="%2392400e"%3E%E2%82%A9%3C/text%3E%3C/g%3E%3Cpath d="M 198 138 C 146 156, 110 196, 112 254 C 114 322, 156 378, 194 404 L 318 404 C 356 378, 398 322, 400 254 C 402 196, 366 156, 314 138 Z" fill="url(%23jar)"/%3E%3Cpath d="M 150 214 C 176 202, 196 226, 222 214 C 248 202, 264 226, 290 214 C 316 202, 336 226, 362 214" fill="none" stroke="%23e9c49a" stroke-width="7" stroke-linecap="round" opacity="0.85"/%3E%3Cpath d="M 150 196 C 140 240, 146 300, 178 352" fill="none" stroke="%23f3d3ad" stroke-width="12" stroke-linecap="round" opacity="0.35"/%3E%3Crect x="178" y="112" width="156" height="34" rx="16" fill="%236b3518"/%3E%3Cellipse cx="256" cy="118" rx="64" ry="9" fill="%232a1408"/%3E%3Cg%3E%3Cellipse cx="180" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="332" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="256" cy="414" rx="100" ry="56" fill="%2365a30d"/%3E%3Cellipse cx="256" cy="430" rx="64" ry="28" fill="%23d9f99d" opacity="0.6"/%3E%3Ccircle cx="208" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="304" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="208" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="304" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="212" cy="366" r="9" fill="%230f172a"/%3E%3Ccircle cx="300" cy="366" r="9" fill="%230f172a"/%3E%3Cpath d="M 214 410 Q 256 444 298 410" fill="none" stroke="%231a2e05" stroke-width="7" stroke-linecap="round"/%3E%3Ccircle cx="196" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="316" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="236" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="280" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="176" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="336" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="170" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="342" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="256" cy="376" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="190" cy="342" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="322" cy="342" r="5" fill="%234d7c0f"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E `;
 // ★ 이 앱이 필요로 하는 DB 스키마 버전 (Supabase의 schema_meta.schema_version과 비교)
@@ -1085,6 +1085,8 @@ function fxNetRecs(recs, cards = null) {
   const before = (p, n) => p.day !== n.day ? p.day < n.day : !tmOf(p) || !tmOf(n) || tmOf(p) <= tmOf(n);
   const near = (p, n) => before(p, n) && (p.day.slice(0, 7) === n.day.slice(0, 7) || Date.parse(n.day) - Date.parse(p.day) <= FIXED_CARRY * 86400000);
   // [v2.18] 카드: 같은 카드(합친 카드 묶음 포함)의 결제부터 · 카드가 다르면 뒤로 (예전: 신한 환불이 같은 사람의 국민카드 결제를 취소)
+  //   [v2.19] 다른 카드는 -2 (v2.18의 -4는 같은 사람의 다른 카드 결제가 다른 사람의 이체보다 뒤로 밀렸음)
+  //     → 같은 카드 7 > 같은 사람·카드 모름 3 > 같은 사람·다른 수단 2 > 같은 사람·다른 카드 1 > 다른 사람·다른 수단 0
   const cardKey = x => {
     if (fxPayKind(payValueOf(x)) !== 'card') return '';
     const r = cards ? resolveCard(cards, x.card_issuer, x.card_num) : null;
@@ -1096,7 +1098,7 @@ function fxNetRecs(recs, cards = null) {
       y = n.e || {},
       cx = cardKey(x),
       cy = cardKey(y);
-    return (x.payer && x.payer === y.payer ? 2 : 0) + (fxPayKind(payValueOf(x)) && fxPayKind(payValueOf(x)) === fxPayKind(payValueOf(y)) ? 1 : 0) + (cx && cy ? cx === cy ? 4 : -4 : 0);
+    return (x.payer && x.payer === y.payer ? 2 : 0) + (fxPayKind(payValueOf(x)) && fxPayKind(payValueOf(x)) === fxPayKind(payValueOf(y)) ? 1 : 0) + (cx && cy ? cx === cy ? 4 : -2 : 0);
   };
   // [v2.17] 결제자·결제 수단이 맞는 결제를 먼저 고르고(전액·일부 함께), 같으면 금액이 같은(전액 취소) 결제, 그래도 같으면 나중 것
   //   환불보다 앞선 결제만 (예전: 금액이 같은 남의 결제를 먼저 전액 취소했고 · 같은 달이면 환불 뒤에 다시 낸 결제도 지웠음)
@@ -2843,6 +2845,11 @@ const EMBEDDED_SQL_SCRIPT = "-- ================================================
 // ▼▼▼ [버전 히스토리 붙여넣는 공간 시작] (업데이트 시 이 블록을 교체하세요) ▼▼▼
 // =====================================================================
 const VERSION_HISTORY = [{
+  version: 'v2.19',
+  date: '2026-12-06',
+  title: '🔧 다른 앱 검토 반영 6 (v2.18 검토)',
+  changes: ["[📷 저축·대출 캡처] 저장이 멈춘 뒤 다른 저축·대출을 고르거나 이름·명의를 고쳐 다시 저장하면 앞에서 들어간 지출도 지금 기준(가게·결제자·분류)으로 고침 (예전: 아내 '청약저축' 기록에 남편 이름의 '주택청약 납입' 지출이 연결됐음) · 앞에서 만든 빈 새 저축·대출은 지울지 물어봄", "[🏠 대출 상환] 저장이 멈춘 뒤 날짜를 가계부 넣기 시작 전으로 고쳐 저장하면 앞에서 들어간 지출을 휴지통으로 (예전: 기록 없는 지출로 남았음)", "[📷 캡처 · 💵 잔액 캡처] 가린 계좌번호(110-***-8901)는 계좌번호 칸에 넣지 않음 (예전: 110-8901로 저장 · 1234-5678-****-1234는 12자리 번호로 저장돼 나중에 같은 통장을 다른 통장으로 봤음) · 예전에 그렇게 저장된 번호는 전체 번호가 보이는 캡처에서 바로잡음", "[🎯 카드 실적] 품목 분류가 있는 전액 반품은 인정액이 맞는 결제부터 짝지음 (예전: 같은 가게·같은 금액 결제가 둘이면 가장 최근 것과 짝지어 60,000원이 남음 — v2.18에서 생긴 문제)", "[📌 고정 지출] 환불한 카드와 결제 카드가 다를 때 빼는 점수를 줄임 → 같은 사람의 다른 카드 결제가 다른 사람의 이체보다 먼저 (v2.18에서 생긴 문제)", "[✏️ 수정] 품목이 겹쳐 [다른 폰 것 그대로 두기]를 고르면 다시 저장하지 않음 (예전: 같은 품목을 한 번 더 저장하고 '수정되었습니다' 알림)"]
+}, {
   version: 'v2.18',
   date: '2026-12-06',
   title: '🔧 다른 앱 검토 반영 5 (v2.17 검토)',
@@ -7369,6 +7376,7 @@ function App() {
   const saveLoanPayments = async (loan, rows, opts = {}) => {
     // opts.onInserted(ids) [v2.18]: 새로 넣은 지출 번호 (기록 저장이 실패해도 알게)
     const fresh = [];
+    const ownFresh = new Set(); // [v2.19] 앞에서 저장하다 멈춰 이 상환으로 이미 들어간 지출 (명의·분류까지 지금 대출 기준으로 맞춤)
     const usedExp = new Set(loanPays.map(x => x.expense_id).filter(Boolean));
     const out = [];
     for (const r of rows) {
@@ -7381,10 +7389,12 @@ function App() {
       const want = loanWantsExpense(loan, p);
       // [v2.18] 앞에서 저장하다 멈춰 지출만 들어간 새 상환: 그 지출(같은 번호)과 연결 → 아래에서 금액·날짜·품목을 지금 입력으로 맞춤
       //   (예전: 금액을 고쳐 다시 저장하면 지출은 10만 원 그대로 · 기록은 12만 원)
-      const own0 = want && !p.expense_id ? expenses.find(e => e.id === 'loanint-' + p.id && !e.deleted_at && !usedExp.has(e.id)) : null;
+      //   [v2.19] 가계부에서 빠지는 상환(날짜를 가계부 넣기 시작 전으로)이어도 찾음 → 아래에서 휴지통으로 (예전: 기록 없는 지출로 남았음)
+      const own0 = !p.expense_id ? expenses.find(e => e.id === 'loanint-' + p.id && !e.deleted_at && !usedExp.has(e.id)) : null;
       if (own0) {
         p.expense_id = own0.id;
         usedExp.add(own0.id);
+        ownFresh.add(own0.id);
       }
       if (want && !p.expense_id) {
         // 상환 기록만 지웠다가 다시 넣은 경우: 남아 있는 같은 날·같은 금액의 상환 지출과 다시 연결 (두 번 생기지 않게)
@@ -7463,12 +7473,19 @@ function App() {
       const date = syncDate(ex.date, p.pay_date, p.pay_time, normTime((loanPays.find(x => x.id === p.id) || {}).pay_time) || null); // 상환 기록 시간을 지웠으면 09:00
       // [v2.17] 원금·이자만 바뀌어도(합계 같음) 지출 품목을 맞춤 · 가계부 지출을 못 고치면 상환 기록도 저장하지 않음 (예전: 가계부 10만 · 기록 12만인데 '저장' 알림)
       const itemsOf = x => JSON.stringify((x || []).map(t => [String(t.name || ''), Number(t.price) || 0]));
-      if (ex.amount !== row.amount || ex.date !== date || ex.store !== row.store || itemsOf(ex.items) !== itemsOf(row.items)) {
+      // [v2.19] 앞에서 저장하다 멈춰 들어간 지출이면 결제자(명의)·분류도 지금 대출 기준으로 (예전: 아내 대출로 바꿔도 결제자는 남편)
+      const who = ownFresh.has(p.expense_id) && ((ex.payer || '') !== (row.payer || '') || ex.category !== row.category || ex.sub_category !== row.sub_category);
+      if (ex.amount !== row.amount || ex.date !== date || ex.store !== row.store || itemsOf(ex.items) !== itemsOf(row.items) || who) {
         if (!(await updateExpenseRow(p.expense_id, {
           date,
           amount: row.amount,
           store: row.store,
-          items: row.items
+          items: row.items,
+          ...(who ? {
+            payer: row.payer,
+            category: row.category,
+            sub_category: row.sub_category
+          } : {})
         }))) {
           showToast('⚠️ 가계부 내역을 못 고쳐서 상환 기록도 저장하지 않았어요. 인터넷을 확인하고 다시 저장해 주세요.', 7000);
           return false;
@@ -7529,8 +7546,16 @@ function App() {
     const d = accountDigits(no);
     return d.length >= 4 ? `…${d.slice(-4)}` : '';
   };
+  // [v2.19] 예전에 가린 번호(110-***-8901)가 별표만 빠져 저장된 것(110-8901)인지: 전체 번호의 앞부분 + 뒷부분이면 같은 계좌로 보고 전체 번호로 바로잡음
+  const maskedOf = (storedNo, fullDg) => {
+    const S = accountDigits(storedNo);
+    if (!S || !fullDg || S.length >= fullDg.length) return false;
+    for (let k = 0; k <= S.length; k++) if (fullDg.startsWith(S.slice(0, k)) && fullDg.endsWith(S.slice(k))) return true;
+    return false;
+  };
   const acctOff = (c, a) => {
     const ad = accountDigits(a && a.account_no);
+    if (c.full && maskedOf(a && a.account_no, c.dg)) return false;
     return !!c.tail4 && ad.length >= 4 && !ad.endsWith(c.tail4);
   };
   const pickByAcct = (list, raw, nameHit) => {
@@ -7835,7 +7860,11 @@ function App() {
       if (k === 'name' && target && target.name) continue; // 기존 대출은 붙여 둔 이름 그대로 (계좌번호로 찾았을 때 화면 이름이 다를 수 있음)
       if (info[k] !== null && info[k] !== undefined && info[k] !== '') draft[k] = info[k];
     }
-    if (info.account_no && !(target && target.account_no)) draft.account_no = cleanAccountNo(info.account_no); // 기존 대출 번호는 그대로
+    // 기존 대출 번호는 그대로 · [v2.19] 가린 번호(1234-5678-****-1234)는 넣지 않음 · 예전에 별표만 빠져 저장된 번호는 전체 번호로 바로잡음
+    {
+      const c = acctInfoOf(info.account_no);
+      if (c.full && (!(target && target.account_no) || maskedOf(target.account_no, c.dg))) draft.account_no = cleanAccountNo(info.account_no);
+    }
     if (info.balance) {
       draft.balance = info.balance;
       draft.balance_date = getKSTDateTimeString().slice(0, 10);
@@ -7909,6 +7938,49 @@ function App() {
       ...R.draft,
       id: R.targetId || 'loan-' + stamp
     });
+    // [v2.19] 앞에서 저장하다 멈춘 사이 만든 새 대출을 이번에는 고르지 않았으면(다른 대출을 고름) 빈 대출을 지울지 물어봄
+    if (R.created && R.created !== row.id && !loanPays.some(p => p.loan_id === R.created)) {
+      const l0 = loans.find(x => x.id === R.created);
+      if (l0) {
+        const v = await askChoice('🏠 앞에서 만든 새 대출', `앞에서 저장하다 멈춘 사이 만든 새 대출 '${l0.name}'(${mName(l0.owner || '남편')})은 이번에 다른 대출을 골라서 상환 기록이 없어요.\n\n이 빈 대출을 지울까요?`, [{
+          value: 'del',
+          label: '빈 대출 지우기'
+        }, {
+          value: 'keep',
+          label: '그대로 두기'
+        }, {
+          value: null,
+          label: '취소'
+        }]);
+        if (!v) {
+          setLoanBusy('');
+          return;
+        }
+        if (v === 'del') {
+          //   지우기 직전에 서버에서 한 번 더: 앞에서 실패로 보였어도 실제로 들어간 상환 기록이 있으면 지우지 않음 (대출을 지우면 그 기록도 같이 지워짐)
+          const {
+            data: pc,
+            error: eP
+          } = await supabaseClient.from('loan_payments').select('id').eq('loan_id', l0.id).eq('family_code', familyCode).limit(1);
+          if (eP || pc && pc.length) {
+            setLoanBusy('');
+            return showToast(eP ? '⚠️ 빈 대출인지 확인하지 못해 지우지 않았어요: ' + eP.message : `⚠️ '${l0.name}'에는 서버에 상환 기록이 들어가 있어서 지우지 않았어요 — 다시 저장하면서 [그대로 두기]를 고르거나, 이 창을 닫고 🏦 자산에서 확인해 주세요`);
+          }
+          const {
+            error: eD
+          } = await supabaseClient.from('loans').delete().eq('id', l0.id).eq('family_code', familyCode);
+          if (eD) {
+            setLoanBusy('');
+            return showToast('⚠️ 빈 대출을 못 지웠어요: ' + eD.message);
+          }
+          setLoans(prev => prev.filter(x => x.id !== l0.id));
+        }
+      }
+      setLoanRead(prev => prev ? {
+        ...prev,
+        created: null
+      } : prev);
+    }
     const {
       error
     } = await supabaseClient.from('loans').upsert(row);
@@ -7916,6 +7988,10 @@ function App() {
       setLoanBusy('');
       return showToast('⚠️ 저장 실패: ' + error.message);
     }
+    if (!R.targetId && R.created !== row.id) setLoanRead(prev => prev ? {
+      ...prev,
+      created: row.id
+    } : prev); // [v2.19] 이 창에서 만든 새 대출
     setLoans(prev => [...prev.filter(l => l.id !== row.id), row]);
     const picked = R.pays.filter(p => p.on && !p.dup);
     // [v2.18] 줄 번호는 사진에서 읽은 줄마다 (예전: 고른 줄 순서 → 첫 줄 체크를 풀면 번호가 밀렸음)
@@ -8871,7 +8947,10 @@ function App() {
     };
     fillEmpty('name', info.name);
     fillEmpty('bank', info.bank);
-    fillEmpty('account_no', cleanAccountNo(info.account_no));
+    {
+      const c = acctInfoOf(info.account_no);
+      if (c.full && (!draft.account_no || !target || maskedOf(draft.account_no, c.dg))) draft.account_no = cleanAccountNo(info.account_no);
+    } /* [v2.19] 가린 번호는 넣지 않음 · 별표만 빠져 저장된 예전 번호는 바로잡음 */
     fill('rate', info.rate);
     fill('maturity_date', info.maturity_date);
     fillEmpty('pay_day', info.pay_day);
@@ -9064,11 +9143,12 @@ function App() {
   const balNorm = x => String(x || '').replace(/[\s()（）·\-]/g, '').toLowerCase();
   const matchBalance = item => {
     const cash = assets.filter(a => a.kind === '통장' && a.status !== '처분');
-    const dg = accountDigits(item.account_no);
+    const c0 = acctInfoOf(item.account_no),
+      dg = c0.full ? c0.dg : ''; // [v2.19] 가린 번호(1234-5678-****-1234)는 전체 번호로 보지 않음 (예전: 12자리 번호로 보고 같은 통장을 다른 통장으로 봤음)
     // [v2.03] 계좌번호가 둘 다 보이는데 서로 다르면 이름·은행이 같아도 다른 통장 (부부가 같은 상품을 각자 씀 · 예전에는 남편 통장 잔액이 아내 통장 잔액으로 바뀌었음)
     const numOff = a => {
       const ad = accountDigits(a.account_no);
-      return dg.length >= 8 && ad.length >= 8 && ad !== dg;
+      return dg.length >= 8 && ad.length >= 8 && ad !== dg && !maskedOf(a.account_no, dg);
     };
     const byNo = dg.length >= 8 && cash.find(a => accountDigits(a.account_no) === dg);
     if (byNo) return byNo;
@@ -9076,13 +9156,19 @@ function App() {
     let same = cash.filter(a => !numOff(a) && balNorm(a.name) === balNorm(item.name) && (!item.bank || !a.bank || balNorm(a.bank) === balNorm(item.bank)));
     // [v2.16] 이름·은행이 같은 통장이 둘 이상: 끝 4자리가 보이면 그것으로 좁히고, 그래도 여럿이면 고르게 ('ask') — 부부가 같은 상품을 각자 씀
     //   (예전: 계좌번호가 안 보이는 아내 캡처가 목록의 첫 통장(남편)으로 골라져 남편 잔액이 바뀌었음)
-    if (same.length > 1 && dg.length >= 4) {
-      const t = same.filter(a => accountDigits(a.account_no).slice(-4) === dg.slice(-4));
+    if (same.length > 1 && c0.tail4) {
+      const t = same.filter(a => accountDigits(a.account_no).endsWith(c0.tail4));
       if (t.length) same = t;
-    }
+    } // [v2.19] 가린 번호도 끝 번호로
     return same.length > 1 ? {
       ask: same.length
     } : same[0] || null;
+  };
+  // [v2.19] 잔액 캡처의 계좌번호: 가리지 않은 전체 번호만 넣고, 예전에 별표만 빠져 저장된 번호는 전체 번호로 바로잡음
+  const balAcctNo = (stored, raw) => {
+    const c = acctInfoOf(raw);
+    if (!c.full) return stored || '';
+    return !stored || maskedOf(stored, c.dg) ? cleanAccountNo(raw) : stored;
   };
   const balDraftFor = (item, targetId = null) => {
     const today = getKSTDateTimeString().slice(0, 10);
@@ -9095,13 +9181,13 @@ function App() {
       sold_price: t.sold_price ? String(t.sold_price) : '',
       loan_id: '',
       bank: t.bank || item.bank || '',
-      account_no: t.account_no || cleanAccountNo(item.account_no)
+      account_no: balAcctNo(t.account_no, item.account_no)
     } : {
       ...newAssetDraft('통장'),
       sub_kind: /파킹|CMA/i.test(`${item.name} ${item.bank}`) ? '파킹·CMA' : '입출금',
       name: item.name || (item.bank ? `${item.bank} 통장` : '통장'),
       bank: item.bank || '',
-      account_no: cleanAccountNo(item.account_no)
+      account_no: balAcctNo('', item.account_no)
     };
     return {
       ...base,
@@ -9910,6 +9996,50 @@ function App() {
       ...d,
       id: R.targetId || 'sav-' + stamp
     });
+    // [v2.19] 앞에서 저장하다 멈춘 사이 만든 새 저축을 이번에는 고르지 않았으면(다른 저축을 고름) 빈 저축을 지울지 물어봄 (예전: 납입 0건인 빈 저축이 남았음)
+    let dropped = null;
+    if (R.created && R.created !== row.id && !savPays.some(p => p.savings_id === R.created)) {
+      const a0 = savings.find(x => x.id === R.created);
+      if (a0) {
+        const v = await askChoice('🏦 앞에서 만든 새 저축', `앞에서 저장하다 멈춘 사이 만든 새 저축 '${a0.name}'(${mName(a0.owner || '남편')})은 이번에 다른 저축을 골라서 납입이 없어요.\n\n이 빈 저축을 지울까요?`, [{
+          value: 'del',
+          label: '빈 저축 지우기'
+        }, {
+          value: 'keep',
+          label: '그대로 두기'
+        }, {
+          value: null,
+          label: '취소'
+        }]);
+        if (!v) {
+          setSavBusy('');
+          return;
+        }
+        if (v === 'del') {
+          //   지우기 직전에 서버에서 한 번 더: 앞에서 실패로 보였어도 실제로 들어간 납입이 있으면 지우지 않음 (저축을 지우면 그 납입도 같이 지워짐)
+          const {
+            data: pc,
+            error: eP
+          } = await supabaseClient.from('savings_payments').select('id').eq('savings_id', a0.id).eq('family_code', familyCode).limit(1);
+          if (eP || pc && pc.length) {
+            setSavBusy('');
+            return showToast(eP ? '⚠️ 빈 저축인지 확인하지 못해 지우지 않았어요: ' + eP.message : `⚠️ '${a0.name}'에는 서버에 납입 기록이 들어가 있어서 지우지 않았어요 — 다시 저장하면서 [그대로 두기]를 고르거나, 이 창을 닫고 🏦 자산에서 확인해 주세요`);
+          }
+          const {
+            error: eD
+          } = await supabaseClient.from('savings').delete().eq('id', a0.id).eq('family_code', familyCode);
+          if (eD) {
+            setSavBusy('');
+            return showToast('⚠️ 빈 저축을 못 지웠어요: ' + eD.message);
+          }
+          dropped = a0.id;
+        }
+      }
+      setSavRead(prev => prev ? {
+        ...prev,
+        created: null
+      } : prev);
+    }
     const {
       error
     } = await supabaseClient.from('savings').upsert(row);
@@ -9917,7 +10047,11 @@ function App() {
       setSavBusy('');
       return showToast('⚠️ 저장 실패: ' + error.message);
     }
-    const accs = [...savings.filter(x => x.id !== row.id), row];
+    if (!R.targetId && R.created !== row.id) setSavRead(prev => prev ? {
+      ...prev,
+      created: row.id
+    } : prev); // [v2.19] 이 창에서 만든 새 저축 (다시 저장할 때 빈 저축인지 보려고)
+    const accs = [...savings.filter(x => x.id !== row.id && x.id !== dropped), row];
     setSavings(accs);
     // 읽은 납입: 적금은 그 달 첫 납입을 자동 납입 자리(sv-저축-연월)에 → 자동 채우기와 겹치지 않음. 예금 가입 원금은 가입 납입 자리
     const usedMonths = new Set(savPays.filter(p => p.savings_id === row.id && p.auto).map(p => String(p.pay_date).slice(0, 7)));
@@ -9972,13 +10106,28 @@ function App() {
         sent: (prev.sent || []).filter(id => keepEx.has(id))
       } : prev);
     }
+    // [v2.19] 앞에서 저장하다 멈춰 이미 들어간 지출(이 창에서 넣은 것): 지금 저축 기준(가게·결제자·분류·날짜·금액)으로 맞춤 — 다른 저축을 골랐거나 이름·명의를 고쳤을 때
+    //   (예전: 아내 '청약저축' 기록에 남편 이름의 '주택청약 납입' 지출이 그대로 연결됐음 · 명의를 아내로 고쳐도 지출은 남편)
+    for (const r of rows) {
+      if (!r.expense_id || !(R.sent || []).includes(r.expense_id)) continue;
+      const ex = expenses.find(e => e.id === r.expense_id);
+      if (!ex) continue;
+      const w0 = savExpenseRow(row, r),
+        patch = {};
+      for (const k of ['store', 'payer', 'category', 'sub_category', 'date', 'amount']) if (String(ex[k] ?? '') !== String(w0[k] ?? '')) patch[k] = w0[k];
+      if (Object.keys(patch).length && !(await updateExpenseRow(ex.id, patch))) {
+        setSavBusy('');
+        return showToast('⚠️ 앞에서 들어간 가계부 지출을 못 고쳐서 납입 기록도 저장하지 않았어요. 인터넷을 확인하고 다시 저장해 주세요.', 7000);
+      }
+    }
     const newEx = rows.filter(r => r.expense_id && !expenses.some(e => e.id === r.expense_id) && !trash.some(e => e.id === r.expense_id)).map(r => savExpenseRow(row, r));
     if (newEx.length && !(await insertExpenseRows(newEx, {
-      sameIdOk: true
+      sameIdOk: true,
+      sameIdUpdate: true
     }))) {
       setSavBusy('');
       return;
-    } // [v2.17] 다시 저장: 이미 들어간 지출은 그대로
+    } // [v2.17] 다시 저장: 이미 들어간 지출은 그대로 · [v2.19] 응답이 끊겨 서버에만 있던 것은 바뀐 칸을 맞춤
     if (newEx.length) setSavRead(prev => prev ? {
       ...prev,
       sent: [...new Set([...(prev.sent || []), ...newEx.map(e => e.id)])]
@@ -10538,6 +10687,7 @@ function App() {
             ...itemsOut[c.k],
             [c.f]: c.th
           };
+          if (itemMerge && JSON.stringify(itemsOut) === JSON.stringify(srvIts)) want.items = false; // [v2.19] 서버 품목 그대로면 다시 저장하지 않음
         }
       }
     }
@@ -15216,15 +15366,18 @@ function App() {
         recLeftOf = o => leftRec.has(o.id) ? leftRec.get(o.id) : recOf(o);
       match = new Map();
       // [v2.18] 품목 분류가 있는 전액 반품도 먼저 원거래를 짝지음 (예전: 건너뛰어, 뒤의 카드 취소가 이미 반품된 결제를 다시 잡았음 → 다른 결제는 취소가 안 돼 40,000원이 남음)
+      //   [v2.19] 품목 분류가 있는 반품은 인정액이 맞는 결제부터 (같으면 최근) — 같은 가게·같은 금액 결제가 둘일 때 (예전: 가장 최근 결제와 짝지어 60,000원이 남음)
       for (const e of negs) {
-        const amt = Number(e.amount);
-        const o = candsOf(e, amt).filter(o => Number(o.amount) === -amt && !usedFull.has(o.id)).sort(newer)[0];
+        const amt = Number(e.amount),
+          own = plain(e) ? null : recOf(e);
+        const cs = candsOf(e, amt).filter(o => Number(o.amount) === -amt && !usedFull.has(o.id));
+        const o = (own === null ? cs.sort(newer) : cs.sort((x, y) => Math.abs(recOf(x) + own) - Math.abs(recOf(y) + own) || newer(x, y)))[0];
         if (o) {
           usedFull.add(o.id);
           match.set(e.id, {
             o,
             full: true,
-            item: !plain(e)
+            item: own !== null
           });
         }
       }
@@ -20558,7 +20711,8 @@ function App() {
             model: R.model
           }, R.photos, e.target.value || 'new'),
           stamp: R.stamp,
-          sent: R.sent
+          sent: R.sent,
+          created: R.created
         }),
         className: "min-w-0 bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-1 text-[0.6875rem] text-slate-200",
         "data-loan-read-pick": true
@@ -20591,7 +20745,13 @@ function App() {
         inputMode: "numeric",
         placeholder: "(\uD654\uBA74\uC5D0 \uC5C6\uC74C)",
         className: inp
-      })), info.length > 0 && /*#__PURE__*/React.createElement("div", {
+      })), (() => {
+        const c = acctInfoOf(R.info && R.info.account_no);
+        return c.dg && !c.full && !d.account_no ? /*#__PURE__*/React.createElement("p", {
+          className: "text-[0.625rem] text-slate-400",
+          "data-acct-masked": true
+        }, "\uC0AC\uC9C4\uC758 \uACC4\uC88C\uBC88\uD638\uAC00 \uAC00\uB824\uC838 \uC788\uC5B4(", String(R.info.account_no), ") \uBE44\uC6CC \uB480\uC5B4\uC694 \u2014 \uC54C\uBA74 \uC801\uC5B4 \uC8FC\uC138\uC694") : null;
+      })(), info.length > 0 && /*#__PURE__*/React.createElement("div", {
         className: "grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-slate-300"
       }, info.map(([k, v]) => /*#__PURE__*/React.createElement(React.Fragment, {
         key: k
@@ -21895,7 +22055,8 @@ function App() {
           total: R.total,
           pos: R.pos,
           stamp: R.stamp,
-          sent: R.sent
+          sent: R.sent,
+          created: R.created
         }),
         className: "min-w-0 bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-1 text-[0.6875rem] text-slate-200",
         "data-sav-read-pick": true
@@ -21911,7 +22072,7 @@ function App() {
         // [v2.18] 기존 저축에 반영: 사진 기준으로 바뀌는 금리·만기 · 사진의 번호와 고른 저축의 번호가 다르면 알림
         const t0 = savings.find(a => a.id === R.targetId);
         if (!t0) return null;
-        const ch = [['금리', Number(t0.rate) || 0, Number(d.rate) || 0, v => `${v}%`], ['만기', t0.maturity_date || '', d.maturity_date || '', v => v]].filter(([, a, b]) => a && b && a !== b);
+        const ch = [['금리', Number(t0.rate) || 0, Number(d.rate) || 0, v => `${v}%`], ['만기', t0.maturity_date || '', d.maturity_date || '', v => v], ['계좌번호', t0.account_no || '', d.account_no || '', v => v]].filter(([, a, b]) => a && b && a !== b); // [v2.19] 바로잡는 계좌번호도
         const c = acctInfoOf(info.account_no),
           off = acctOff(c, t0);
         return /*#__PURE__*/React.createElement(React.Fragment, null, off && /*#__PURE__*/React.createElement("p", {
@@ -21935,7 +22096,13 @@ function App() {
         inputMode: "numeric",
         placeholder: "(\uD654\uBA74\uC5D0 \uC5C6\uC74C)",
         className: inp
-      })), !R.targetId && /*#__PURE__*/React.createElement("div", {
+      })), (() => {
+        const c = acctInfoOf(info.account_no);
+        return c.dg && !c.full && !d.account_no ? /*#__PURE__*/React.createElement("p", {
+          className: "text-[0.625rem] text-slate-400",
+          "data-acct-masked": true
+        }, "\uC0AC\uC9C4\uC758 \uACC4\uC88C\uBC88\uD638\uAC00 \uAC00\uB824\uC838 \uC788\uC5B4(", String(info.account_no), ") \uBE44\uC6CC \uB480\uC5B4\uC694 \u2014 \uC54C\uBA74 \uC801\uC5B4 \uC8FC\uC138\uC694") : null;
+      })(), !R.targetId && /*#__PURE__*/React.createElement("div", {
         className: "flex gap-1"
       }, [['적금', '적금'], ['예금', '예금'], ['자유', /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
         className: "whitespace-nowrap"
