@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>밑빠진독 v2.21</title>
+  <title>밑빠진독 v2.22</title>
   <!-- PWA: 홈 화면에 추가하면 앱처럼 실행 -->
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#0f172a" />
@@ -126,7 +126,7 @@ const SHARE_OPENED = (() => {
 const IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent || '');
 const SUPABASE_URL = 'https://lkmhimcvtevmpnzoccax.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dLOvYlQtvmUEzVpU89jxmw_RT62v5NL';
-const APP_VERSION = 'v2.21';
+const APP_VERSION = 'v2.22';
 // 🐸 앱 아이콘 (밑 빠진 독을 막는 두꺼비, v1.75 그림) — 내려받은 html 파일에서도 보이게 그림을 코드에 넣어 둠
 const APP_ICON_URI = `data:image/svg+xml;charset=utf-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"%3E%3Cdefs%3E%3ClinearGradient id="bg" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23312e81"/%3E%3Cstop offset="1" stop-color="%235b21b6"/%3E%3C/linearGradient%3E%3ClinearGradient id="jar" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="%23b8693a"/%3E%3Cstop offset="1" stop-color="%237a3b1c"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="512" height="512" rx="112" fill="url(%23bg)"/%3E%3Cg transform="translate(256 262) scale(0.86) translate(-256 -262)"%3E%3Cg%3E%3Ccircle cx="256" cy="74" r="38" fill="%23fbbf24"/%3E%3Ccircle cx="256" cy="74" r="30" fill="none" stroke="%23f59e0b" stroke-width="5"/%3E%3Ctext x="256" y="90" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="44" fill="%2392400e"%3E%E2%82%A9%3C/text%3E%3C/g%3E%3Cpath d="M 198 138 C 146 156, 110 196, 112 254 C 114 322, 156 378, 194 404 L 318 404 C 356 378, 398 322, 400 254 C 402 196, 366 156, 314 138 Z" fill="url(%23jar)"/%3E%3Cpath d="M 150 214 C 176 202, 196 226, 222 214 C 248 202, 264 226, 290 214 C 316 202, 336 226, 362 214" fill="none" stroke="%23e9c49a" stroke-width="7" stroke-linecap="round" opacity="0.85"/%3E%3Cpath d="M 150 196 C 140 240, 146 300, 178 352" fill="none" stroke="%23f3d3ad" stroke-width="12" stroke-linecap="round" opacity="0.35"/%3E%3Crect x="178" y="112" width="156" height="34" rx="16" fill="%236b3518"/%3E%3Cellipse cx="256" cy="118" rx="64" ry="9" fill="%232a1408"/%3E%3Cg%3E%3Cellipse cx="180" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="332" cy="452" rx="34" ry="18" fill="%233f6212"/%3E%3Cellipse cx="256" cy="414" rx="100" ry="56" fill="%2365a30d"/%3E%3Cellipse cx="256" cy="430" rx="64" ry="28" fill="%23d9f99d" opacity="0.6"/%3E%3Ccircle cx="208" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="304" cy="366" r="30" fill="%2365a30d"/%3E%3Ccircle cx="208" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="304" cy="364" r="18" fill="%23fff"/%3E%3Ccircle cx="212" cy="366" r="9" fill="%230f172a"/%3E%3Ccircle cx="300" cy="366" r="9" fill="%230f172a"/%3E%3Cpath d="M 214 410 Q 256 444 298 410" fill="none" stroke="%231a2e05" stroke-width="7" stroke-linecap="round"/%3E%3Ccircle cx="196" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="316" cy="414" r="10" fill="%23f9a8d4" opacity="0.8"/%3E%3Ccircle cx="236" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="280" cy="392" r="4" fill="%23365314"/%3E%3Ccircle cx="176" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="336" cy="392" r="7" fill="%234d7c0f"/%3E%3Ccircle cx="170" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="342" cy="428" r="6" fill="%234d7c0f"/%3E%3Ccircle cx="256" cy="376" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="190" cy="342" r="5" fill="%234d7c0f"/%3E%3Ccircle cx="322" cy="342" r="5" fill="%234d7c0f"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E `;
 // ★ 이 앱이 필요로 하는 DB 스키마 버전 (Supabase의 schema_meta.schema_version과 비교)
@@ -2845,6 +2845,11 @@ const EMBEDDED_SQL_SCRIPT = "-- ================================================
 // ▼▼▼ [버전 히스토리 붙여넣는 공간 시작] (업데이트 시 이 블록을 교체하세요) ▼▼▼
 // =====================================================================
 const VERSION_HISTORY = [{
+  version: 'v2.22',
+  date: '2026-12-07',
+  title: '🔧 다른 앱 검토 반영 8 (v2.21 검토)',
+  changes: ["[💵 잔액·📷 저축·대출 캡처] 농협처럼 끝 묶음이 2자리인 가린 번호(302-****-9999-22)도 끝 번호(…9922)로 다른 통장을 가려냄 (예전: 남편 NH 통장만 있을 때 아내 통장 캡처가 남편 통장 잔액을 바꿨음) · 예전에 110-8901로 저장된 통장에 앞자리가 다른 220-123-458901을 캡처하면 다른 통장으로 (예전: 끝 4자리만 보고 같은 통장으로)", "[💵 잔액 캡처] 뒷자리가 가려진 번호(9999-8888-****)를 '끝 번호 …8888'로 보여 주던 것 고침 → 끝 번호가 없으면 읽은 번호 그대로", "[🏠 대출 캡처] 저장 응답이 끊긴 뒤 가계부 넣기가 꺼진 대출로 바꿔 다시 저장하면 앞 지출을 휴지통으로 보낼지 물어봄 (예전: 어느 기록에도 연결 안 된 지출로 남음) · [가계부에 그대로 두기]를 고르면 정말 그대로 둠", "[👓 처음 화면 고르기] 뒤로가기의 '한 번 더 누르면 종료' 안내가 화면 고르기 뒤에 가려지던 것 고침 · 화면 고르기 동안 뒤로가기가 뒤쪽 탭(첫 화면)을 바꾸지 않음 · 📤 공유받은 내용은 화면을 고른 뒤에 열림 (예전: 뒤에서 열렸다가 뒤로가기에 사라졌음)", "[🏦 저장이 멈춘 뒤] '지출 N건은 가계부에 들어갔고' 안내는 들어간 것이 확인됐을 때만 · 확인하지 못했으면 '들어갔는지 확인하지 못했고' (예전: 하나도 안 들어갔어도 들어갔다고 나왔음)"]
+}, {
   version: 'v2.21',
   date: '2026-12-07',
   title: '👓 화면 고르기 · 돋보기 모드',
@@ -4298,6 +4303,8 @@ function App() {
     document.documentElement.classList.toggle('big', !!uiSize.big);
     setModePick(null);
   };
+  //   [v2.22] 처음 화면 고르기가 떠 있는 동안: 첫 화면 탭은 뒤로가기 칸을 만들지 않고 '홈'으로 침 (뒤로가기 = '한 번 더 누르면 종료' 안내만 · 예전: 보이지 않는 뒤쪽 탭이 내역으로 바뀌었음)
+  const modePickFirst = !!modePick && modePick.from === 'first';
   // [v2.12] 👓 큰 글씨: 첫 줄만 보이는 설명(.hint)을 누르면 펼치고, 다시 누르면 접음 (설명 안의 버튼·링크는 그대로 눌림)
   useEffect(() => {
     const onTap = e => {
@@ -4862,12 +4869,16 @@ function App() {
   // ➕ 입력 탭에서 연 급여·대출 입력 창은 뒤에 깔린 목록 창을 세지 않음 (입력 창을 닫으면 목록도 함께 닫히므로 한 칸만)
   overlayLayersRef.current = [modePick !== null && modePick.from !== 'first', cardCmp !== null, restorePlan !== null, stmtRecon !== null, photoEdit !== null, showGifts, giftPersonId !== null, giftEventId !== null, giftRecEdit !== null, giftEventEdit !== null, assetEdit !== null, showVersionModal, showWebhookModal, showInbox, showTrash, showUncat, manual !== null, showPayslips && inputReturn !== 'payslip', psEdit !== null, showLoans && inputReturn !== 'loan', loanOpenId !== null, showSavings && inputReturn !== 'savings', savOpenId !== null, savEdit !== null, savPayEdit !== null, savClose !== null, savRead !== null, loanEdit !== null, loanRead !== null, payEdit !== null, statDrill !== null, budgetEdit !== null, showPeriod, showFixed, fixedForm !== null, fixedPick !== null, showCodeMigrateModal, choiceDlg !== null, inlineLayer(editingId !== null), catAdder !== null && (catAdder.where === 'manual' || !fullModalOpen), inlineLayer(memoEdit !== null),
   // 내역 탭 = 홈: 다른 탭에 있으면 한 칸 (탭을 누를 때 쌓음 → 뒤로가기 = 내역 탭으로. 입력→통계처럼 옮겨 다녀도 한 칸)
-  activeTab !== 'list' && tabLayerOk].filter(Boolean).length;
+  activeTab !== 'list' && tabLayerOk && !modePickFirst].filter(Boolean).length;
   closeTopOverlayRef.current = () => {
     if (modePick && modePick.from !== 'first') {
       cancelModePick();
       return true;
     } // [v2.21] 설정에서 연 화면 고르기 (맨 위) → 뒤로가기 = 닫기 (그대로)
+    if (modePickFirst) {
+      showToast('👓 화면을 고르고 [이 화면으로 시작]을 눌러 주세요');
+      return false;
+    } // [v2.22] 처음 화면 고르기 뒤쪽의 창은 닫지 않음 (만일을 위해)
     if (choiceDlg) {
       answerChoice(null);
       return true;
@@ -5090,7 +5101,7 @@ function App() {
   }, [manual === null]);
   const overlayOpenRef = useRef(false);
   // 종료 안내 칸을 다시 쌓지 않을 때: 창이 열려 있거나 내역 탭(홈)이 아닐 때 (탭 칸 위에 쌓이지 않게)
-  const notHome = overlayOpen || activeTab !== 'list';
+  const notHome = overlayOpen || activeTab !== 'list' && !modePickFirst;
   overlayOpenRef.current = notHome;
   const modalOpenRef = useRef(false);
   modalOpenRef.current = overlayOpen;
@@ -7435,7 +7446,7 @@ function App() {
       // [v2.18] 앞에서 저장하다 멈춰 지출만 들어간 새 상환: 그 지출(같은 번호)과 연결 → 아래에서 금액·날짜·품목을 지금 입력으로 맞춤
       //   (예전: 금액을 고쳐 다시 저장하면 지출은 10만 원 그대로 · 기록은 12만 원)
       //   [v2.19] 가계부에서 빠지는 상환(날짜를 가계부 넣기 시작 전으로)이어도 찾음 → 아래에서 휴지통으로 (예전: 기록 없는 지출로 남았음)
-      const own0 = !p.expense_id ? expenses.find(e => e.id === 'loanint-' + p.id && !e.deleted_at && !usedExp.has(e.id)) : null;
+      const own0 = !p.expense_id ? expenses.find(e => e.id === 'loanint-' + p.id && !e.deleted_at && !usedExp.has(e.id) && !(opts.keepIds && opts.keepIds.has(e.id))) : null; // [v2.22] '가계부에 그대로 두기'로 남긴 지출은 건드리지 않음
       if (own0) {
         p.expense_id = own0.id;
         usedExp.add(own0.id);
@@ -7496,6 +7507,7 @@ function App() {
       sameIdOk: true,
       sameIdUpdate: true
     }))) return false; // [v2.17] 다시 저장: 이미 들어간 지출은 그대로
+    if (fresh.length && opts.onConfirmed) opts.onConfirmed(fresh.map(p => p.expense_id)); // [v2.22] 들어간 것이 확인됨
     // 날짜를 지출 시작 달 이전으로 옮기거나 금액이 0이 되면 자동으로 넣은 지출은 지움
     const dropIds = out.filter(p => p.expense_id && !loanWantsExpense(loan, p)).map(p => p.expense_id);
     if (dropIds.length) {
@@ -7580,7 +7592,8 @@ function App() {
     const t = String(raw || '').replace(/\s/g, ''),
       dg = accountDigits(t),
       masked = /[*＊xX•●]/.test(t);
-    const tail = masked ? (t.match(/(\d{3,})$/) || [])[1] || '' : dg; // 가린 번호는 끝에 보이는 숫자만
+    //   가린 번호는 끝에 보이는 숫자만 · [v2.22] 끝 묶음 사이의 '-'도 넘어서 (302-****-9999-22 → 999922 → …9922 · 예전: 끝 묶음이 2자리면 못 읽어 다른 통장과 구분 못 했음)
+    const tail = masked ? t.match(/[\d-]*$/)[0].replace(/\D/g, '') : dg;
     const head = masked ? t.match(/^[\d-]*/)[0].replace(/\D/g, '') : ''; // [v2.20] 가린 번호의 앞에 보이는 숫자 (9999-8888-**** → 99998888)
     return {
       dg,
@@ -7609,7 +7622,7 @@ function App() {
     if (!ad) return false;
     if (c.full) {
       if (ad === c.dg || maskedOf(a.account_no, c.dg)) return false;
-      if (ad.length >= 8) return true;
+      if (ad.length >= 4) return true; // [v2.22] 짧게 저장된 번호도 (예전: 8자리 미만이면 끝 4자리만 봐서 110-8901이 앞자리가 다른 220-123-458901과 같은 통장으로 골라졌음)
     }
     if (c.head && ad.length >= Math.min(8, c.head.length + 3) && !ad.startsWith(c.head)) return true;
     return !!c.tail4 && ad.length >= 4 && !ad.endsWith(c.tail4);
@@ -7985,6 +7998,13 @@ function App() {
     } = await supabaseClient.from('expenses').select('*').in('id', unk).eq('family_code', familyCode);
     return error ? null : data || [];
   };
+  // [v2.22] 앞에서 멈춘 저장 안내: 들어간 것이 확인된 지출만 '들어갔다'고 (보내기만 하고 응답을 못 받은 것은 '확인하지 못했다' · 예전: 0건이어도 '들어갔고')
+  const partialSaveText = (R, what) => {
+    const sent = R.sent || [],
+      ok = (R.sentOk || []).filter(id => sent.includes(id)).length,
+      unk = sent.length - ok;
+    return ok && !unk ? `지출 ${ok}건은 가계부에 들어갔고 ${what} 기록은 아직이에요.` : ok ? `지출 ${ok}건은 가계부에 들어갔고 ${unk}건은 들어갔는지 확인하지 못했어요. ${what} 기록은 아직이에요.` : `지출 ${unk}건이 가계부에 들어갔는지 확인하지 못했고 ${what} 기록은 아직이에요.`;
+  };
   const askStaleSent = async (stale, what) => {
     if (!stale.length) return 'none';
     const v = await askChoice('🧾 앞에서 넣은 지출', `앞에서 저장하다 멈춘 사이 가계부에 들어간 지출 ${stale.length}건이 이번 저장에서 빠졌어요 (${what}):\n${stale.map(e => `· ${String(e.date).slice(5, 10)} ${e.store} ${Number(e.amount).toLocaleString()}원`).join('\n')}\n\n휴지통으로 옮길까요? (휴지통에서 다시 꺼낼 수 있어요)`, [{
@@ -8099,29 +8119,40 @@ function App() {
       ...x,
       pay_time: p.pay_time
     }));
-    const keepEx = new Set(rows.map(r => 'loanint-' + r.id));
+    // [v2.22] 가계부에 넣을 줄만 (가계부 넣기가 꺼졌거나 시작 달 전인 대출로 바꾸면 앞 지출은 빠진 것으로 → 물어봄 · 예전: 연결 없는 지출로 남았음)
+    const keepEx = new Set(rows.filter(r => loanWantsExpense(row, r)).map(r => 'loanint-' + r.id));
     const srvSent = await sentOnServer((R.sent || []).filter(id => !keepEx.has(id))); // [v2.20] 이 폰에 없는 앞 지출은 서버에서 확인 (응답이 끊겼던 것)
     if (!srvSent) {
       setLoanBusy('');
       return showToast('⚠️ 앞에서 넣은 지출을 확인하지 못했어요. 인터넷을 확인하고 다시 저장해 주세요.');
     }
     const stale = (R.sent || []).filter(id => !keepEx.has(id)).map(id => expenses.find(e => e.id === id) || srvSent.find(e => e.id === id)).filter(e => e && !e.deleted_at && !loanPays.some(p => p.expense_id === e.id));
+    const keptIds = new Set();
     if (stale.length) {
       const v = await askStaleSent(stale, '체크를 풀었거나 다른 대출을 골랐어요');
       if (!v) {
         setLoanBusy('');
         return;
       }
+      if (v === 'keep') stale.forEach(e => keptIds.add(e.id)); // [v2.22] 그대로 두기 → 아래 상환 저장에서 다시 연결하거나 휴지통으로 옮기지 않음
       setLoanRead(prev => prev ? {
         ...prev,
-        sent: (prev.sent || []).filter(id => keepEx.has(id))
+        sent: (prev.sent || []).filter(id => keepEx.has(id)),
+        sentOk: (prev.sentOk || []).filter(id => keepEx.has(id))
       } : prev);
     }
     const ok = rows.length || timeFill.length ? await saveLoanPayments(row, [...rows, ...timeFill], {
       onInserted: ids => setLoanRead(prev => prev ? {
         ...prev,
         sent: [...new Set([...(prev.sent || []), ...ids])]
-      } : prev) // [v2.18] 이 창에서 넣은 지출 (기록 저장이 실패해도 알게)
+      } : prev),
+      // [v2.18] 이 창에서 넣은 지출 (기록 저장이 실패해도 알게)
+      onConfirmed: ids => setLoanRead(prev => prev ? {
+        ...prev,
+        sentOk: [...new Set([...(prev.sentOk || []), ...ids])]
+      } : prev),
+      // [v2.22] 들어간 것이 확인된 지출 (안내 문구용)
+      keepIds: keptIds
     }) : true;
     setLoanBusy('');
     if (!ok) return;
@@ -10193,7 +10224,8 @@ function App() {
       }
       setSavRead(prev => prev ? {
         ...prev,
-        sent: (prev.sent || []).filter(id => keepEx.has(id))
+        sent: (prev.sent || []).filter(id => keepEx.has(id)),
+        sentOk: (prev.sentOk || []).filter(id => keepEx.has(id))
       } : prev);
     }
     // [v2.19] 앞에서 저장하다 멈춰 이미 들어간 지출(이 창에서 넣은 것): 지금 저축 기준(가게·결제자·분류·날짜·금액)으로 맞춤 — 다른 저축을 골랐거나 이름·명의를 고쳤을 때
@@ -10223,6 +10255,10 @@ function App() {
       setSavBusy('');
       return;
     } // [v2.17] 다시 저장: 이미 들어간 지출은 그대로 · [v2.19] 응답이 끊겨 서버에만 있던 것은 바뀐 칸을 맞춤
+    if (newEx.length) setSavRead(prev => prev ? {
+      ...prev,
+      sentOk: [...new Set([...(prev.sentOk || []), ...newEx.map(e => e.id)])]
+    } : prev); // [v2.22] 들어간 것이 확인된 지출 (안내 문구용)
     if (rows.length) {
       const {
         error: e2
@@ -12342,7 +12378,7 @@ function App() {
     }
   };
   useEffect(() => {
-    if (!shareInRef.current) return;
+    if (!shareInRef.current || modePick) return; // [v2.22] 처음 화면 고르기를 마친 뒤에 엶 (예전: 화면 고르기 뒤에서 열렸다가 뒤로가기에 보이지 않게 닫혀 공유한 내용이 사라졌음)
     if (syncStatus === 'connected') {
       shareInRef.current = false;
       takeSharedIn();
@@ -12350,7 +12386,7 @@ function App() {
       shareWarnRef.current = true;
       showToast('📤 공유받은 내용은 인터넷이 연결되면 열어요');
     }
-  }, [syncStatus]); // eslint-disable-line
+  }, [syncStatus, !!modePick]); // eslint-disable-line
 
   // 서버가 읽은 영수증 1건(r) → 확인 화면용 데이터
   const buildScanResult = (r, data, photoCount) => {
@@ -15639,7 +15675,7 @@ function App() {
     style: {
       marginBottom: 'env(safe-area-inset-bottom)'
     },
-    className: "fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-indigo-600 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl w-max max-w-[92vw] text-center whitespace-normal break-keep leading-snug",
+    className: "fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] bg-indigo-600 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl w-max max-w-[92vw] text-center whitespace-normal break-keep leading-snug",
     "data-toast": true
   }, toastMsg), modePick && (() => {
     // [v2.21] 👓 화면 고르기: 같은 내역 예시를 두 크기로 (예시는 고정 크기 · 누르면 이 화면 전체가 그 크기로 바뀜)
@@ -20988,6 +21024,7 @@ function App() {
           }, R.photos, e.target.value || 'new'),
           stamp: R.stamp,
           sent: R.sent,
+          sentOk: R.sentOk,
           created: R.created
         }),
         className: "min-w-0 bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-1 text-[0.6875rem] text-slate-200",
@@ -21076,7 +21113,7 @@ function App() {
       }, "\u26A0\uFE0F \uD654\uBA74\uC758 \uC0C1\uD658\uAE08\uC561 \uD569\uACC4\uBCF4\uB2E4 \uC6D0\uAE08 ", check.diffP.toLocaleString(), "\uC6D0 \xB7 \uC774\uC790 ", check.diffI.toLocaleString(), "\uC6D0\uC774 \uBAA8\uC790\uB78D\uB2C8\uB2E4. \uCEA1\uCC98\uC5D0 \uC548 \uBCF4\uC778 \uD68C\uCC28\uAC00 \uC788\uC73C\uBA74 \uADF8 \uBD80\uBD84\uB3C4 \uCEA1\uCC98\uD574\uC11C \uC62C\uB824\uC8FC\uC138\uC694."))), (R.sent || []).length > 0 && /*#__PURE__*/React.createElement("p", {
         className: "text-[0.6875rem] text-amber-300 leading-relaxed",
         "data-partial-save": true
-      }, "\u26A0\uFE0F \uC55E\uC5D0\uC11C \uC800\uC7A5\uD558\uB2E4 \uBA48\uCDC4\uC5B4\uC694: \uC9C0\uCD9C ", R.sent.length, "\uAC74\uC740 \uAC00\uACC4\uBD80\uC5D0 \uB4E4\uC5B4\uAC14\uACE0 \uC0C1\uD658 \uAE30\uB85D\uC740 \uC544\uC9C1\uC774\uC5D0\uC694. [\uD83D\uDCBE \uC800\uC7A5]\uC744 \uB2E4\uC2DC \uB204\uB974\uBA74 \uC774\uC5B4\uC11C \uC800\uC7A5\uD574\uC694 (\uCCB4\uD06C\uB97C \uD47C \uC904\uC758 \uC9C0\uCD9C\uC740 \uD734\uC9C0\uD1B5\uC73C\uB85C \uC62E\uAE38\uC9C0 \uBB3C\uC5B4\uBD10\uC694)."), /*#__PURE__*/React.createElement("div", {
+      }, "\u26A0\uFE0F \uC55E\uC5D0\uC11C \uC800\uC7A5\uD558\uB2E4 \uBA48\uCDC4\uC5B4\uC694: ", partialSaveText(R, '상환'), " [\uD83D\uDCBE \uC800\uC7A5]\uC744 \uB2E4\uC2DC \uB204\uB974\uBA74 \uC774\uC5B4\uC11C \uC800\uC7A5\uD574\uC694 (\uCCB4\uD06C\uB97C \uD47C \uC904\uC758 \uC9C0\uCD9C\uC740 \uD734\uC9C0\uD1B5\uC73C\uB85C \uC62E\uAE38\uC9C0 \uBB3C\uC5B4\uBD10\uC694)."), /*#__PURE__*/React.createElement("div", {
         className: "flex gap-2 pt-1"
       }, /*#__PURE__*/React.createElement("button", {
         onClick: saveLoanRead,
@@ -22046,7 +22083,7 @@ function App() {
       className: "bg-slate-950 rounded-xl border border-teal-800/60 p-2 space-y-1.5"
     }, /*#__PURE__*/React.createElement("p", {
       className: "text-[0.6875rem] text-slate-400"
-    }, "\uD83E\uDD16 ", d.balQ?.model || 'AI', "\uAC00 \uC77D\uC74C: ", [d.balItem.bank, d.balItem.name, d.balItem.account_no ? `…${accountDigits(d.balItem.account_no).slice(-4)}` : '', `${Number(d.balItem.balance).toLocaleString()}원`, d.balItem.as_of || ''].filter(Boolean).join(' · ')), /*#__PURE__*/React.createElement("select", {
+    }, "\uD83E\uDD16 ", d.balQ?.model || 'AI', "\uAC00 \uC77D\uC74C: ", [d.balItem.bank, d.balItem.name, d.balItem.account_no ? acctInfoOf(d.balItem.account_no).tail4 ? `…${acctInfoOf(d.balItem.account_no).tail4}` : String(d.balItem.account_no) : '', `${Number(d.balItem.balance).toLocaleString()}원`, d.balItem.as_of || ''].filter(Boolean).join(' · ')), /*#__PURE__*/React.createElement("select", {
       value: d.balAsk ? '?' : isNew ? '' : d.id,
       onChange: e => setAssetEdit({
         ...balDraftFor(d.balItem, e.target.value || 'new'),
@@ -22065,7 +22102,7 @@ function App() {
     }, a.name, a.bank ? ` · ${a.bank}` : '', a.owner ? ` · ${ownerLabel(a.owner)}` : '', accountDigits(a.account_no).length >= 4 ? ` · …${accountDigits(a.account_no).slice(-4)}` : '', " \uC794\uC561 \uAC31\uC2E0 (\uC9C0\uAE08 ", Number(a.value).toLocaleString(), "\uC6D0)"))), d.balAsk ? /*#__PURE__*/React.createElement("p", {
       className: "text-[0.625rem] text-amber-300 leading-relaxed",
       "data-bal-ask": true
-    }, "\u26A0\uFE0F \uC774\uB984\xB7\uC740\uD589\uC774 \uAC19\uC740 \uD1B5\uC7A5\uC774 ", d.balAsk, "\uAC1C\uC608\uC694 (", accountDigits(d.balItem.account_no).length >= 4 ? `캡처의 끝 번호 …${accountDigits(d.balItem.account_no).slice(-4)}로 통장을 못 찾음` : '계좌번호가 안 보임', "). \uBA85\uC758\xB7\uB05D \uBC88\uD638\xB7\uC9C0\uAE08 \uC794\uC561\uC744 \uBCF4\uACE0 \uACE8\uB77C \uC8FC\uC138\uC694.") : null, !isNew && (() => {
+    }, "\u26A0\uFE0F \uC774\uB984\xB7\uC740\uD589\uC774 \uAC19\uC740 \uD1B5\uC7A5\uC774 ", d.balAsk, "\uAC1C\uC608\uC694 (", acctInfoOf(d.balItem.account_no).tail4 ? `캡처의 끝 번호 …${acctInfoOf(d.balItem.account_no).tail4}로 통장을 못 찾음` : d.balItem.account_no ? `캡처의 계좌번호(${d.balItem.account_no})로 통장을 못 찾음` : '계좌번호가 안 보임', "). \uBA85\uC758\xB7\uB05D \uBC88\uD638\xB7\uC9C0\uAE08 \uC794\uC561\uC744 \uBCF4\uACE0 \uACE8\uB77C \uC8FC\uC138\uC694.") : null, !isNew && (() => {
       // [v2.03] 읽은 계좌번호와 고른 통장의 번호가 다르면 알림
       const a0 = assets.find(a => a.id === d.id);
       //   [v2.20] 판정은 acctOff (가린 번호를 전체 번호로 보지 않음 — v2.19: 같은 통장인데 '…1234와 …1234가 달라요') · 끝 4자리가 같거나 없으면 번호 그대로 보여 줌
@@ -22333,6 +22370,7 @@ function App() {
           pos: R.pos,
           stamp: R.stamp,
           sent: R.sent,
+          sentOk: R.sentOk,
           created: R.created
         }),
         className: "min-w-0 bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-1 text-[0.6875rem] text-slate-200",
@@ -22474,7 +22512,7 @@ function App() {
       }, "\uC800\uC7A5\uD558\uBA74 \uB123\uC740 \uB3C8 ", won(after), " \xB7 \uD1B5\uC7A5 \uC794\uC561 ", won(info.balance), " (\uC774\uC790\uAC00 \uBD99\uC5C8\uAC70\uB098 \uC548 \uBCF4\uC778 \uB0A9\uC785\uC774 \uC788\uC744 \uC218 \uC788\uC5B4\uC694)"))), (R.sent || []).length > 0 && /*#__PURE__*/React.createElement("p", {
         className: "text-[0.6875rem] text-amber-300 leading-relaxed",
         "data-partial-save": true
-      }, "\u26A0\uFE0F \uC55E\uC5D0\uC11C \uC800\uC7A5\uD558\uB2E4 \uBA48\uCDC4\uC5B4\uC694: \uC9C0\uCD9C ", R.sent.length, "\uAC74\uC740 \uAC00\uACC4\uBD80\uC5D0 \uB4E4\uC5B4\uAC14\uACE0 \uB0A9\uC785 \uAE30\uB85D\uC740 \uC544\uC9C1\uC774\uC5D0\uC694. [\uD83D\uDCBE \uC800\uC7A5]\uC744 \uB2E4\uC2DC \uB204\uB974\uBA74 \uC774\uC5B4\uC11C \uC800\uC7A5\uD574\uC694 (\uCCB4\uD06C\uB97C \uD47C \uC904\uC758 \uC9C0\uCD9C\uC740 \uD734\uC9C0\uD1B5\uC73C\uB85C \uC62E\uAE38\uC9C0 \uBB3C\uC5B4\uBD10\uC694)."), /*#__PURE__*/React.createElement("div", {
+      }, "\u26A0\uFE0F \uC55E\uC5D0\uC11C \uC800\uC7A5\uD558\uB2E4 \uBA48\uCDC4\uC5B4\uC694: ", partialSaveText(R, '납입'), " [\uD83D\uDCBE \uC800\uC7A5]\uC744 \uB2E4\uC2DC \uB204\uB974\uBA74 \uC774\uC5B4\uC11C \uC800\uC7A5\uD574\uC694 (\uCCB4\uD06C\uB97C \uD47C \uC904\uC758 \uC9C0\uCD9C\uC740 \uD734\uC9C0\uD1B5\uC73C\uB85C \uC62E\uAE38\uC9C0 \uBB3C\uC5B4\uBD10\uC694)."), /*#__PURE__*/React.createElement("div", {
         className: "flex gap-2 pt-1"
       }, /*#__PURE__*/React.createElement("button", {
         onClick: saveSavRead,
